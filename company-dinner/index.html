@@ -10,7 +10,7 @@
 <meta property="og:description" content="An invite-only dinner in London. One table.">
 <meta property="og:image" content="poster.png">
 <title>Company Dinner</title>
-<meta name="description" content="A working preview of a one-page pitch for Company, an invite-only dinner in London. The logo film, a filterable wall of mood references, the venue and how it will be set, a looping film of the table, two partnership versions, and the ask as a list of costs a backer can pick from and send by email.">
+<meta name="description" content="A working preview of a one-page pitch for Company, an invite-only dinner in London. The logo film, our own brand pieces and a small set of mood references, the venue and how it will be set, a looping film of the table, two partnership versions, and the ask as a list of costs a backer can pick from and send by email.">
 <style>
 @font-face{font-family:"Grot";src:url("sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :root{
@@ -271,11 +271,7 @@ dialog.lb::backdrop{background:var(--paper)}
     <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: Invite"><img src="img/invite.jpg" width="1600" height="2260" alt="An invite card in the same green ink and frame. It reads: Company dinner. You are in good company. No tickets. No agenda." loading="lazy" draggable="false"></button><div class="meta"><span class="what">Invite</span><span class="who">Draft. Date and venue to come</span></div></figure>
   </div>
   <div class="spacer"></div>
-  <div class="grid"><p class="lab" style="grid-column:1/-1">What we are looking at</p>
-    <div class="filters" role="group" aria-label="Filter the references">
-      <button type="button" class="btn" data-f="all" aria-pressed="true">All</button><button type="button" class="btn" data-f="room" aria-pressed="false">Room</button><button type="button" class="btn" data-f="food" aria-pressed="false">Food</button><button type="button" class="btn" data-f="print" aria-pressed="false">Print</button><button type="button" class="btn" data-f="night" aria-pressed="false">The night</button>
-      <span class="count" id="count" aria-live="polite"></span>
-    </div>
+  <div class="grid"><p class="lab" style="grid-column:1/-1;padding-bottom:10px">What we are looking at</p>
   </div>
   <ol class="grid wall small" id="wall">
 <li class="card" data-cat="room"><span class="num">01</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Long timber table with mixed chairs"><img src="ref/r00.jpg" width="880" height="1100" alt="Long timber table with mixed chairs" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Long timber table with mixed chairs</span><span class="who">Room. <a href="https://gomiparis.com/work/sit-with-us">Gomi Studio / Sit With Us</a></span></div></li>
@@ -428,10 +424,6 @@ function idx(o){ip.hidden=!o;ib.setAttribute('aria-expanded',o);}
 ib.addEventListener('click',()=>idx(ip.hidden));ip.addEventListener('click',e=>{if(e.target.closest('a'))idx(false);});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ip.hidden&&!$('#lb').open){idx(false);ib.focus();}});
 document.addEventListener('click',e=>{if(!ip.hidden&&!e.target.closest('.nav'))idx(false);});
-/* wall filter */
-const wall=$('#wall'),fb=$$('.filters [data-f]'),cnt=$('#count');
-function filt(f){let n=0;wall.querySelectorAll('.card').forEach(c=>{const on=f==='all'||c.dataset.cat===f;c.hidden=!on;if(on)n++;});fb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));cnt.textContent=n+' references';}
-fb.forEach(b=>b.addEventListener('click',()=>filt(b.dataset.f)));filt('all');
 /* things rise in as they arrive */
 if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px'});$$('.card,.fact,.step,.offer').forEach((el,i)=>{el.classList.add('rise');el.style.transitionDelay=(i%5)*60+'ms';io.observe(el);});}
 /* venue strip: drag with the mouse */
