@@ -177,13 +177,21 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .end .fl{display:flex;gap:8px;flex-wrap:wrap}
 .end .ty{font:400 clamp(24px,3vw,40px)/1 var(--serif);letter-spacing:-.02em}
 /* viewer */
-dialog.lb{border:0;padding:0;background:var(--paper);color:var(--ink);max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog.lb{border:0;padding:0;background:var(--paper);color:var(--ink);max-width:100vw;max-height:100vh;width:100vw;height:100vh;height:100dvh}
 dialog.lb::backdrop{background:var(--paper)}
-.lb .in{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:var(--m)}
-.lb .top,.lb .bot{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.lb .stage{min-height:0;display:flex;align-items:center;justify-content:center}
-.lb img{max-width:100%;max-height:100%;width:auto;object-fit:contain}
-.lb .cap{font-size:15px} .lb .cap .who{color:var(--soft)}
+.lb .in{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:12px;padding:var(--m)}
+.lb .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lb .stage{min-height:0;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:e-resize;width:100%}
+.lb .stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb .stage:focus-visible{outline:1px solid var(--rule);outline-offset:-1px}
+.lb .stage img.swap{animation:lbin .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes lbin{from{opacity:0;scale:.985}}
+.lb .cap{font-size:15px;min-height:2.6em} .lb .cap .who{color:var(--soft)}
+.thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;padding-bottom:6px;overscroll-behavior-x:contain}
+.thumb{flex:0 0 auto;padding:0;border:0;background:var(--card);cursor:pointer;height:clamp(48px,8vh,76px);opacity:.38;transition:opacity .25s;outline-offset:2px}
+.thumb img{height:100%;width:auto;display:block}
+.thumb:hover{opacity:.8}
+.thumb[aria-current="true"]{opacity:1;box-shadow:0 3px 0 var(--paper),0 5px 0 var(--ink)}
 @media (max-width:900px){
   :root{--m:14px;--g:10px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -398,8 +406,9 @@ dialog.lb::backdrop{background:var(--paper)}
 
 <dialog class="lb" id="lb" aria-label="Image viewer"><div class="in">
   <div class="top"><span class="num" id="lbn"></span><button type="button" class="btn" id="lbclose">Close <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-  <div class="stage"><img id="lbimg" alt=""></div>
-  <div class="bot"><div class="cap" id="lbcap"></div><div class="ctl" style="margin:0;flex:0 0 auto"><button type="button" class="btn" id="lbprev"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Previous</button><button type="button" class="btn" id="lbnext">Next<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+  <button type="button" class="stage" id="lbstage" aria-label="Next image"><img id="lbimg" alt=""></button>
+  <div class="cap" id="lbcap"></div>
+  <div class="thumbs" id="lbthumbs" role="group" aria-label="All images in this set"></div>
 </div></dialog>
 
 <script>
@@ -441,13 +450,18 @@ $$('.strip').forEach(r=>{let down=false,sx=0,sl=0,moved=0;
   r.addEventListener('click',e=>{if(moved>5){e.preventDefault();e.stopPropagation();}},true);});
 $$('.shot').forEach(b=>b.insertAdjacentHTML('beforeend','<span class="zoom">'+I('expand')+'</span>'));
 /* viewer */
-const lb=$('#lb'),lbimg=$('#lbimg'),lbcap=$('#lbcap'),lbn=$('#lbn');let set=[],li=0;
-function show(){const b=set[li],im=b.querySelector('img'),m=b.parentElement.querySelector('.meta');lbimg.src=im.currentSrc||im.src;lbimg.alt=im.alt;lbn.textContent=String(li+1).padStart(2,'0')+' / '+String(set.length).padStart(2,'0');lbcap.innerHTML=m?m.innerHTML.replace('</span>','</span><br>'):'';$('#lbprev').hidden=$('#lbnext').hidden=set.length<2;}
-document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b||e.defaultPrevented)return;set=$$('.shot[data-group="'+b.dataset.group+'"]').filter(x=>!x.closest('[hidden]'));li=set.indexOf(b);show();lb.showModal();$('#lbclose').focus();});
+const lb=$('#lb'),lbimg=$('#lbimg'),lbcap=$('#lbcap'),lbn=$('#lbn'),lbt=$('#lbthumbs');let set=[],li=0;
+function show(jump){const b=set[li],im=b.querySelector('img'),m=b.parentElement.querySelector('.meta');lbimg.src=im.currentSrc||im.src;lbimg.alt=im.alt;
+  if(!still){lbimg.classList.remove('swap');void lbimg.offsetWidth;lbimg.classList.add('swap');}
+  lbn.textContent=String(li+1).padStart(2,'0')+' / '+String(set.length).padStart(2,'0');lbcap.innerHTML=m?m.innerHTML.replace('</span>','</span><br>'):'';
+  [...lbt.children].forEach((t,i)=>{t.setAttribute('aria-current',i===li);if(i===li)t.scrollIntoView({block:'nearest',inline:'center',behavior:jump||still?'auto':'smooth'});});}
+document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b||e.defaultPrevented)return;set=$$('.shot[data-group="'+b.dataset.group+'"]').filter(x=>!x.closest('[hidden]'));li=set.indexOf(b);
+  lbt.innerHTML=set.map((x,i)=>{const im=x.querySelector('img');return '<button type="button" class="thumb" data-i="'+i+'" aria-label="Image '+(i+1)+': '+im.alt.replace(/"/g,'&quot;')+'"><img src="'+im.getAttribute('src')+'" alt="" draggable="false"></button>';}).join('');
+  lbt.hidden=set.length<2;lb.showModal();show(true);$('#lbclose').focus();});
 function move(d){li=(li+d+set.length)%set.length;show();}
-$('#lbprev').addEventListener('click',()=>move(-1));$('#lbnext').addEventListener('click',()=>move(1));$('#lbclose').addEventListener('click',()=>lb.close());
-lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
-lb.addEventListener('click',e=>{if(e.target.classList.contains('stage'))lb.close();});
+lbt.addEventListener('click',e=>{const t=e.target.closest('.thumb');if(t){li=+t.dataset.i;show();}});
+$('#lbstage').addEventListener('click',()=>{if(set.length>1)move(1);});$('#lbclose').addEventListener('click',()=>lb.close());
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}});
 lb.addEventListener('close',()=>{const b=set[li];if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'center'});}});
 /* table film plays when seen */
 const tf=$('#tablefilm');if(!still&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?tf.play().catch(()=>{}):tf.pause();}),{threshold:.25}).observe(tf);}else{tf.controls=true;tf.removeAttribute('loop');}
