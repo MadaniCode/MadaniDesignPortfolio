@@ -131,6 +131,12 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .step p{margin:0;font:400 clamp(20px,2vw,28px)/1.1 var(--serif);letter-spacing:-.015em}
 /* guests */
 .tablefilm{grid-column:1/5}
+.tf{position:relative}
+#tags{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tags .tn{font:400 31px var(--sans)}
+#tags .td{font:400 32px var(--serif)}
+#tags text{fill:#fff}
+#tags g{transition:opacity .12s linear}
 .tablecap{grid-column:5/6;font-size:15px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .names{grid-column:1/5;display:flex;flex-wrap:wrap;gap:0 .32em;font:400 clamp(34px,5.6vw,92px)/1.02 var(--serif);letter-spacing:-.035em}
 .gname{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;cursor:pointer;text-align:left;transition:filter .3s,opacity .3s}
@@ -341,7 +347,7 @@ dialog.lb::backdrop{background:var(--paper)}
   <div class="sechead" aria-hidden="true"><span class="num">05</span><span>Guests</span><span class="num">05 / 07</span></div>
   <h2 class="title">Guests</h2>
   <div class="grid">
-    <figure class="tablefilm" style="margin:0"><video id="tablefilm" src="table.mp4" poster="img/table.jpg" width="1440" height="966" muted loop playsinline preload="metadata" style="width:100%" aria-label="An illustration of people at a dinner table, printed in dense layered ink. The room and the table stay drawn. Five figures ink in one by one, each with a name tag, hold, and fade to empty seats before it starts again. Tags name the dishes."></video></figure>
+    <figure class="tablefilm" style="margin:0"><div class="tf"><video id="tablefilm" src="table.mp4" poster="img/table.jpg" width="1440" height="966" muted loop playsinline preload="metadata" style="width:100%" aria-label="An illustration of people at a dinner table, printed in dense layered ink. The room and the table stay drawn. Five figures ink in one by one, each with a name tag, hold, and fade to empty seats before it starts again. Tags name the dishes."></video><svg id="tags" viewBox="0 0 1440 966" aria-hidden="true"></svg></div></figure>
     <div class="tablecap"><span class="pill">Proposed, not confirmed</span><span>The company photo. Five of the proposed guests at the table.</span><span class="note">The food is a draft.</span></div>
   </div>
   <div class="spacer"></div>
@@ -447,6 +453,26 @@ lbt.addEventListener('click',e=>{const t=e.target.closest('.thumb');if(t){li=+t.
 $('#lbstage').addEventListener('click',()=>{if(set.length>1)move(1);});$('#lbclose').addEventListener('click',()=>lb.close());
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}});
 lb.addEventListener('close',()=>{const b=set[li];if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'center'});}});
+/* table film: the labels are live type laid over the picture, so they are always in the page's own fonts */
+(()=>{const svg=$('#tags'),vid=$('#tablefilm'),K=.96,NS='http://www.w3.org/2000/svg',W=1440;
+  const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const dishes=[[650,400,'Saffron roast chicken',650,508],[455,455,'Salted butter',441,575],[905,440,'Potato salad',763,574],[495,584,'Salt',700,602],[433,682,'Water',690,652],[631,797,'Cured trout',755,672],[860,906,'Clementines',887,663],[1050,834,'Burrata, blood orange',924,745],[1316,748,'Labneh, chilli',1117,705],[1139,515,'Pepper',1038,598]];
+  const people=[[117,209,['Lauzza'],103,327,2],[433,81,['Amil Raja'],442,265,0],[1007,135,['Ted','Childish'],1004,342,1],[1373,275,['Amber','Chow'],1288,361,3],[120,510,['Corbin Shaw'],275,426,4]];
+  const names=[];
+  function tag(cx,cy,lines,dx,dy,cls){cx*=K;cy*=K;dx*=K;dy*=K;const g=mk('g',{}),LH=34,PX=12,PY=8;svg.appendChild(g);
+    const ts=lines.map((l,i)=>{const t=mk('text',{class:cls});t.textContent=l;g.appendChild(t);return t;});
+    const w=Math.max(...ts.map(t=>t.getComputedTextLength()))+2*PX,h=lines.length*LH+2*PY;let x=Math.min(Math.max(cx-w/2,10),W-10-w),y=cy-h/2;
+    ts.forEach((t,i)=>{t.setAttribute('x',x+PX);t.setAttribute('y',y+PY+LH*i+25);});
+    const ax=Math.min(Math.max(dx,x+10),x+w-10),ay=Math.min(Math.max(dy,y+6),y+h-6);
+    const add=e=>g.insertBefore(e,ts[0]);
+    add(mk('line',{x1:ax,y1:ay,x2:dx,y2:dy,stroke:'#101011',  'stroke-width':4.6,'stroke-linecap':'round'}));add(mk('circle',{cx:dx,cy:dy,r:6.6,fill:'#101011'}));
+    add(mk('line',{x1:ax,y1:ay,x2:dx,y2:dy,stroke:'#f6f7f7','stroke-width':2.4,'stroke-linecap':'round'}));add(mk('circle',{cx:dx,cy:dy,r:4.6,fill:'#f6f7f7'}));
+    add(mk('rect',{x:x-1.5,y:y-1.5,width:w+3,height:h+3,rx:8.5,fill:'none',stroke:'#f6f7f7','stroke-opacity':.6,'stroke-width':1.5}));add(mk('rect',{x,y,width:w,height:h,rx:7,fill:'#101011'}));return g;}
+  function build(){svg.textContent='';names.length=0;dishes.forEach(d=>tag(d[0],d[1],[d[2]],d[3],d[4],'td'));people.forEach(p=>names.push([tag(p[0],p[1],p[2],p[3],p[4],'tn'),p[5]]));paint();}
+  const cl=x=>Math.min(Math.max(x,0),1);
+  function paint(){const t=vid.currentTime,rest=vid.paused&&t<.05;names.forEach(([g,r])=>{let p=1;if(!rest){const u=1-Math.exp(-Math.max(t-.15-.26*r,0)/.2),v=Math.pow(cl((t-5.9-.07*r)/.38),1.8);p=cl((u-.55)/.25)*(1-cl(v*2.2));}g.style.opacity=p;});}
+  (function loop(){paint();requestAnimationFrame(loop);})();
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(build);build();})();
 /* table film plays when seen */
 const tf=$('#tablefilm');if(!still&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?tf.play().catch(()=>{}):tf.pause();}),{threshold:.25}).observe(tf);}else{tf.controls=true;tf.removeAttribute('loop');}
 /* guests: a name, then who they are */
