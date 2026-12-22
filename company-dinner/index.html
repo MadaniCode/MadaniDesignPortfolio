@@ -491,7 +491,7 @@ const tf=$('#tablefilm');if(!still&&'IntersectionObserver' in window){new Inters
 /* guests: a name, then who they are */
 (()=>{const box=$('#names'),gs=$$('.gname'),pp=$('#pp'),pn=$('#pn'),pw=$('#pw'),pr=$('#pr'),pl=$('#pl');let pinned=null;
   function show(g){gs.forEach(x=>{x.classList.toggle('on',x===g);x.setAttribute('aria-pressed',x===g);});box.classList.toggle('live',!!g);
-    pp.hidden=!(g&&g.dataset.p);if(g&&g.dataset.p){pp.src='img/guest-'+g.dataset.p+'.jpg';pp.alt='Portrait of '+g.textContent+', printed in grey ink';}
+    pp.hidden=!(g&&g.dataset.p);if(g&&g.dataset.p){pp.src='img/guest-'+g.dataset.p+'.jpg?v=2';pp.alt='Portrait of '+g.textContent+', printed in grey ink';}
     if(!g){pn.textContent='00 / 15';pw.textContent='Fifteen names';pr.textContent='';pl.innerHTML='';return;}
     pn.textContent=String(+g.dataset.i+1).padStart(2,'0')+' / 15';pw.textContent=g.textContent;pr.textContent=(g.dataset.note?g.dataset.note+'. ':'')+(g.dataset.role||'Practice TBA');
     pl.innerHTML=g.dataset.h?g.dataset.h.split(',').map(h=>'<a href="https://www.instagram.com/'+h+'/">'+I('ig')+' @'+h+'</a>').join(''):'<span class="num">@TBA</span>';}
