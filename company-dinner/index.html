@@ -28,11 +28,15 @@ img,video{max-width:100%;height:auto;display:block}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* selecting text blurs it instead of painting it blue */
+::selection{background:#dcdcd8;color:inherit}
+@supports not (font:-apple-system-body){
 ::selection{color:transparent;background:transparent;text-shadow:0 0 .055em var(--ink),0 0 .055em var(--ink)}
 .line[aria-pressed="true"] ::selection,.btn.solid::selection,.btn[aria-pressed="true"]::selection,.title::selection{text-shadow:0 0 .055em #fff,0 0 .055em #fff}
 .num::selection,.note::selection,.meta .who::selection,.prole::selection{text-shadow:0 0 .055em var(--soft),0 0 .055em var(--soft)}
+}
 ul,ol{list-style:none;margin:0;padding:0}
-button{font:inherit;color:inherit}
+button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;border-radius:0;margin:0;background:none;border:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ic{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-.15em}
 .num{color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .pill{display:inline-block;background:var(--tag);border-radius:99px;padding:3px 11px;font-size:14px}
@@ -87,7 +91,7 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .film{padding:calc(var(--m) + 52px) var(--m) 0}
 .film .frame{aspect-ratio:16/9;background:#f6f6f4;overflow:hidden}
 .film video{width:100%;height:100%;object-fit:cover}
-@media (max-width:600px) and (orientation:portrait){.film{padding-top:var(--m)}.film .frame{aspect-ratio:auto;height:calc(100svh - 2*var(--m) - 74px);min-height:420px}}
+@media (max-width:600px) and (orientation:portrait){.film{padding-top:var(--m)}.film .frame{aspect-ratio:auto;height:calc(100vh - 2*var(--m) - 140px);height:calc(100svh - 2*var(--m) - 74px);min-height:420px}}
 .ctl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btn{background:var(--paper);border:1px solid var(--ink);padding:7px 13px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:36px}
 .btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -160,7 +164,7 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .prof .plinks a:hover{text-decoration:underline}
 .prof .plinks .ic{margin-left:-.155em;vertical-align:0;translate:0 .045em}
 @media (max-width:900px){.names,.prof{grid-column:1/-1}
-  .prof{position:fixed;left:var(--m);right:var(--m);bottom:var(--m);top:auto;z-index:30;min-height:0!important;border:1px solid var(--ink);background:var(--paper);padding:12px 44px 14px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:4px;align-content:start;translate:0 calc(100% + var(--m) + 8px);visibility:hidden;transition:translate .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s;box-shadow:0 0 0 100vmax rgba(255,255,255,0)}
+  .prof{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m) + env(safe-area-inset-bottom,0px));top:auto;z-index:30;min-height:0!important;border:1px solid var(--ink);background:var(--paper);padding:12px 44px 14px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:4px;align-content:start;translate:0 calc(100% + var(--m) + 8px);visibility:hidden;transition:translate .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s;box-shadow:0 0 0 100vmax rgba(255,255,255,0)}
   .prof.open{translate:0 0;visibility:visible;transition:translate .38s cubic-bezier(.2,.7,.2,1)}
   .prof>:not(.pclose){grid-column:2}.prof .pph{grid-column:1;grid-row:1/6;width:84px;margin:0;align-self:start}.prof .pph.wide{width:118px}
   .prof:not(:has(.pph:not([hidden])))>:not(.pclose){grid-column:1/-1}
@@ -480,7 +484,7 @@ dialog.lb::backdrop{background:var(--paper)}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* logo film */
 const v=$('#film'),s=$('#sound'),a=$('#again');
-if(matchMedia('(max-width:600px) and (orientation:portrait)').matches){v.poster='poster-tall.png';v.src='sting-tall.mp4';}
+if(matchMedia('(max-width:600px) and (orientation:portrait)').matches){v.poster='poster-tall.png';v.src='sting-tall.mp4';v.load();}
 const I=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 function label(){s.innerHTML=v.paused&&still?I('play')+'Play the film':(v.muted?I('sound')+'Sound on':I('mute')+'Sound off');}
 if(!still){v.play().catch(()=>{});}else{v.removeAttribute('loop');a.hidden=true;}
@@ -519,10 +523,10 @@ function show(jump){const b=set[li],im=b.querySelector('img'),m=b.parentElement.
   [...lbt.children].forEach((t,i)=>{t.setAttribute('aria-current',i===li);if(i===li)t.scrollIntoView({block:'nearest',inline:'center',behavior:jump||still?'auto':'smooth'});});}
 document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b||e.defaultPrevented)return;set=$$('.shot[data-group="'+b.dataset.group+'"]').filter(x=>!x.closest('[hidden]'));li=set.indexOf(b);
   lbt.innerHTML=set.map((x,i)=>{const im=x.querySelector('img');return '<button type="button" class="thumb" data-i="'+i+'" aria-label="Image '+(i+1)+': '+im.alt.replace(/"/g,'&quot;')+'"><img src="'+im.getAttribute('src')+'" alt="" draggable="false"></button>';}).join('');
-  lbt.hidden=set.length<2;lb.showModal();show(true);$('#lbclose').focus();});
+  lbt.hidden=set.length<2;if(lb.showModal)lb.showModal();else lb.setAttribute("open","");show(true);$('#lbclose').focus();});
 function move(d){li=(li+d+set.length)%set.length;show();}
 lbt.addEventListener('click',e=>{const t=e.target.closest('.thumb');if(t){li=+t.dataset.i;show();}});
-$('#lbstage').addEventListener('click',()=>{if(set.length>1)move(1);});$('#lbclose').addEventListener('click',()=>lb.close());
+$('#lbstage').addEventListener('click',()=>{if(set.length>1)move(1);});$('#lbclose').addEventListener('click',()=>{if(lb.close)lb.close();else lb.removeAttribute('open');});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}});
 lb.addEventListener('close',()=>{const b=set[li];if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'center'});}});
 /* table film: the labels are live type laid over the picture, so they are always in the page's own fonts */
