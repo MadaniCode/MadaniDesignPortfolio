@@ -87,6 +87,7 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .film{padding:calc(var(--m) + 52px) var(--m) 0}
 .film .frame{aspect-ratio:16/9;background:#f6f6f4;overflow:hidden}
 .film video{width:100%;height:100%;object-fit:cover}
+@media (max-width:600px) and (orientation:portrait){.film{padding-top:var(--m)}.film .frame{aspect-ratio:auto;height:calc(100svh - 2*var(--m) - 74px);min-height:420px}}
 .ctl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btn{background:var(--paper);border:1px solid var(--ink);padding:7px 13px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:36px}
 .btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -110,8 +111,8 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .wall.small .meta{display:none}
 .wall.small .own .meta{display:flex;font-size:14px}
 .wall.small.five{grid-template-columns:repeat(5,minmax(0,1fr))}
-.pieces .lab{grid-column:1/2}
-.pieces figure:nth-of-type(1){grid-column:2/3}
+.pieces{padding:0 var(--m)}.pieces .lab{margin:0 0 12px}
+.pgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.pieces .meta{font-size:14px;margin-top:6px}.pieces .vshot{aspect-ratio:4/5;background:#f3f4ec;overflow:hidden}.pieces video{width:100%;height:100%;object-fit:cover;display:block}
 .wall.small .num{font-size:12px}
 .wall.small .shot{aspect-ratio:4/5}
 .wall.small .shot img{height:100%;object-fit:cover}
@@ -141,6 +142,7 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 #tags{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #tags .tn{font:400 31px var(--sans)}
 #tags .td{font:400 32px var(--serif)}
+@media (max-width:600px){#tags .tn{font-size:59px}}
 #tags text{fill:#fff}
 #tags g{transition:opacity .12s linear}
 .tablecap{grid-column:5/6;font-size:15px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
@@ -152,11 +154,18 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .prof{grid-column:5/6;align-self:start;position:sticky;top:130px;background:var(--card);padding:14px 12px 16px;display:flex;flex-direction:column;gap:6px;min-height:220px;font-size:14px}
 .prof .pwho{font:400 clamp(24px,2.4vw,36px)/1 var(--serif);letter-spacing:-.02em;margin-top:auto}
 .prof .prole{color:var(--ink)}.prof .pbio{color:var(--soft);line-height:1.3}.prof .pbio:empty{display:none}
-.prof .pph{filter:grayscale(1);width:100%;height:auto;margin:8px 0 4px}.prof .pph[hidden]{display:none}.prof .pph+.pwho{margin-top:auto}
+.prof .pph{filter:grayscale(1);width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin:8px 0 4px}.prof .pph.wide{aspect-ratio:5/4}.prof .pclose{display:none}.prof .pph[hidden]{display:none}.prof .pph+.pwho{margin-top:auto}
 .prof .plinks{display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
 .prof .plinks a{display:inline-flex;gap:5px;align-items:center;text-decoration:none}
 .prof .plinks a:hover{text-decoration:underline}
-@media (max-width:900px){.prof .pph{position:absolute;right:10px;top:10px;width:64px;margin:0}.prof:has(.pph:not([hidden])){min-height:102px;padding-right:86px}.names,.prof{grid-column:1/-1}.prof{order:-1;position:sticky;top:calc(var(--m) + 46px);min-height:0;border:1px solid var(--ink);background:var(--paper);z-index:7}.prof .pwho{margin-top:4px}}
+@media (max-width:900px){.names,.prof{grid-column:1/-1}
+  .prof{position:fixed;left:var(--m);right:var(--m);bottom:var(--m);top:auto;z-index:30;min-height:0!important;border:1px solid var(--ink);background:var(--paper);padding:12px 44px 14px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:4px;align-content:start;translate:0 calc(100% + var(--m) + 8px);visibility:hidden;transition:translate .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s;box-shadow:0 0 0 100vmax rgba(255,255,255,0)}
+  .prof.open{translate:0 0;visibility:visible;transition:translate .38s cubic-bezier(.2,.7,.2,1)}
+  .prof>:not(.pclose){grid-column:2}.prof .pph{grid-column:1;grid-row:1/6;width:84px;margin:0;align-self:start}.prof .pph.wide{width:118px}
+  .prof:not(:has(.pph:not([hidden])))>:not(.pclose){grid-column:1/-1}
+  .prof .pwho{margin-top:0}.prof .pph+.pwho{margin-top:0}
+  .prof .pclose{display:grid;place-items:center;position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;font-size:15px;cursor:pointer}
+  @media (min-width:600px){.prof{left:auto;width:min(440px,calc(100vw - 2*var(--m)))}.prof .pph{width:110px}.prof .pph.wide{width:150px}}}
 /* partnership */
 .offer{border-top:1px solid var(--ink);padding-top:8px;font:400 clamp(22px,2.6vw,38px)/1.12 var(--serif);letter-spacing:-.015em}
 .offer:first-child{grid-column:1/3}.offer:last-child{grid-column:3/5}
@@ -220,10 +229,12 @@ dialog.lb::backdrop{background:var(--paper)}
   .wall.small{grid-template-columns:repeat(4,minmax(0,1fr))}
   #setup.wall.small,.wall.small.five{grid-template-columns:repeat(3,minmax(0,1fr))}
   .wall.small:has(.own){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pieces .lab,.pieces figure:nth-of-type(1){grid-column:auto}.pieces .lab{grid-column:1/-1}
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .title{font-size:clamp(46px,15vw,96px)}
+  .title{font-size:clamp(46px,15vw,96px);position:static;mix-blend-mode:normal;color:var(--ink)}
 }
+@media (max-width:900px){.wall.small.five:has(.own){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wall.small.five:has(.own){grid-template-columns:repeat(2,minmax(0,1fr))}.wall.small.five .own{grid-column:1/-1}.wall.small.five .own .shot{aspect-ratio:1600/2260}}
 </style>
 </head>
 <body>
@@ -279,10 +290,15 @@ dialog.lb::backdrop{background:var(--paper)}
   <div class="grid"><p class="lab">How it should feel</p><div class="say"><p>Like eating at someone’s home.</p><p>Good food. Low light. Paper on the table.</p></div>
   </div>
   <div class="spacer"></div>
-  <div class="grid pieces"><p class="lab">What we have made</p>
-    <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: The mark"><img src="img/brand-lockup.jpg" width="1000" height="1250" alt="The ornate C above the word Company in Times" loading="lazy" draggable="false"></button><div class="meta"><span class="what">The mark</span><span class="who">Ornate C over the wordmark</span></div></figure>
+  <div class="pieces"><p class="lab">What we have made</p>
+   <div class="pgrid">
+    <figure class="card" style="margin:0"><div class="vshot"><video id="cmark" src="cmark.mp4" poster="img/brand-mark.jpg" width="600" height="750" muted loop playsinline preload="metadata" aria-label="The letter C printed in green ink. It grows its flourish, holds, and returns to a plain C."></video></div><div class="meta"><span class="what">The mark</span><span class="who">A plain C that flourishes</span></div></figure>
     <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: Three wordmarks"><img src="img/brand-wordmarks.jpg" width="1000" height="1250" alt="The word Company three times: plain Times, a faceted version and an ornate version" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Three wordmarks</span><span class="who">Plain, faceted, ornate</span></div></figure>
-    <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: Four colours"><img src="img/brand-colours.jpg" width="1000" height="1250" alt="Four frames of the logo film in green, blue, pink and red, each printed in rough ink" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Four colours</span><span class="who">From the logo film</span></div></figure>
+    <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: One colour"><img src="img/brand-colour.jpg" width="1000" height="1250" alt="A full field of green ink with the ornate Company wordmark left as bare paper" loading="lazy" draggable="false"></button><div class="meta"><span class="what">One colour</span><span class="who">Green ink on paper</span></div></figure>
+    <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: Menu"><img src="img/menu.jpg" width="1600" height="2260" alt="A menu card printed in green ink inside a ruled frame. The ornate Company wordmark sits at the top, above four numbered courses." loading="lazy" draggable="false"></button><div class="meta"><span class="what">Menu</span><span class="who">Draft. The dishes are a first guess</span></div></figure>
+    <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: Place card"><img src="img/brand-placecard.jpg" width="1000" height="1250" alt="A folded place card in green ink: the mark, a guest name and the words Company dinner" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Place card</span><span class="who">Mockup</span></div></figure>
+    <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: Coaster"><img src="img/brand-coaster.jpg" width="1000" height="1250" alt="A round paper coaster with the ornate C inside a ruled ring, in green ink" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Coaster</span><span class="who">Mockup</span></div></figure>
+   </div>
   </div>
 </section>
 
@@ -351,7 +367,7 @@ dialog.lb::backdrop{background:var(--paper)}
   <div class="spacer"></div>
   <div class="grid">
     <ol class="names" id="names" aria-label="Proposed guests"><li><button type="button" class="gname" data-i="0" data-p="amil" data-role="Electronic producer &amp; DJ" data-bio="London artist. His tape Ephemera brings together UK dubstep, R&amp;B and electronic production." data-h="amilraja" aria-controls="prof">Amil Raja</button></li><li><button type="button" class="gname" data-i="1" data-p="ted" data-role="Graphic designer &amp; creative director" data-bio="Instagram flyers, YAP merch, community events and graphics for Stüssy. Worked on Figma’s Source Material." data-h="tedchildish" aria-controls="prof">Ted Childish</button></li><li><button type="button" class="gname" data-i="2" data-p="thrtnmo" data-role="Creative director &amp; music video director" data-bio="Directed and designed the titles for Saint Ludo and Ceebo’s “Mayday” video." data-h="thrtnmo" aria-controls="prof">Thrtnmo</button></li><li><button type="button" class="gname" data-i="3" data-p="madani" data-role="Host, designer &amp; content strategist" data-bio="Co-founded Keep Magazine. Works across editorial design, video and how studios get their work seen." data-h="madanivision" aria-controls="prof">Madani</button></li><li><button type="button" class="gname" data-i="4" data-role="Role TBC" data-bio="" data-h="" aria-controls="prof">Zee</button></li><li><button type="button" class="gname" data-i="5" data-role="Actor &amp; model" data-bio="Played Ziba, the lead in Sasha Nathwani’s Last Swim, after her screen debut in Luna Carmoon’s Hoard." data-h="debahekmat" aria-controls="prof">Deba Hekmat</button></li><li><button type="button" class="gname" data-i="6" data-role="Executive producer" data-bio="Co-leads London production company Friends Are Always Welcomed (FAAW), making visuals with artists including PinkPantheress and Jim Legxacy." data-h="oniqur" aria-controls="prof">Oniqur Rahman</button></li><li><button type="button" class="gname" data-i="7" data-role="Directing duo" data-bio="Arran Ashan and Mustafa “Musti” Mohamoud make surreal, satirical films rooted in London life, plus commercial work like Nike’s Wayne Rooney spot." data-h="burnermunde" data-note="A duo" aria-controls="prof">Burnermunde</button></li><li><button type="button" class="gname" data-i="8" data-role="Role TBC" data-bio="" data-h="" aria-controls="prof">Steph</button></li><li><button type="button" class="gname" data-i="9" data-role="Actor &amp; creative" data-bio="Won two British Independent Film Awards for playing Sumaya in Rocks. Starred in and executive produced the short Muna." data-h="kosarali__" aria-controls="prof">Kosar Ali</button></li><li><button type="button" class="gname" data-i="10" data-role="Fashion content creator" data-bio="Founder of Londoners in London, a street-style project on how people in London use clothes to express themselves." data-h="michellebellucci,londonersinlondon_" aria-controls="prof">Michelle Bellucci</button></li><li><button type="button" class="gname" data-i="11" data-role="Fashion writer &amp; trend forecaster" data-bio="Works at Doji. Has written for Dazed and Hypebae." data-h="ambersiwei" aria-controls="prof">Amber Chow</button></li><li><button type="button" class="gname" data-i="12" data-role="Photographer &amp; creative director" data-bio="London-based, across fashion campaigns, editorials and music videos." data-h="simran_k_01" aria-controls="prof">Simran Kaur</button></li><li><button type="button" class="gname" data-i="13" data-role="Multimedia artist" data-bio="Sheffield-born. Explores British identity, folklore and masculinity. Co-made the film Which Way Now? with Alasdair McLellan." data-h="corbinshaww" aria-controls="prof">Corbin Shaw</button></li><li><button type="button" class="gname" data-i="14" data-role="Director" data-bio="Music videos for PinkPantheress, Jim Legxacy and Niko B." data-h="la.uzza" aria-controls="prof">Lauzza</button></li></ol>
-    <aside class="prof" id="prof" aria-live="polite"><span class="num" id="pn">00 / 15</span><img class="pph" id="pp" alt="" hidden><span class="pwho" id="pw">Fifteen names</span><span class="prole" id="pr"></span><span class="pbio" id="pb"></span><span class="plinks" id="pl"></span></aside>
+    <aside class="prof" id="prof" aria-live="polite"><span class="num" id="pn">00 / 15</span><img class="pph" id="pp" alt="" hidden><span class="pwho" id="pw">Fifteen names</span><span class="prole" id="pr"></span><span class="pbio" id="pb"></span><span class="plinks" id="pl"></span><button type="button" class="pclose" id="pc" aria-label="Close profile"></button></aside>
   </div>
 </section>
 
@@ -360,8 +376,7 @@ dialog.lb::backdrop{background:var(--paper)}
   <h2 class="title">To take home</h2>
   <div class="grid"><p class="lab">What they leave with</p><div class="say"><p>A menu printed for the night.</p><p>An invite worth keeping.</p><p>Something small to take home.</p></div></div>
   <div class="spacer"></div>
-  <ol class="grid wall small">
-<li class="card own"><button type="button" class="shot" data-group="leave" aria-label="Open larger: Menu"><img src="img/menu.jpg" width="1600" height="2260" alt="A menu card printed in green ink inside a ruled frame. The ornate Company wordmark sits at the top, above four numbered courses." loading="lazy" draggable="false"></button><div class="meta"><span class="what">Menu</span><span class="who">Draft. The dishes are a first guess</span></div></li>
+  <ol class="grid wall small five">
 <li class="card own"><button type="button" class="shot" data-group="leave" aria-label="Open larger: Invite"><img src="img/invite.jpg" width="1600" height="2260" alt="An invite card in the same green ink and frame. It reads: Company dinner. You are in good company. No tickets. No agenda." loading="lazy" draggable="false"></button><div class="meta"><span class="what">Invite</span><span class="who">Draft. Date and venue to come</span></div></li>
 <li class="card" data-cat="print"><button type="button" class="shot" data-group="leave" aria-label="Open larger: Printed identity and menu laid out in sunlight"><img src="ref/r01.jpg" width="880" height="1100" alt="Printed identity and menu laid out in sunlight" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Printed identity and menu laid out in sunlight</span><span class="who">Print. <a href="https://gomiparis.com/work/sit-with-us">Gomi Studio / Sit With Us</a></span></div></li>
 <li class="card" data-cat="print"><button type="button" class="shot" data-group="leave" aria-label="Open larger: Sit With Us printed cover photographed on the ground"><img src="ref/r11.jpg" width="880" height="1100" alt="Sit With Us printed cover photographed on the ground" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Sit With Us printed cover photographed on the ground</span><span class="who">Print. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
@@ -385,7 +400,7 @@ dialog.lb::backdrop{background:var(--paper)}
 <section id="ask">
   <div class="sechead" aria-hidden="true"><span class="num">08</span></div>
   <h2 class="title">The ask</h2>
-  <div class="grid"><p class="lab">The whole night</p><div class="say"><p>£3,025 pays for the first dinner.</p><p>Take the whole night.</p><p>Or pick the parts you want.</p></div></div>
+  <div class="grid"><p class="lab">The whole night</p><div class="say"><p>£3,200 pays for the first dinner.</p><p>Take the whole night.</p><p>Or pick the parts you want.</p></div></div>
   <div class="spacer"></div>
   <ol class="lines" id="lines">
 <li><button type="button" class="line" aria-pressed="false" data-amt="270" data-name="The room"><span class="num">01</span><span class="nm">The room</span><span class="ds">Studio hire, cleaning, insurance</span><span class="amt">£270</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li>
@@ -397,12 +412,13 @@ dialog.lb::backdrop{background:var(--paper)}
 <li><button type="button" class="line" aria-pressed="false" data-amt="60" data-name="Print"><span class="num">07</span><span class="nm">Print</span><span class="ds">Invites and menus</span><span class="amt">£60</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li>
 <li><button type="button" class="line" aria-pressed="false" data-amt="200" data-name="Photography"><span class="num">08</span><span class="nm">Photography</span><span class="ds">One photographer</span><span class="amt">£200</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li>
 <li><button type="button" class="line" aria-pressed="false" data-amt="100" data-name="Transport"><span class="num">09</span><span class="nm">Transport</span><span class="ds">Getting it all there</span><span class="amt">£100</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li>
-<li><button type="button" class="line" aria-pressed="false" data-amt="270" data-name="Contingency"><span class="num">10</span><span class="nm">Contingency</span><span class="ds">Ten percent</span><span class="amt">£270</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li>
-<li><button type="button" class="line" aria-pressed="false" data-amt="25" data-name="Domain"><span class="num">11</span><span class="nm">Domain</span><span class="ds">A web address for the dinner</span><span class="amt">£25</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li>
+<li><button type="button" class="line" aria-pressed="false" data-amt="150" data-name="To take home"><span class="num">10</span><span class="nm">To take home</span><span class="ds">Something small for each guest</span><span class="amt">£150</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li>
+<li><button type="button" class="line" aria-pressed="false" data-amt="295" data-name="Contingency"><span class="num">11</span><span class="nm">Contingency</span><span class="ds">About ten percent</span><span class="amt">£295</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li>
+<li><button type="button" class="line" aria-pressed="false" data-amt="25" data-name="Domain"><span class="num">12</span><span class="nm">Domain</span><span class="ds">A web address for the dinner</span><span class="amt">£25</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li>
   </ol>
   <div class="tally" role="group" aria-label="What you have picked">
     <span class="bar" aria-hidden="true"><span id="prog"></span></span>
-    <span class="share"><span class="lbl">Your share</span><span id="share">£0</span><span class="of">of £3,025</span></span>
+    <span class="share"><span class="lbl">Your share</span><span id="share">£0</span><span class="of">of £3,200</span></span>
     <span class="sum" id="sum" aria-live="polite"></span>
     <span class="acts"><button type="button" class="btn" id="allbtn"></button><a class="btn solid" id="mailbtn" href="mailto:madanidesign@gmail.com?subject=Company%20dinner"></a></span>
   </div>
@@ -422,6 +438,7 @@ dialog.lb::backdrop{background:var(--paper)}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* logo film */
 const v=$('#film'),s=$('#sound'),a=$('#again');
+if(matchMedia('(max-width:600px) and (orientation:portrait)').matches){v.poster='poster-tall.png';v.src='sting-tall.mp4';}
 const I=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 function label(){s.innerHTML=v.paused&&still?I('play')+'Play the film':(v.muted?I('sound')+'Sound on':I('mute')+'Sound off');}
 if(!still){v.play().catch(()=>{});}else{v.removeAttribute('loop');a.hidden=true;}
@@ -467,15 +484,15 @@ $('#lbstage').addEventListener('click',()=>{if(set.length>1)move(1);});$('#lbclo
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}});
 lb.addEventListener('close',()=>{const b=set[li];if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'center'});}});
 /* table film: the labels are live type laid over the picture, so they are always in the page's own fonts */
-(()=>{const svg=$('#tags'),vid=$('#tablefilm'),K=.96,NS='http://www.w3.org/2000/svg',W=1440;
+(()=>{const svg=$('#tags'),vid=$('#tablefilm'),K=.96,NS='http://www.w3.org/2000/svg',W=1440,SM=innerWidth<=600;
   const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
   const dishes=[[650,400,'Saffron roast chicken',650,508],[455,455,'Salted butter',441,575],[905,440,'Potato salad',763,574],[495,584,'Salt',700,602],[433,682,'Water',690,652],[631,797,'Cured trout',755,672],[860,906,'Clementines',887,663],[1050,834,'Burrata, blood orange',924,745],[1316,748,'Labneh, chilli',1117,705],[1139,515,'Pepper',1038,598]];
   const people=[[117,209,['Lauzza'],103,327,2],[433,81,['Amil Raja'],442,265,0],[1007,135,['Ted','Childish'],1004,342,1],[1373,275,['Amber','Chow'],1288,361,3],[120,510,['Corbin Shaw'],275,426,4]];
   const names=[];
-  function tag(cx,cy,lines,dx,dy,cls){cx*=K;cy*=K;dx*=K;dy*=K;const g=mk('g',{}),LH=34,PX=12,PY=8;svg.appendChild(g);
+  function tag(cx,cy,lines,dx,dy,cls){cx*=K;cy*=K;dx*=K;dy*=K;const g=mk('g',{}),F=SM?1.9:1,LH=34*F,PX=12*F,PY=8*F;if(SM&&cls==='td')g.style.display='none';svg.appendChild(g);
     const ts=lines.map((l,i)=>{const t=mk('text',{class:cls});t.textContent=l;g.appendChild(t);return t;});
     const w=Math.max(...ts.map(t=>t.getComputedTextLength()))+2*PX,h=lines.length*LH+2*PY;let x=Math.min(Math.max(cx-w/2,10),W-10-w),y=cy-h/2;
-    ts.forEach((t,i)=>{t.setAttribute('x',x+PX);t.setAttribute('y',y+PY+LH*i+25);});
+    ts.forEach((t,i)=>{t.setAttribute('x',x+PX);t.setAttribute('y',y+PY+LH*i+25*F);});
     const ax=Math.min(Math.max(dx,x+10),x+w-10),ay=Math.min(Math.max(dy,y+6),y+h-6);
     const add=e=>g.insertBefore(e,ts[0]);
     add(mk('line',{x1:ax,y1:ay,x2:dx,y2:dy,stroke:'#101011',  'stroke-width':4.6,'stroke-linecap':'round'}));add(mk('circle',{cx:dx,cy:dy,r:6.6,fill:'#101011'}));
@@ -487,21 +504,29 @@ lb.addEventListener('close',()=>{const b=set[li];if(b){b.focus({preventScroll:tr
   (function loop(){paint();requestAnimationFrame(loop);})();
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(build);build();})();
 /* table film plays when seen */
+const cm=$('#cmark');if(!still&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?cm.play().catch(()=>{}):cm.pause();}),{threshold:.3}).observe(cm);}
 const tf=$('#tablefilm');if(!still&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?tf.play().catch(()=>{}):tf.pause();}),{threshold:.25}).observe(tf);}else{tf.controls=true;tf.removeAttribute('loop');}
 /* guests: a name, then who they are */
-(()=>{const box=$('#names'),gs=$$('.gname'),pp=$('#pp'),pn=$('#pn'),pw=$('#pw'),pr=$('#pr'),pb=$('#pb'),pl=$('#pl');let pinned=null;
+(()=>{const box=$('#names'),gs=$$('.gname'),pp=$('#pp'),pn=$('#pn'),pw=$('#pw'),pr=$('#pr'),pb=$('#pb'),pl=$('#pl'),prof=$('#prof'),pc=$('#pc');let pinned=null;pc.innerHTML=I('close');
   function show(g){gs.forEach(x=>{x.classList.toggle('on',x===g);x.setAttribute('aria-pressed',x===g);});box.classList.toggle('live',!!g);
-    pp.hidden=!(g&&g.dataset.p);if(g&&g.dataset.p){pp.src='img/guest-'+g.dataset.p+'.jpg?v=4';pp.alt='Portrait of '+g.textContent+', black and white';}
+    pp.hidden=!(g&&g.dataset.p);if(g&&g.dataset.p){pp.src='img/guest-'+g.dataset.p+'.jpg?v=3';pp.alt='Portrait of '+g.textContent+', black and white';pp.classList.toggle('wide',g.dataset.p==='burnermunde');}
+    prof.classList.toggle('open',!!g);
     if(!g){pn.textContent='00 / 15';pw.textContent='Fifteen names';pr.textContent='';pb.textContent='';pl.innerHTML='';return;}
     pn.textContent=String(+g.dataset.i+1).padStart(2,'0')+' / 15';pw.textContent=g.textContent;pr.textContent=g.dataset.role||'Role TBC';pb.textContent=g.dataset.bio||'';
     pl.innerHTML=g.dataset.h?g.dataset.h.split(',').map(h=>'<a href="https://www.instagram.com/'+h+'/">'+I('ig')+' @'+h+'</a>').join(''):'<span class="num">Instagram TBC</span>';}
   gs.forEach(g=>{g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(g);});g.addEventListener('focus',()=>show(g));
     g.addEventListener('click',()=>{pinned=pinned===g?null:g;show(pinned);});});
-  box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')show(pinned);});show(null);})();
+  box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')show(pinned);});
+  pc.addEventListener('click',()=>{pinned=null;show(null);if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&pinned){pinned=null;show(null);}});
+  /* the card keeps the height of its tallest profile, so nothing below it moves */
+  function fit(){prof.style.minHeight='';if(innerWidth<=900){show(pinned);return;}let m=0;gs.forEach(g=>{show(g);m=Math.max(m,prof.offsetHeight);});show(pinned);prof.style.minHeight=m+'px';}
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&innerWidth<=900&&prof.classList.contains('open')){pinned=null;show(null);}})).observe($('#guests'));
+  fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
 /* the ask */
 const ls=$$('.line'),sum=$('#sum'),share=$('#share'),prog=$('#prog'),mail=$('#mailbtn'),allb=$('#allbtn'),gbp=n=>'£'+n.toLocaleString('en-GB');
 function tally(){const on=ls.filter(l=>l.getAttribute('aria-pressed')==='true'),t=on.reduce((x,l)=>x+ +l.dataset.amt,0),all=on.length===ls.length;
-  share.textContent=gbp(t);prog.style.width=(t/30.25)+'%';sum.textContent=on.length===0?'Nothing picked yet.':all?'The whole night. Thank you.':on.length+(on.length===1?' part picked.':' parts picked.');
+  share.textContent=gbp(t);prog.style.width=(t/32)+'%';sum.textContent=on.length===0?'Nothing picked yet.':all?'The whole night. Thank you.':on.length+(on.length===1?' part picked.':' parts picked.');
   allb.innerHTML=all?I('close')+'Clear':I('check')+'Take the whole night';
   const body=on.length?'I would like to back:\n'+on.map(l=>'- '+l.dataset.name+', '+gbp(+l.dataset.amt)).join('\n')+'\n\nTotal: '+gbp(t):'';
   mail.href='mailto:madanidesign@gmail.com?subject='+encodeURIComponent('Company dinner')+(body?'&body='+encodeURIComponent(body):'');mail.innerHTML=I('mail')+(on.length?'Send by email':'Write to us');}
