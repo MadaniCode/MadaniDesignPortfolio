@@ -152,7 +152,7 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .prof{grid-column:5/6;align-self:start;position:sticky;top:130px;background:var(--card);padding:14px 12px 16px;display:flex;flex-direction:column;gap:6px;min-height:220px;font-size:14px}
 .prof .pwho{font:400 clamp(24px,2.4vw,36px)/1 var(--serif);letter-spacing:-.02em;margin-top:auto}
 .prof .prole{color:var(--soft)}
-.prof .pph{width:100%;height:auto;margin:8px 0 4px}.prof .pph[hidden]{display:none}.prof .pph+.pwho{margin-top:auto}
+.prof .pph{filter:grayscale(1);width:100%;height:auto;margin:8px 0 4px}.prof .pph[hidden]{display:none}.prof .pph+.pwho{margin-top:auto}
 .prof .plinks{display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
 .prof .plinks a{display:inline-flex;gap:5px;align-items:center;text-decoration:none}
 .prof .plinks a:hover{text-decoration:underline}
@@ -491,7 +491,7 @@ const tf=$('#tablefilm');if(!still&&'IntersectionObserver' in window){new Inters
 /* guests: a name, then who they are */
 (()=>{const box=$('#names'),gs=$$('.gname'),pp=$('#pp'),pn=$('#pn'),pw=$('#pw'),pr=$('#pr'),pl=$('#pl');let pinned=null;
   function show(g){gs.forEach(x=>{x.classList.toggle('on',x===g);x.setAttribute('aria-pressed',x===g);});box.classList.toggle('live',!!g);
-    pp.hidden=!(g&&g.dataset.p);if(g&&g.dataset.p){pp.src='img/guest-'+g.dataset.p+'.jpg?v=2';pp.alt='Portrait of '+g.textContent+', printed in grey ink';}
+    pp.hidden=!(g&&g.dataset.p);if(g&&g.dataset.p){pp.src='img/guest-'+g.dataset.p+'.jpg?v=3';pp.alt='Portrait of '+g.textContent+', black and white';}
     if(!g){pn.textContent='00 / 15';pw.textContent='Fifteen names';pr.textContent='';pl.innerHTML='';return;}
     pn.textContent=String(+g.dataset.i+1).padStart(2,'0')+' / 15';pw.textContent=g.textContent;pr.textContent=(g.dataset.note?g.dataset.note+'. ':'')+(g.dataset.role||'Practice TBA');
     pl.innerHTML=g.dataset.h?g.dataset.h.split(',').map(h=>'<a href="https://www.instagram.com/'+h+'/">'+I('ig')+' @'+h+'</a>').join(''):'<span class="num">@TBA</span>';}
