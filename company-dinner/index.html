@@ -10,7 +10,7 @@
 <meta property="og:description" content="An invite-only dinner in London. One table.">
 <meta property="og:image" content="poster.png">
 <title>Company Dinner</title>
-<meta name="description" content="A working preview of a one-page pitch for Company, an invite-only dinner in London. The logo film, our own brand pieces and a small set of mood references, the venue and how it will be set, a looping film of the table, two partnership versions, and the ask as a list of costs a backer can pick from and send by email.">
+<meta name="description" content="A working preview of a one-page pitch for Company, an invite-only dinner in London. The logo film, our own brand pieces, with mood references set into each section, the venue and how it will be set, a looping film of the table, two partnership versions, and the ask as a list of costs a backer can pick from and send by email.">
 <style>
 @font-face{font-family:"Grot";src:url("sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :root{
@@ -71,6 +71,7 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .nav .panel li:nth-child(5){animation-delay:175ms}
 .nav .panel li:nth-child(6){animation-delay:210ms}
 .nav .panel li:nth-child(7){animation-delay:245ms}
+.nav .panel li:nth-child(8){animation-delay:280ms}
 .nav .panel[hidden]{display:none}
 .nav .panel a{display:flex;gap:14px;padding:5px 0;font:400 26px/1.05 var(--serif);letter-spacing:-.02em}
 .nav .panel .num{font:400 13px/2 var(--sans);width:1.6em}
@@ -107,6 +108,10 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .meta .who{color:var(--soft);font-size:13.5px}
 .wall.small{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .wall.small .meta{display:none}
+.wall.small .own .meta{display:flex;font-size:14px}
+.wall.small.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pieces .lab{grid-column:1/2}
+.pieces figure:nth-of-type(1){grid-column:2/3}
 .wall.small .num{font-size:12px}
 .wall.small .shot{aspect-ratio:4/5}
 .wall.small .shot img{height:100%;object-fit:cover}
@@ -212,7 +217,9 @@ dialog.lb::backdrop{background:var(--paper)}
   .say,.lab,.lab.side,.tablefilm,.tablecap,.offer:first-child,.offer:nth-child(2),.reach{grid-column:1/-1}
   .mock{grid-column:span 1}
   .wall.small{grid-template-columns:repeat(4,minmax(0,1fr))}
-  #setup.wall.small{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #setup.wall.small,.wall.small.five{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wall.small:has(.own){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pieces .lab,.pieces figure:nth-of-type(1){grid-column:auto}.pieces .lab{grid-column:1/-1}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .title{font-size:clamp(46px,15vw,96px)}
 }
@@ -250,8 +257,9 @@ dialog.lb::backdrop{background:var(--paper)}
 <li><a href="#night"><span class="num">03</span>The night</a></li>
 <li><a href="#venue"><span class="num">04</span>The venue</a></li>
 <li><a href="#guests"><span class="num">05</span>Guests</a></li>
-<li><a href="#partnership"><span class="num">06</span>Partnership</a></li>
-<li><a href="#ask"><span class="num">07</span>The ask</a></li>
+<li><a href="#leave"><span class="num">06</span>To take home</a></li>
+<li><a href="#partnership"><span class="num">07</span>Partnership</a></li>
+<li><a href="#ask"><span class="num">08</span>The ask</a></li>
   </ol></div>
 </nav>
 
@@ -270,31 +278,11 @@ dialog.lb::backdrop{background:var(--paper)}
   <div class="grid"><p class="lab">How it should feel</p><div class="say"><p>Like eating at someone’s home.</p><p>Good food. Low light. Paper on the table.</p></div>
   </div>
   <div class="spacer"></div>
-  <div class="grid"><p class="lab" style="grid-column:1/-1">What we have made</p></div>
-  <div class="grid pieces" style="margin-top:10px">
+  <div class="grid pieces"><p class="lab">What we have made</p>
     <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: The mark"><img src="img/brand-lockup.jpg" width="1000" height="1250" alt="The ornate C above the word Company in Times" loading="lazy" draggable="false"></button><div class="meta"><span class="what">The mark</span><span class="who">Ornate C over the wordmark</span></div></figure>
     <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: Three wordmarks"><img src="img/brand-wordmarks.jpg" width="1000" height="1250" alt="The word Company three times: plain Times, a faceted version and an ornate version" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Three wordmarks</span><span class="who">Plain, faceted, ornate</span></div></figure>
     <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: Four colours"><img src="img/brand-colours.jpg" width="1000" height="1250" alt="Four frames of the logo film in green, blue, pink and red, each printed in rough ink" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Four colours</span><span class="who">From the logo film</span></div></figure>
-    <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: Menu"><img src="img/menu.jpg" width="1600" height="2260" alt="A menu card printed in green ink inside a ruled frame. The ornate Company wordmark sits at the top, above four numbered courses." loading="lazy" draggable="false"></button><div class="meta"><span class="what">Menu</span><span class="who">Draft. The dishes are a first guess</span></div></figure>
-    <figure class="card" style="margin:0"><button type="button" class="shot" data-group="brand" aria-label="Open larger: Invite"><img src="img/invite.jpg" width="1600" height="2260" alt="An invite card in the same green ink and frame. It reads: Company dinner. You are in good company. No tickets. No agenda." loading="lazy" draggable="false"></button><div class="meta"><span class="what">Invite</span><span class="who">Draft. Date and venue to come</span></div></figure>
   </div>
-  <div class="spacer"></div>
-  <div class="grid"><p class="lab" style="grid-column:1/-1;padding-bottom:10px">What we are looking at</p>
-  </div>
-  <ol class="grid wall small" id="wall">
-<li class="card" data-cat="room"><span class="num">01</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Long timber table with mixed chairs"><img src="ref/r00.jpg" width="880" height="1100" alt="Long timber table with mixed chairs" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Long timber table with mixed chairs</span><span class="who">Room. <a href="https://gomiparis.com/work/sit-with-us">Gomi Studio / Sit With Us</a></span></div></li>
-<li class="card" data-cat="food"><span class="num">02</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Courses served side by side"><img src="ref/r09.jpg" width="880" height="1100" alt="Courses served side by side" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Courses served side by side</span><span class="who">Food. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
-<li class="card" data-cat="print"><span class="num">03</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Printed identity and menu laid out in sunlight"><img src="ref/r01.jpg" width="880" height="1100" alt="Printed identity and menu laid out in sunlight" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Printed identity and menu laid out in sunlight</span><span class="who">Print. <a href="https://gomiparis.com/work/sit-with-us">Gomi Studio / Sit With Us</a></span></div></li>
-<li class="card" data-cat="night"><span class="num">04</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Guests down both sides of the table"><img src="ref/r15.jpg" width="880" height="1100" alt="Guests down both sides of the table" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Guests down both sides of the table</span><span class="who">The night. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
-<li class="card" data-cat="food"><span class="num">05</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Plating with a spoon"><img src="ref/r04.jpg" width="880" height="1100" alt="Plating with a spoon" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Plating with a spoon</span><span class="who">Food. <a href="https://gomiparis.com/work/sit-with-us">Gomi Studio / Sit With Us</a></span></div></li>
-<li class="card" data-cat="print"><span class="num">06</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Sit With Us printed cover photographed on the ground"><img src="ref/r11.jpg" width="880" height="1100" alt="Sit With Us printed cover photographed on the ground" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Sit With Us printed cover photographed on the ground</span><span class="who">Print. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
-<li class="card" data-cat="night"><span class="num">07</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: An introduction across the table"><img src="ref/r22.jpg" width="880" height="1100" alt="An introduction across the table" loading="lazy" draggable="false"></button><div class="meta"><span class="what">An introduction across the table</span><span class="who">The night. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
-<li class="card" data-cat="print"><span class="num">08</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Print beside a folded napkin at a place setting"><img src="ref/r16.jpg" width="880" height="1100" alt="Print beside a folded napkin at a place setting" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Print beside a folded napkin at a place setting</span><span class="who">Print. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
-<li class="card" data-cat="room"><span class="num">09</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Dinner objects and used tableware"><img src="ref/r58.jpg" width="824" height="1100" alt="Dinner objects and used tableware" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Dinner objects and used tableware</span><span class="who">Room. <a href="https://www.charlesraben.com/projects/project-one-f5w4d-z9nem-s3jda-eyssk-a6prr-jgpde-757mh-apgej-5wgh4-nzyhk-n22at">Via Charles Raben</a></span></div></li>
-<li class="card" data-cat="room"><span class="num">10</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: 3rd Space guests around the candlelit table"><img src="ref/r40.jpg" width="828" height="606" alt="3rd Space guests around the candlelit table" loading="lazy" draggable="false"></button><div class="meta"><span class="what">3rd Space guests around the candlelit table</span><span class="who">Room. <a href="https://www.nylon.com/nylon-nights/the-ultimate-dinner-party">Piers Grennan / 3rd Space, via NYLON</a></span></div></li>
-<li class="card" data-cat="food"><span class="num">11</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Finished bites on a plate with green texture"><img src="ref/r54.jpg" width="824" height="1100" alt="Finished bites on a plate with green texture" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Finished bites on a plate with green texture</span><span class="who">Food. <a href="https://www.charlesraben.com/projects/project-one-f5w4d-z9nem-s3jda-eyssk-a6prr-jgpde-757mh-apgej-5wgh4-nzyhk-n22at">Via Charles Raben</a></span></div></li>
-<li class="card" data-cat="print"><span class="num">12</span><button type="button" class="shot" data-group="wall" aria-label="Open larger: Menu copy and type at reading distance"><img src="ref/r19.jpg" width="880" height="1100" alt="Menu copy and type at reading distance" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Menu copy and type at reading distance</span><span class="who">Print. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
-  </ol>
 </section>
 
 <section id="night">
@@ -302,6 +290,14 @@ dialog.lb::backdrop{background:var(--paper)}
   <h2 class="title">The night</h2>
   <div class="grid"><p class="lab">What we want to achieve</p><div class="say"><p>Everyone sits next to someone outside their world.</p><p>We eat first.</p><p>The table does the rest.</p></div>
   <p class="lab side"><span class="pill">Later, maybe</span><br><span class="note" style="display:block;margin-top:8px">Film screenings are a future possibility. They are not part of the confirmed programme.</span></p></div>
+  <div class="spacer"></div>
+  <ol class="grid wall small five">
+<li class="card" data-cat="night"><button type="button" class="shot" data-group="night" aria-label="Open larger: Guests down both sides of the table"><img src="ref/r15.jpg" width="880" height="1100" alt="Guests down both sides of the table" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Guests down both sides of the table</span><span class="who">The night. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
+<li class="card" data-cat="food"><button type="button" class="shot" data-group="night" aria-label="Open larger: Courses served side by side"><img src="ref/r09.jpg" width="880" height="1100" alt="Courses served side by side" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Courses served side by side</span><span class="who">Food. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
+<li class="card" data-cat="night"><button type="button" class="shot" data-group="night" aria-label="Open larger: An introduction across the table"><img src="ref/r22.jpg" width="880" height="1100" alt="An introduction across the table" loading="lazy" draggable="false"></button><div class="meta"><span class="what">An introduction across the table</span><span class="who">The night. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
+<li class="card" data-cat="food"><button type="button" class="shot" data-group="night" aria-label="Open larger: Plating with a spoon"><img src="ref/r04.jpg" width="880" height="1100" alt="Plating with a spoon" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Plating with a spoon</span><span class="who">Food. <a href="https://gomiparis.com/work/sit-with-us">Gomi Studio / Sit With Us</a></span></div></li>
+<li class="card" data-cat="food"><button type="button" class="shot" data-group="night" aria-label="Open larger: Finished bites on a plate with green texture"><img src="ref/r54.jpg" width="824" height="1100" alt="Finished bites on a plate with green texture" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Finished bites on a plate with green texture</span><span class="who">Food. <a href="https://www.charlesraben.com/projects/project-one-f5w4d-z9nem-s3jda-eyssk-a6prr-jgpde-757mh-apgej-5wgh4-nzyhk-n22at">Via Charles Raben</a></span></div></li>
+  </ol>
 </section>
 
 <section id="venue">
@@ -353,13 +349,28 @@ dialog.lb::backdrop{background:var(--paper)}
   </div>
   <div class="spacer"></div>
   <div class="grid">
-    <ol class="names" id="names" aria-label="Proposed guests"><li><button type="button" class="gname" data-i="0" data-h="amilraja" aria-controls="prof">Amil Raja</button></li><li><button type="button" class="gname" data-i="1" data-h="tedchildish" aria-controls="prof">Ted Childish</button></li><li><button type="button" class="gname" data-i="2" data-h="thrtnmo" aria-controls="prof">Thrtnmo</button></li><li><button type="button" class="gname" data-i="3" data-h="madanivision" aria-controls="prof">Madani</button></li><li><button type="button" class="gname" data-i="4" data-h="" aria-controls="prof">Zee</button></li><li><button type="button" class="gname" data-i="5" data-h="debahekmat" aria-controls="prof">Deba Hekmat</button></li><li><button type="button" class="gname" data-i="6" data-h="oniqur" aria-controls="prof">Oniqur Rahman</button></li><li><button type="button" class="gname" data-i="7" data-h="burnermunde" aria-controls="prof">Burnermunde</button></li><li><button type="button" class="gname" data-i="8" data-h="" aria-controls="prof">Steph</button></li><li><button type="button" class="gname" data-i="9" data-h="kosarali__" aria-controls="prof">Kosar Ali</button></li><li><button type="button" class="gname" data-i="10" data-h="michellebellucci,londonersinlondon_" aria-controls="prof">Michelle Bellucci</button></li><li><button type="button" class="gname" data-i="11" data-h="ambersiwei" aria-controls="prof">Amber Chow</button></li><li><button type="button" class="gname" data-i="12" data-h="simran_k_01" aria-controls="prof">Simran Kaur</button></li><li><button type="button" class="gname" data-i="13" data-h="corbinshaww" aria-controls="prof">Corbin Shaw</button></li></ol>
+    <ol class="names" id="names" aria-label="Proposed guests"><li><button type="button" class="gname" data-i="0" data-h="amilraja" aria-controls="prof">Amil Raja</button></li><li><button type="button" class="gname" data-i="1" data-h="tedchildish" aria-controls="prof">Ted Childish</button></li><li><button type="button" class="gname" data-i="2" data-h="thrtnmo" aria-controls="prof">Thrtnmo</button></li><li><button type="button" class="gname" data-i="3" data-h="madanivision" aria-controls="prof">Madani</button></li><li><button type="button" class="gname" data-i="4" data-h="" aria-controls="prof">Zee</button></li><li><button type="button" class="gname" data-i="5" data-h="debahekmat" aria-controls="prof">Deba Hekmat</button></li><li><button type="button" class="gname" data-i="6" data-h="oniqur" aria-controls="prof">Oniqur Rahman</button></li><li><button type="button" class="gname" data-i="7" data-h="burnermunde" data-note="A duo" aria-controls="prof">Burnermunde</button></li><li><button type="button" class="gname" data-i="8" data-h="" aria-controls="prof">Steph</button></li><li><button type="button" class="gname" data-i="9" data-h="kosarali__" aria-controls="prof">Kosar Ali</button></li><li><button type="button" class="gname" data-i="10" data-h="michellebellucci,londonersinlondon_" aria-controls="prof">Michelle Bellucci</button></li><li><button type="button" class="gname" data-i="11" data-h="ambersiwei" aria-controls="prof">Amber Chow</button></li><li><button type="button" class="gname" data-i="12" data-h="simran_k_01" aria-controls="prof">Simran Kaur</button></li><li><button type="button" class="gname" data-i="13" data-h="corbinshaww" aria-controls="prof">Corbin Shaw</button></li></ol>
     <aside class="prof" id="prof" aria-live="polite"><span class="num" id="pn">00 / 14</span><span class="pwho" id="pw">Fourteen names</span><span class="prole" id="pr"></span><span class="plinks" id="pl"></span></aside>
   </div>
 </section>
 
-<section id="partnership">
+<section id="leave">
   <div class="sechead" aria-hidden="true"><span class="num">06</span></div>
+  <h2 class="title">To take home</h2>
+  <div class="grid"><p class="lab">What they leave with</p><div class="say"><p>A menu printed for the night.</p><p>An invite worth keeping.</p><p>Something small to take home.</p></div></div>
+  <div class="spacer"></div>
+  <ol class="grid wall small">
+<li class="card own"><button type="button" class="shot" data-group="leave" aria-label="Open larger: Menu"><img src="img/menu.jpg" width="1600" height="2260" alt="A menu card printed in green ink inside a ruled frame. The ornate Company wordmark sits at the top, above four numbered courses." loading="lazy" draggable="false"></button><div class="meta"><span class="what">Menu</span><span class="who">Draft. The dishes are a first guess</span></div></li>
+<li class="card own"><button type="button" class="shot" data-group="leave" aria-label="Open larger: Invite"><img src="img/invite.jpg" width="1600" height="2260" alt="An invite card in the same green ink and frame. It reads: Company dinner. You are in good company. No tickets. No agenda." loading="lazy" draggable="false"></button><div class="meta"><span class="what">Invite</span><span class="who">Draft. Date and venue to come</span></div></li>
+<li class="card" data-cat="print"><button type="button" class="shot" data-group="leave" aria-label="Open larger: Printed identity and menu laid out in sunlight"><img src="ref/r01.jpg" width="880" height="1100" alt="Printed identity and menu laid out in sunlight" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Printed identity and menu laid out in sunlight</span><span class="who">Print. <a href="https://gomiparis.com/work/sit-with-us">Gomi Studio / Sit With Us</a></span></div></li>
+<li class="card" data-cat="print"><button type="button" class="shot" data-group="leave" aria-label="Open larger: Sit With Us printed cover photographed on the ground"><img src="ref/r11.jpg" width="880" height="1100" alt="Sit With Us printed cover photographed on the ground" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Sit With Us printed cover photographed on the ground</span><span class="who">Print. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
+<li class="card" data-cat="print"><button type="button" class="shot" data-group="leave" aria-label="Open larger: Menu copy and type at reading distance"><img src="ref/r19.jpg" width="880" height="1100" alt="Menu copy and type at reading distance" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Menu copy and type at reading distance</span><span class="who">Print. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
+<li class="card" data-cat="print"><button type="button" class="shot" data-group="leave" aria-label="Open larger: Print beside a folded napkin at a place setting"><img src="ref/r16.jpg" width="880" height="1100" alt="Print beside a folded napkin at a place setting" loading="lazy" draggable="false"></button><div class="meta"><span class="what">Print beside a folded napkin at a place setting</span><span class="who">Print. <a href="https://hudsoncatty.com/clemence-gommy_sit-with-us/">Studio Hudson Catty / Sit With Us by Gomi</a></span></div></li>
+  </ol>
+</section>
+
+<section id="partnership">
+  <div class="sechead" aria-hidden="true"><span class="num">07</span></div>
   <h2 class="title">Partnership</h2>
   <div class="grid"><p class="lab">What you get</p><div class="say"><p>Access to the people shaping London.</p><p>A seat at their table.</p><p>And reach.</p></div></div>
   <div class="spacer"></div>
@@ -371,7 +382,7 @@ dialog.lb::backdrop{background:var(--paper)}
 </section>
 
 <section id="ask">
-  <div class="sechead" aria-hidden="true"><span class="num">07</span></div>
+  <div class="sechead" aria-hidden="true"><span class="num">08</span></div>
   <h2 class="title">The ask</h2>
   <div class="grid"><p class="lab">The whole night</p><div class="say"><p>£3,025 pays for the first dinner.</p><p>Take the whole night.</p><p>Or pick the parts you want.</p></div></div>
   <div class="spacer"></div>
@@ -480,7 +491,7 @@ const tf=$('#tablefilm');if(!still&&'IntersectionObserver' in window){new Inters
 (()=>{const box=$('#names'),gs=$$('.gname'),pn=$('#pn'),pw=$('#pw'),pr=$('#pr'),pl=$('#pl');let pinned=null;
   function show(g){gs.forEach(x=>{x.classList.toggle('on',x===g);x.setAttribute('aria-pressed',x===g);});box.classList.toggle('live',!!g);
     if(!g){pn.textContent='00 / 14';pw.textContent='Fourteen names';pr.textContent='';pl.innerHTML='';return;}
-    pn.textContent=String(+g.dataset.i+1).padStart(2,'0')+' / 14';pw.textContent=g.textContent;pr.textContent='Practice TBA';
+    pn.textContent=String(+g.dataset.i+1).padStart(2,'0')+' / 14';pw.textContent=g.textContent;pr.textContent=(g.dataset.note?g.dataset.note+'. ':'')+'Practice TBA';
     pl.innerHTML=g.dataset.h?g.dataset.h.split(',').map(h=>'<a href="https://www.instagram.com/'+h+'/">'+I('ig')+' @'+h+'</a>').join(''):'<span class="num">@TBA</span>';}
   gs.forEach(g=>{g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(g);});g.addEventListener('focus',()=>show(g));
     g.addEventListener('click',()=>{pinned=pinned===g?null:g;show(pinned);});});
