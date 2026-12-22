@@ -559,7 +559,7 @@ const tf=$('#tablefilm');if(!still&&'IntersectionObserver' in window){new Inters
 /* guests: a name, then who they are */
 (()=>{const box=$('#names'),gs=$$('.gname'),pp=$('#pp'),pn=$('#pn'),pw=$('#pw'),pr=$('#pr'),pb=$('#pb'),pl=$('#pl'),prof=$('#prof'),pc=$('#pc');let pinned=null;pc.innerHTML=I('close');
   function show(g){gs.forEach(x=>{x.classList.toggle('on',x===g);x.setAttribute('aria-pressed',x===g);});box.classList.toggle('live',!!g);
-    pp.hidden=!(g&&g.dataset.p);if(g&&g.dataset.p){pp.src='img/guest-'+g.dataset.p+'.jpg?v=7';pp.alt='Portrait of '+g.textContent+', black and white';pp.alt=g.dataset.p==='lauzza'?'A blank profile silhouette holding a megaphone.':g.dataset.p==='zaineb'?'A blank profile silhouette holding a camera to its face.':pp.alt;pp.classList.toggle('wide',g.dataset.p==='burnermunde');}
+    pp.hidden=!(g&&g.dataset.p);if(g&&g.dataset.p){pp.src='img/guest-'+g.dataset.p+'.jpg?v=9';pp.alt='Portrait of '+g.textContent+', black and white';pp.alt=g.dataset.p==='lauzza'?'A blank profile silhouette of a man.':g.dataset.p==='zaineb'?'A blank profile silhouette of a woman with long hair.':pp.alt;pp.classList.toggle('wide',g.dataset.p==='burnermunde');}
     prof.classList.toggle('open',!!g);
     if(!g){pn.textContent='00 / 17';pw.textContent='Proposed guests';pr.textContent='';pb.textContent='';pl.innerHTML='';return;}
     pn.textContent=String(+g.dataset.i+1).padStart(2,'0')+' / 17';pw.textContent=g.textContent;pr.textContent=g.dataset.role||'Role TBC';pb.textContent=g.dataset.bio||'';
