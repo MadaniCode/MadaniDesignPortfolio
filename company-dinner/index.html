@@ -123,10 +123,10 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .strip img{height:clamp(220px,34vw,440px);width:auto;max-width:none;pointer-events:none}
 .strip .meta{max-width:320px}
 .hint{padding:0 var(--m);font-size:14px;color:var(--soft)}
-.fact{background:var(--card);aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:12px;position:relative}
-.oval{border:1px solid var(--ink);border-radius:50%;padding:.75em 1.1em;font:400 clamp(20px,2.3vw,34px)/1 var(--serif);letter-spacing:-.02em}
+.fact{background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;text-align:center;padding:44px 12px 14px;min-height:clamp(170px,15vw,230px);position:relative}
+.oval{border:1px solid var(--ink);border-radius:50%;padding:.6em 1em;font:400 clamp(18px,2vw,30px)/1 var(--serif);letter-spacing:-.02em;margin:auto 0}
 .fact .fic{position:absolute;top:12px;left:12px;font-size:20px;line-height:0}
-.fact .sub{position:absolute;bottom:14px;left:0;right:0;font-size:14px;color:var(--soft)}
+.fact .sub{font-size:14px;color:var(--soft)}
 .steps{grid-template-columns:repeat(6,minmax(0,1fr))}
 .step{border-top:1px solid var(--ink);padding-top:8px;display:flex;flex-direction:column;gap:14px;min-height:110px}
 .step p{text-wrap:balance;margin:0;font:400 clamp(18px,1.700vw,24px)/1.12 var(--serif);letter-spacing:-.015em}
@@ -214,9 +214,7 @@ dialog.lb::backdrop{background:var(--paper)}
   .wall.small{grid-template-columns:repeat(4,minmax(0,1fr))}
   #setup.wall.small{grid-template-columns:repeat(3,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fact{aspect-ratio:1/1}
   .title{font-size:clamp(46px,15vw,96px)}
-  .fact{aspect-ratio:1/1}
 }
 </style>
 </head>
@@ -316,7 +314,6 @@ dialog.lb::backdrop{background:var(--paper)}
 <figure><button type="button" class="shot" data-group="venue" aria-label="Open larger: The end wall of the studio, ribbed and white, under the curve of the arch"><img src="img/venue-2.jpg" width="1400" height="933" alt="The end wall of the studio, ribbed and white, under the curve of the arch" loading="lazy" draggable="false"></button><div class="meta"><span class="what">The end wall of the studio, ribbed and white, under the curve of the arch</span><span class="who">Photo. <a href="https://www.tagvenue.com/rooms/london/122039/underpractice/studio">Tagvenue listing <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></span></div></figure>
 <figure><button type="button" class="shot" data-group="venue" aria-label="Open larger: The door to arch 28, clad in black timber, with a bench outside"><img src="img/venue-3.jpg" width="1100" height="1466" alt="The door to arch 28, clad in black timber, with a bench outside" loading="lazy" draggable="false"></button><div class="meta"><span class="what">The door to arch 28, clad in black timber, with a bench outside</span><span class="who">Photo. <a href="https://www.tagvenue.com/rooms/london/122039/underpractice/studio">Tagvenue listing <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></span></div></figure>
   </div>
-  <p class="hint"><svg class="ic" aria-hidden="true"><use href="#i-drag"/></svg> Drag or scroll sideways. Click a photo to open it.</p>
   <div class="spacer"></div>
   <ul class="grid">
     <li class="lab" style="grid-column:auto">The facts</li>
@@ -357,7 +354,7 @@ dialog.lb::backdrop{background:var(--paper)}
   <div class="spacer"></div>
   <div class="grid">
     <ol class="names" id="names" aria-label="Proposed guests"><li><button type="button" class="gname" data-i="0" data-h="amilraja" aria-controls="prof">Amil Raja</button></li><li><button type="button" class="gname" data-i="1" data-h="tedchildish" aria-controls="prof">Ted Childish</button></li><li><button type="button" class="gname" data-i="2" data-h="thrtnmo" aria-controls="prof">Thrtnmo</button></li><li><button type="button" class="gname" data-i="3" data-h="madanivision" aria-controls="prof">Madani</button></li><li><button type="button" class="gname" data-i="4" data-h="" aria-controls="prof">Zee</button></li><li><button type="button" class="gname" data-i="5" data-h="debahekmat" aria-controls="prof">Deba Hekmat</button></li><li><button type="button" class="gname" data-i="6" data-h="oniqur" aria-controls="prof">Oniqur Rahman</button></li><li><button type="button" class="gname" data-i="7" data-h="burnermunde" aria-controls="prof">Burnermunde</button></li><li><button type="button" class="gname" data-i="8" data-h="" aria-controls="prof">Steph</button></li><li><button type="button" class="gname" data-i="9" data-h="kosarali__" aria-controls="prof">Kosar Ali</button></li><li><button type="button" class="gname" data-i="10" data-h="michellebellucci,londonersinlondon_" aria-controls="prof">Michelle Bellucci</button></li><li><button type="button" class="gname" data-i="11" data-h="ambersiwei" aria-controls="prof">Amber Chow</button></li><li><button type="button" class="gname" data-i="12" data-h="simran_k_01" aria-controls="prof">Simran Kaur</button></li><li><button type="button" class="gname" data-i="13" data-h="corbinshaww" aria-controls="prof">Corbin Shaw</button></li></ol>
-    <aside class="prof" id="prof" aria-live="polite"><span class="num" id="pn">00 / 14</span><span class="pwho" id="pw">Fourteen names</span><span class="prole" id="pr">Point at a name. Or tap one.</span><span class="plinks" id="pl"></span></aside>
+    <aside class="prof" id="prof" aria-live="polite"><span class="num" id="pn">00 / 14</span><span class="pwho" id="pw">Fourteen names</span><span class="prole" id="pr"></span><span class="plinks" id="pl"></span></aside>
   </div>
 </section>
 
@@ -482,7 +479,7 @@ const tf=$('#tablefilm');if(!still&&'IntersectionObserver' in window){new Inters
 /* guests: a name, then who they are */
 (()=>{const box=$('#names'),gs=$$('.gname'),pn=$('#pn'),pw=$('#pw'),pr=$('#pr'),pl=$('#pl');let pinned=null;
   function show(g){gs.forEach(x=>{x.classList.toggle('on',x===g);x.setAttribute('aria-pressed',x===g);});box.classList.toggle('live',!!g);
-    if(!g){pn.textContent='00 / 14';pw.textContent='Fourteen names';pr.textContent='Point at a name. Or tap one.';pl.innerHTML='';return;}
+    if(!g){pn.textContent='00 / 14';pw.textContent='Fourteen names';pr.textContent='';pl.innerHTML='';return;}
     pn.textContent=String(+g.dataset.i+1).padStart(2,'0')+' / 14';pw.textContent=g.textContent;pr.textContent='Practice TBA';
     pl.innerHTML=g.dataset.h?g.dataset.h.split(',').map(h=>'<a href="https://www.instagram.com/'+h+'/">'+I('ig')+' @'+h+'</a>').join(''):'<span class="num">@TBA</span>';}
   gs.forEach(g=>{g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(g);});g.addEventListener('focus',()=>show(g));
