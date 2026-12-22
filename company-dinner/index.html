@@ -239,23 +239,13 @@ dialog.lb::backdrop{background:var(--paper)}
 @media (max-width:600px){#night .wall.small{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.wall.small.five .own{grid-column:auto}.wall.small.five .own .shot{aspect-ratio:4/5}}
 .lede{list-style:none;margin:0;padding:0 var(--m)}.lede .fact{min-height:150px;padding-top:14px}.lede .fact .num{align-self:flex-start;font-size:13px}.lede-go{display:flex;align-items:flex-end}
-.hosts{display:flex;gap:2px;margin:0 var(--m);height:min(82vh,760px);min-height:460px;background:var(--ink)}
-.host{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:#fff;cursor:default;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1);outline-offset:-3px}
-.host img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) brightness(.78);transition:filter .6s,scale .9s cubic-bezier(.2,.7,.2,1)}
-.host::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 55%);pointer-events:none}
-.hbody{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:16px;display:flex;flex-direction:column}
-.hbody .num{font:400 14px/1 var(--sans)}.host h3{font:400 clamp(44px,7.4vw,112px)/.9 var(--serif);letter-spacing:-.03em;margin:6px 0 0}
-.hmore{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1),opacity .4s,margin .55s;font:400 clamp(18px,1.7vw,24px)/1.15 var(--serif);letter-spacing:-.01em}
-.hmore>*{min-height:0}.hmore{overflow:hidden}.hmore p{margin:0;text-wrap:balance}
-.hmore a{font:400 15px/1.3 var(--sans);letter-spacing:0;margin-top:12px;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:#fff;justify-self:start}.hmore a:hover{text-decoration:underline}
-.hmore{grid-auto-rows:auto;display:block;max-height:0}
-.host:is(:hover,:focus-within,:focus-visible){flex-grow:1.7}.host:is(:hover,:focus-within,:focus-visible) img{filter:grayscale(1) brightness(1);scale:1.03}
-.host:is(:hover,:focus-within,:focus-visible) .hmore{max-height:220px;opacity:1;margin-top:14px;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .5s .1s,margin .5s}
-.hmore{transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .3s,margin .5s}
-.hosts:has(.host:is(:hover,:focus-within)) .host:not(:is(:hover,:focus-within)) img{filter:grayscale(1) brightness(.5)}
-@media (hover:none),(max-width:600px){.hmore{max-height:none;opacity:1;margin-top:12px}.host img{filter:grayscale(1) brightness(.85)}}
-@media (max-width:600px){.hosts{flex-direction:column;height:auto;min-height:0}.host{flex:none;height:125vw;min-height:420px}.host img{object-position:50% 12%}.host:is(:hover,:focus-within){flex-grow:0}}
-@media (prefers-reduced-motion:reduce){.host,.host img,.hmore{transition:none}}
+.hosts{align-items:start}.host{margin:0;grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);border-top:1px solid var(--ink);padding-top:8px}
+.host:first-child{grid-column:1/3}.host:last-child{grid-column:3/5}
+.host img{width:100%;height:auto;filter:grayscale(1);display:block}
+.host figcaption{display:flex;flex-direction:column;gap:2px;font:400 clamp(18px,1.7vw,24px)/1.15 var(--serif);letter-spacing:-.01em}
+.host figcaption .num{font:400 14px/1 var(--sans);letter-spacing:0}.host h3{font:400 15px/1.3 var(--sans);letter-spacing:0;margin:2px 0 clamp(14px,2vw,28px)}
+.host p{margin:0;text-wrap:balance}.host a{font:400 15px/1.3 var(--sans);letter-spacing:0;margin-top:auto;padding-top:14px;display:inline-flex;gap:5px;align-items:center;text-decoration:none}.host a:hover{text-decoration:underline}
+@media (max-width:900px){.host:first-child,.host:last-child{grid-column:1/-1}.lede-go{grid-column:1/-1}}
 @media (max-width:600px){.lede .fact{min-height:120px}}
 </style>
 </head>
@@ -320,9 +310,9 @@ dialog.lb::backdrop{background:var(--paper)}
   <h2 class="title">Hosts</h2>
   <div class="grid"><p class="lab">Who is behind it</p><div class="say"><p>Two of us.</p><p>A designer and a filmmaker.</p><p>We are at the table too.</p></div></div>
   <div class="spacer"></div>
-  <div class="hosts">
-    <article class="host" tabindex="0"><img src="img/host-madani.jpg" alt="Madani, black and white portrait" loading="lazy"><div class="hbody"><span class="num">01</span><h3>Madani</h3><div class="hmore"><p>Designer and strategist.</p><p>Co-founded Keep Magazine.</p><p>Makes video with ABC Dinamo.</p><a href="https://www.instagram.com/madanivision/"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><span>@madanivision</span></a></div></div></article>
-    <article class="host" tabindex="0"><img src="img/host-thrtnmo.jpg" alt="Thrtnmo, black and white portrait" loading="lazy"><div class="hbody"><span class="num">02</span><h3>Thrtnmo</h3><div class="hmore"><p>Filmmaker and creative director.</p><p>Directed “Mayday” for Saint Ludo and Ceebo.</p><a href="https://www.instagram.com/thrtnmo/"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><span>@thrtnmo</span></a></div></div></article>
+  <div class="grid hosts">
+    <figure class="host"><img src="img/host-madani.jpg" width="1200" height="1500" alt="Madani, black and white portrait" loading="lazy"><figcaption><span class="num">01</span><h3>Madani</h3><p>Designer and strategist.</p><p>Co-founded Keep Magazine.</p><p>Makes video with ABC Dinamo.</p><a href="https://www.instagram.com/madanivision/"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><span>@madanivision</span></a></figcaption></figure>
+    <figure class="host"><img src="img/host-thrtnmo.jpg" width="957" height="1196" alt="Thrtnmo, black and white portrait" loading="lazy"><figcaption><span class="num">02</span><h3>Thrtnmo</h3><p>Filmmaker and creative director.</p><p>Directed “Mayday” for Saint Ludo and Ceebo.</p><a href="https://www.instagram.com/thrtnmo/"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><span>@thrtnmo</span></a></figcaption></figure>
   </div>
 </section>
 
@@ -557,7 +547,7 @@ const tf=$('#tablefilm');if(!still&&'IntersectionObserver' in window){new Inters
 /* guests: a name, then who they are */
 (()=>{const box=$('#names'),gs=$$('.gname'),pp=$('#pp'),pn=$('#pn'),pw=$('#pw'),pr=$('#pr'),pb=$('#pb'),pl=$('#pl'),prof=$('#prof'),pc=$('#pc');let pinned=null;pc.innerHTML=I('close');
   function show(g){gs.forEach(x=>{x.classList.toggle('on',x===g);x.setAttribute('aria-pressed',x===g);});box.classList.toggle('live',!!g);
-    pp.hidden=!(g&&g.dataset.p);if(g&&g.dataset.p){pp.src='img/guest-'+g.dataset.p+'.jpg?v=4';pp.alt='Portrait of '+g.textContent+', black and white';pp.alt=g.dataset.p==='burnermunde'?'Arran Ashan and Musti Mohamoud of Burnermunde, black and white':pp.alt;pp.classList.toggle('wide',g.dataset.p==='burnermunde');}
+    pp.hidden=!(g&&g.dataset.p);if(g&&g.dataset.p){pp.src='img/guest-'+g.dataset.p+'.jpg?v=5';pp.alt='Portrait of '+g.textContent+', black and white';pp.alt=g.dataset.p==='burnermunde'?'Arran Ashan and Musti Mohamoud of Burnermunde, black and white':pp.alt;pp.classList.toggle('wide',g.dataset.p==='burnermunde');}
     prof.classList.toggle('open',!!g);
     if(!g){pn.textContent='00 / 16';pw.textContent='Sixteen names';pr.textContent='';pb.textContent='';pl.innerHTML='';return;}
     pn.textContent=String(+g.dataset.i+1).padStart(2,'0')+' / 16';pw.textContent=g.textContent;pr.textContent=g.dataset.role||'Role TBC';pb.textContent=g.dataset.bio||'';
