@@ -146,7 +146,7 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 #tags{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #tags .tn{font:400 31px var(--sans)}
 #tags .td{font:400 32px var(--serif)}
-@media (max-width:600px){#tags .tn{font-size:59px}}
+@media (max-width:600px){#tags .tn{font-size:44px}}
 #tags text{fill:#fff}
 #tags g{transition:opacity .12s linear}
 @media (max-width:600px){.tablefilm{margin-inline:calc(-1*var(--m))!important}.tf{aspect-ratio:4/3;overflow:hidden}.tf video{width:100%;height:100%;object-fit:cover;display:block}}
@@ -546,8 +546,8 @@ lb.addEventListener('close',()=>{const b=set[li];if(b){b.focus({preventScroll:tr
   const dishes=[[650,400,'Saffron roast chicken',650,508],[455,455,'Salted butter',441,575],[905,440,'Potato salad',763,574],[495,584,'Salt',700,602],[433,682,'Water',690,652],[631,797,'Cured trout',755,672],[860,906,'Clementines',887,663],[1050,834,'Burrata, blood orange',924,745],[1316,748,'Labneh, chilli',1117,705],[1139,515,'Pepper',1038,598]];
   const people=[[117,209,['Lauzza'],103,327,2],[433,81,['Amil Raja'],442,265,0],[1007,135,['Ted','Childish'],1004,342,1],[1373,275,['Amber','Chow'],1288,361,3],[120,510,['Corbin Shaw'],275,426,4]];
   const names=[];
-  function tag(cx,cy,lines,dx,dy,cls){cx*=K;cy*=K;dx*=K;dy*=K;const g=mk('g',{}),F=SM?1.9:1,LH=34*F,PX=12*F,PY=8*F;if(SM&&cls==='td')g.style.display='none';svg.appendChild(g);
-    const ts=lines.map((l,i)=>{const t=mk('text',{class:cls});t.style.fontSize=(cls==='tn'?(SM?59:31):32)+'px';t.textContent=l;g.appendChild(t);return t;});
+  function tag(cx,cy,lines,dx,dy,cls){cx*=K;cy*=K;dx*=K;dy*=K;const g=mk('g',{}),F=SM?1.42:1,LH=34*F,PX=12*F,PY=8*F;if(SM&&cls==='td')g.style.display='none';svg.appendChild(g);
+    const ts=lines.map((l,i)=>{const t=mk('text',{class:cls});t.style.fontSize=(cls==='tn'?(SM?44:31):32)+'px';t.textContent=l;g.appendChild(t);return t;});
     const w=Math.max(...ts.map(t=>t.getComputedTextLength()))+2*PX,h=lines.length*LH+2*PY;const MX=SM?86:10;let x=Math.min(Math.max(cx-w/2,MX),W-MX-w),y=cy-h/2;
     ts.forEach((t,i)=>{t.setAttribute('x',x+PX);t.setAttribute('y',y+PY+LH*i+25*F);});
     const ax=Math.min(Math.max(dx,x+10),x+w-10),ay=Math.min(Math.max(dy,y+6),y+h-6);
