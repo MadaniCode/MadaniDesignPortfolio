@@ -129,7 +129,7 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .strip{display:flex;gap:var(--g);overflow-x:auto;padding:0 var(--m) 14px;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;overscroll-behavior-x:contain}
 .strip.dragging{cursor:grabbing;user-select:none}
 .strip figure{flex:0 0 auto;margin:0;display:flex;flex-direction:column;gap:7px}
-.strip .shot{width:auto;cursor:inherit}
+.strip .shot{width:auto;cursor:inherit;align-self:flex-start}
 .strip img{height:clamp(220px,34vw,440px);width:auto;max-width:none;pointer-events:none}
 .strip .meta{max-width:320px}
 .hint{padding:0 var(--m);font-size:14px;color:var(--soft)}
@@ -164,7 +164,7 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 .prof .plinks a:hover{text-decoration:underline}
 .prof .plinks .ic{margin-left:-.155em;vertical-align:0;translate:0 .045em}
 @media (max-width:900px){.names,.prof{grid-column:1/-1}
-  .prof{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m) + env(safe-area-inset-bottom,0px));top:auto;z-index:30;min-height:0!important;border:1px solid var(--ink);background:var(--paper);padding:12px 44px 14px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:4px;align-content:start;translate:0 calc(100% + var(--m) + 8px);visibility:hidden;transition:translate .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s;box-shadow:0 0 0 100vmax rgba(255,255,255,0)}
+  .prof{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m) + env(safe-area-inset-bottom,0px) + 9svh);top:auto;z-index:30;min-height:0!important;border:1px solid var(--ink);background:var(--paper);padding:12px 44px 14px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:4px;align-content:start;translate:0 calc(100% + var(--m) + 9svh + 60px);visibility:hidden;transition:translate .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s;box-shadow:0 0 0 100vmax rgba(255,255,255,0)}
   .prof.open{translate:0 0;visibility:visible;transition:translate .38s cubic-bezier(.2,.7,.2,1)}
   .prof>:not(.pclose){grid-column:2}.prof .pph{grid-column:1;grid-row:1/6;width:84px;margin:0;align-self:start}.prof .pph.wide{width:118px}
   .prof:not(:has(.pph:not([hidden])))>:not(.pclose){grid-column:1/-1}
