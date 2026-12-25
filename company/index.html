@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="touch.png">
+<meta property="og:title" content="Company">
+<meta property="og:description" content="A dinner in London. Fifteen people at one table. Invite only.">
+<meta property="og:image" content="https://madanidesign.com/company/og.jpg">
+<title>Company</title>
+<meta name="description" content="Company is a dinner in London. Fifteen people at one table. Invite only. Leave your name.">
+<style>
+@font-face{font-family:"Grot";src:url("sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  /* Same sheet as the pitch: Times for anything said out loud, a grotesque for labels and controls. */
+  --paper:#ffffff; --ink:#0a0a0a; --soft:#676764; --card:#f1f3e8; --rule:#d9d9d5; --tag:#a9dfe8;
+  --serif:"Times New Roman",Times,"Liberation Serif",serif; --sans:"Grot","Arial Narrow",Arial,sans-serif;
+  --m:20px; --g:16px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.3;-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:flex;flex-direction:column}
+::selection{background:var(--tag)}
+a{color:inherit}
+.pill{display:inline-block;background:var(--tag);border-radius:99px;padding:3px 11px;font-size:14px}
+.note{font-size:15px;color:var(--soft)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the boxed bar, as on the pitch */
+.nav{position:fixed;z-index:20;top:var(--m);left:50%;width:max-content;max-width:calc(100vw - 2*var(--m));background:var(--paper);border:1px solid var(--ink);display:flex;align-items:center;gap:20px;height:38px;padding:0 10px;font-size:15px;animation:in .7s cubic-bezier(.2,.7,.2,1) both}
+.nav .c{font:400 27px/1 var(--serif);translate:0 -1px}
+@keyframes in{from{opacity:0;translate:-50% -8px}to{opacity:1;translate:-50% 0}}
+.nav{translate:-50% 0}
+
+.film{padding:calc(var(--m) + 52px) var(--m) 0}
+.film .frame{aspect-ratio:16/9;background:#f6f6f4;overflow:hidden}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+main{flex:1;padding:clamp(28px,5vw,72px) 0 clamp(40px,7vw,90px)}
+.sechead{display:flex;justify-content:space-between;padding:10px var(--m) 0;margin:0 0 clamp(20px,3.5vw,48px);border-top:1px solid var(--ink);font-size:14px;color:var(--soft)}
+.title{margin:0 0 clamp(22px,3.4vw,48px);text-align:center;font:400 clamp(64px,13.5vw,210px)/.86 var(--serif);letter-spacing:-.04em;-webkit-user-select:none;user-select:none}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);padding:0 var(--m)}
+.lab{grid-column:1/2;font-size:15px;padding-top:.55em;margin:0}
+.say{grid-column:2/5;font:400 clamp(24px,3.1vw,44px)/1.12 var(--serif);letter-spacing:-.015em}
+.say p{margin:0}
+
+/* the form reads as three sentences */
+form{margin:0}
+.line{display:block;transition:filter .28s,opacity .28s}
+.intro{margin-bottom:.62em;transition:filter .28s,opacity .28s}
+.field{display:inline-grid;vertical-align:baseline;position:relative;max-width:100%}
+.field::after,.field input{grid-area:1/1;font:inherit;letter-spacing:inherit;padding:0 .04em .02em}
+.field::after{content:attr(data-v);visibility:hidden;white-space:pre;min-width:3.2ch;overflow:hidden}
+.field input{width:0;min-width:100%;margin:0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);outline:0;-webkit-appearance:none;appearance:none;caret-color:var(--ink)}
+.field input::placeholder{color:#b4b4af;opacity:1}
+.field input:focus{border-bottom-width:2px;margin-bottom:-1px}
+.field.bad input{border-bottom-style:dashed}
+.field input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 99px var(--paper) inset}
+/* one line in focus, the rest steps back: the pitch's blur */
+form:focus-within .line:not(:focus-within),.say:has(form:focus-within) .intro{filter:blur(5px);opacity:.5}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:clamp(22px,2.6vw,36px);font:400 15px/1.3 var(--sans);letter-spacing:0}
+.go{font:400 15px/1 var(--sans);height:44px;padding:0 14px 0 16px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background .2s,color .2s}
+.go svg{width:17px;height:17px;transition:translate .3s cubic-bezier(.2,.7,.2,1)}
+.go:hover,.go:focus-visible{background:var(--ink);color:var(--paper)}
+.go:hover svg,.go:focus-visible svg{translate:4px 0}
+.go[disabled]{opacity:.45;cursor:default}
+.msg{color:var(--ink)}
+.msg:empty{display:none}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* after sending */
+.done{display:none}
+.sent form,.sent .intro{display:none}
+.sent .done{display:block;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.done .again{font:400 15px/1.3 var(--sans);letter-spacing:0;color:var(--soft);margin-top:clamp(22px,2.6vw,36px)}
+.done .again button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@keyframes rise{from{opacity:0;filter:blur(8px);translate:0 10px}to{opacity:1;filter:blur(0);translate:0 0}}
+
+footer{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px,8vw,110px);padding:10px var(--m) calc(var(--m) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ink);font-size:14px;color:var(--soft)}
+
+@media (max-width:900px){
+  :root{--m:14px;--g:10px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lab{grid-column:1/-1;padding-top:0}
+  .say{grid-column:1/-1}
+  }
+@media (max-width:600px){
+  .field{display:grid}
+  .dot{display:none}
+  .line{margin-bottom:.42em}
+  .field::after{min-width:0}
+    .go{height:48px;flex:1 1 100%;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="nav" role="banner"><span>RSVP</span><span class="c" aria-hidden="true">C</span><span>London, March 2027</span></div>
+
+<header class="film" aria-label="Company"><h1 class="vh">Company</h1><div class="frame"><video id="film" poster="poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="The Company wordmark, animated"><source src="sting-hevc.mp4" type='video/mp4; codecs="hvc1"'><source src="sting-av1.mp4" type='video/mp4; codecs="av01.0.09M.08"'><source src="sting.mp4" type="video/mp4"></video></div></header>
+
+<main>
+
+  <div class="grid">
+
+    <div class="say" id="say">
+      <form id="f" novalidate autocomplete="on">
+        <label class="line">My name is <span class="field" data-v=""><input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="your name" required maxlength="80"></span><span class="dot">.</span></label>
+        <label class="line">Find me on Instagram @<span class="field" data-v=""><input id="ig" name="instagram" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="handle" required maxlength="40"></span><span class="dot">.</span></label>
+        <label class="line">Write to me at <span class="field" data-v=""><input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="your email" required maxlength="120"></span><span class="dot">.</span></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off"></label></div>
+        <div class="acts">
+          <button class="go" id="go" type="submit"><span>Put me on the list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          <span class="msg" id="msg" role="status" aria-live="polite"></span>
+          <span class="note" id="fine">We only use this to write to you about Company.</span>
+        </div>
+      </form>
+
+      <div class="done" id="done" tabindex="-1">
+        <p>Noted<span id="who"></span>.</p>
+        <p>We will write to you.</p>
+        <p class="again">Not you? <button type="button" id="again">Start again</button></p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+
+<script>
+(()=>{
+/* Where the list goes. A MailerLite embedded form endpoint with name, instagram and email on it. */
+const ML_URL="";
+const KEY="company-rsvp";
+const $=s=>document.querySelector(s);
+const f=$('#f'),say=$('#say'),msg=$('#msg'),go=$('#go'),who=$('#who');
+const inputs=[$('#name'),$('#ig'),$('#email')];
+
+/* fields grow with what is typed */
+const fit=i=>{i.parentNode.dataset.v=i.value||i.placeholder;};
+inputs.forEach(i=>{fit(i);i.addEventListener('input',()=>{fit(i);i.parentNode.classList.remove('bad');msg.textContent='';});});
+
+/* handles arrive in every shape: @name, a profile link, with spaces */
+const handle=v=>v.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'').replace(/^@+/,'').replace(/\s+/g,'');
+$('#ig').addEventListener('blur',e=>{e.target.value=handle(e.target.value);fit(e.target);});
+
+const showDone=name=>{const first=(name||'').trim().split(/\s+/)[0];who.textContent=first?', '+first:'';say.classList.add('sent');};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.name)showDone(s.name);}catch(_){}
+$('#again').addEventListener('click',()=>{try{localStorage.removeItem(KEY);}catch(_){}say.classList.remove('sent');f.reset();inputs.forEach(fit);inputs[0].focus();});
+
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=inputs[0].value.trim(),ig=handle(inputs[1].value),email=inputs[2].value.trim();
+  const bad=[];
+  if(name.length<2)bad.push([inputs[0],'Tell us your name.']);
+  if(!/^[A-Za-z0-9._]{1,30}$/.test(ig))bad.push([inputs[1],'Check your Instagram handle.']);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))bad.push([inputs[2],'Check your email.']);
+  inputs.forEach(i=>i.parentNode.classList.remove('bad'));
+  if(bad.length){bad.forEach(b=>b[0].parentNode.classList.add('bad'));msg.textContent=bad[0][1];bad[0][0].focus();return;}
+  if($('#hp').value){showDone(name);return;}           /* a bot filled the hidden field: say thanks, send nothing */
+  go.disabled=true;
+  const d=new FormData();
+  d.append('fields[name]',name);d.append('fields[email]',email);d.append('fields[instagram]',ig);
+  d.append('ml-submit','1');d.append('anticsrf','true');
+  const finish=()=>{try{localStorage.setItem(KEY,JSON.stringify({name}));}catch(_){}showDone(name);go.disabled=false;$('#done').focus({preventScroll:true});};
+  if(!ML_URL){go.disabled=false;msg.textContent='The list opens shortly. Nothing was sent.';return;}
+  fetch(ML_URL,{method:'POST',mode:'no-cors',body:d}).then(finish).catch(()=>{go.disabled=false;msg.textContent='That did not send. Try again.';});
+});
+
+const fv=$('#film');if(fv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const kick=()=>{if(fv.paused)fv.play().catch(()=>{});};addEventListener('touchend',kick,{passive:true});addEventListener('click',kick);}else if(fv){fv.removeAttribute('autoplay');fv.pause();fv.controls=true;}
+})();
+</script>
+</body>
+</html>
