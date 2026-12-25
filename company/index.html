@@ -66,6 +66,8 @@ form:focus-within .line:not(:focus-within){filter:blur(5px);opacity:.5}
 .go:hover,.go:focus-visible{background:var(--ink);color:var(--paper)}
 .go:hover svg,.go:focus-visible svg{translate:4px 0}
 .go[disabled]{opacity:.45;cursor:default}
+.cap{flex:1 1 100%}
+.cap:empty{display:none}
 .msg{color:var(--ink)}
 .msg:empty{display:none}
 .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
@@ -112,6 +114,7 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px
         <label class="line">Write to me at <span class="field" data-v=""><input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="your email" required maxlength="120"></span><span class="dot">.</span></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off"></label></div>
         <div class="acts">
+          <div class="cap" id="cap"></div>
           <button class="go" id="go" type="submit"><span>Put me on the list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
           <span class="msg" id="msg" role="status" aria-live="polite"></span>
           <span class="note" id="fine">We only use this to write to you about Company.</span>
@@ -132,7 +135,9 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px
 <script>
 (()=>{
 /* Where the list goes. A MailerLite embedded form endpoint with name, instagram and email on it. */
-const ML_URL="";
+const ML_URL="https://assets.mailerlite.com/jsonp/2332129/forms/207863466560587229/subscribe";
+/* MailerLite checks each signup with its own reCAPTCHA. The box loads when someone starts the form. */
+const CAP_KEY="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD";
 const KEY="company-rsvp";
 const $=s=>document.querySelector(s);
 const f=$('#f'),say=$('#say'),msg=$('#msg'),go=$('#go'),who=$('#who');
@@ -148,7 +153,12 @@ $('#ig').addEventListener('blur',e=>{e.target.value=handle(e.target.value);fit(e
 
 const showDone=name=>{const first=(name||'').trim().split(/\s+/)[0];who.textContent=first?', '+first:'';say.classList.add('sent');};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.name)showDone(s.name);}catch(_){}
-$('#again').addEventListener('click',()=>{try{localStorage.removeItem(KEY);}catch(_){}say.classList.remove('sent');f.reset();inputs.forEach(fit);inputs[0].focus();});
+$('#again').addEventListener('click',()=>{try{localStorage.removeItem(KEY);}catch(_){}say.classList.remove('sent');f.reset();try{grecaptcha.reset(capId);}catch(_){}inputs.forEach(fit);inputs[0].focus();});
+
+let capId=null,capAsked=false;
+window.companyCap=()=>{if(capId===null&&window.grecaptcha)capId=grecaptcha.render('cap',{sitekey:CAP_KEY,callback:()=>{msg.textContent='';}});};
+const loadCap=()=>{if(capAsked||!ML_URL)return;capAsked=true;const sc=document.createElement('script');sc.src='https://www.google.com/recaptcha/api.js?onload=companyCap&render=explicit';sc.async=true;sc.onerror=()=>{capAsked=false;};document.head.appendChild(sc);};
+f.addEventListener('focusin',loadCap);
 
 f.addEventListener('submit',e=>{
   e.preventDefault();
@@ -160,13 +170,17 @@ f.addEventListener('submit',e=>{
   inputs.forEach(i=>i.parentNode.classList.remove('bad'));
   if(bad.length){bad.forEach(b=>b[0].parentNode.classList.add('bad'));msg.textContent=bad[0][1];bad[0][0].focus();return;}
   if($('#hp').value){showDone(name);return;}           /* a bot filled the hidden field: say thanks, send nothing */
+  loadCap();
+  const token=(capId!==null&&window.grecaptcha)?grecaptcha.getResponse(capId):'';
+  if(ML_URL&&!token){msg.textContent=capId===null?'One moment. The check is loading.':'Tick the box first.';return;}
   go.disabled=true;
   const d=new FormData();
   d.append('fields[name]',name);d.append('fields[email]',email);d.append('fields[instagram]',ig);
-  d.append('ml-submit','1');d.append('anticsrf','true');
+  d.append('ml-submit','1');d.append('anticsrf','true');d.append('g-recaptcha-response',token);
   const finish=()=>{try{localStorage.setItem(KEY,JSON.stringify({name}));}catch(_){}showDone(name);go.disabled=false;$('#done').focus({preventScroll:true});};
   if(!ML_URL){go.disabled=false;msg.textContent='The list opens shortly. Nothing was sent.';return;}
-  fetch(ML_URL,{method:'POST',mode:'no-cors',body:d}).then(finish).catch(()=>{go.disabled=false;msg.textContent='That did not send. Try again.';});
+  const fail=()=>{go.disabled=false;msg.textContent='That did not send. Try again.';try{grecaptcha.reset(capId);}catch(_){}};
+  fetch(ML_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{j&&j.success?finish():fail();}).catch(fail);
 });
 
 const fv=$('#film');if(fv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const kick=()=>{if(fv.paused)fv.play().catch(()=>{});};addEventListener('touchend',kick,{passive:true});addEventListener('click',kick);}else if(fv){fv.removeAttribute('autoplay');fv.pause();fv.controls=true;}
