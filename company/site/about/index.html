@@ -260,6 +260,13 @@ dialog.lb::backdrop{background:var(--paper)}
 @media (max-width:600px){.shares{grid-template-columns:1fr}.opt{display:grid;grid-template-columns:64px 1fr;column-gap:14px;row-gap:2px;align-items:center;padding:12px}.opt .num{display:none}.opt .pie{width:64px;margin:0;grid-row:1/3}.opt .row{font-size:24px}.opt .row{align-self:end}.opt .ds{align-self:start}}
 @media (min-width:901px){.shares .opt .row{font-size:clamp(20px,2.05vw,32px);white-space:nowrap}}
 .shares .opt .pie{width:min(64%,230px)}@media (max-width:600px){.shares .opt .pie{width:64px}}
+/* rows level, on every phone */
+.lede .fact{justify-content:flex-start}.lede .fact .oval{margin:14px 0 0}.lede .fact .sub{margin-top:auto}
+#venue .fact{justify-content:flex-start}#venue .fact .oval{margin:9px 0 0}#venue .fact .sub{margin-top:auto}
+.opt[aria-pressed=true] .num{color:inherit;opacity:.7}
+@media(min-width:901px){.wall.small,.pgrid{gap:var(--g)}}
+@media(max-width:900px){#venue ul.grid>.lab{grid-column:1/-1!important}.oval{white-space:nowrap;padding-inline:.7em}.pgrid{row-gap:28px}.offer+.offer,.reach{margin-top:18px}#leave .own{grid-column:1/-1}}
+@media(max-width:600px){.tally .acts{margin-left:0;flex:1 1 100%}.tally .btn{flex:1;justify-content:center}}
 
 /* the public page: same sheet as the pitch, a little more air in the type */
 .title{letter-spacing:-.022em;line-height:1}
@@ -322,6 +329,13 @@ section .fl2 .field input{border-radius:0}
 .lab{margin:0}@media(min-width:901px){.grid:has(>.lab){align-items:baseline}.lab{padding-top:0}}
 @media(pointer:coarse){.host figcaption a{align-items:flex-end}}
 .go{padding:0 13px;gap:8px}.go svg{width:1.05em;height:1.05em}
+/* one quiet size for nearly everything, one large thing at a time */
+.title{font:400 clamp(21px,1.75vw,27px)/1.25 var(--serif)!important;letter-spacing:0!important;margin:0 0 clamp(30px,4vw,60px)}
+.say,.sum{font-size:clamp(21px,1.75vw,27px)!important;line-height:1.3!important;letter-spacing:0!important}
+.big{font-size:clamp(32px,4.4vw,72px)}
+.oval{font-size:clamp(18px,1.5vw,23px)}
+.panel [aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.panel a{font-size:clamp(21px,1.75vw,27px)}
 /* thumbs */
 .nav .mark{position:relative}.nav .mark::after{content:'';position:absolute;inset:-12px -14px}
 @media (pointer:coarse){.btn,.end .fl .btn,.nav .row{min-height:44px}.nav .row>*{min-height:44px;display:inline-flex;align-items:center}.host figcaption a,.faces a{min-height:44px}}
@@ -390,9 +404,9 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
 <symbol id="i-cup" viewBox="0 0 20 20"><path d="M4 7h10v4.500a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM14 8.500h1.500a2 2 0 0 1 0 4H14M7 4.500v-1.500M10.500 4.500v-1.500"/></symbol>
 <symbol id="i-check" viewBox="0 0 20 20"><path d="M3.500 10.500l4 4 9-9.500"/></symbol>
 </defs></svg>
-<nav class="nav" id="nav" aria-label="Sections">
+<nav class="nav" id="nav" aria-label="Pages">
   <div class="row"><button type="button" id="idxbtn" aria-expanded="false" aria-controls="idx"><span id="idxlab">Index</span> <span class="plus"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button><a class="mark" href="../home/" aria-label="Company, home"><span class="cm" aria-hidden="true"></span></a><a href="#how">Lay the table <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a></div>
-  <div class="panel" id="idx" hidden><ol><li><a href="#top"><span class="num">01</span>About</a></li><li><a href="#why"><span class="num">02</span>Why</a></li><li><a href="#who"><span class="num">03</span>Who</a></li><li><a href="#how"><span class="num">04</span>How</a></li><li><a href="../home/"><span class="num">05</span>Home</a></li></ol></div>
+  <div class="panel" id="idx" hidden><ol><li><a href="../home/">Home</a></li><li><a href="#top" aria-current="page">About</a></li><li><a href="../room/">The room</a></li></ol></div>
 </nav>
 <main>
 <section class="first" id="top">
@@ -421,7 +435,7 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
 <footer class="end"><div class="row"><span class="ty">Company</span><div class="fl"><a class="btn" href="../home/">Home</a><a class="btn" href="../home/#list">Put me on the list</a><a class="btn" href="../room/">The room</a></div></div></footer>
 <script>const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* the bar starts in the middle and moves aside for the titles */
-const nav=$('#nav');const idxlab=$('#idxlab'),secs=$$('section[id]'),names={};$$('#idx a').forEach(a=>names[a.getAttribute('href').slice(1)]=a.lastChild.textContent);function dock(){nav.classList.toggle('docked',scrollY>40);let cur='';for(const x of secs){if(x.getBoundingClientRect().top<=innerHeight*.35)cur=x.id;}const t=cur&&cur!=='top'?names[cur]:'Index';if(idxlab.textContent!==t)idxlab.textContent=t;}addEventListener('scroll',dock,{passive:true});dock();
+const nav=$('#nav');const idxlab=$('#idxlab'),secs=$$('section[id]'),names={};Object.assign(names,{why:'Why',who:'Who',how:'How'});function dock(){nav.classList.toggle('docked',scrollY>40);let cur='';for(const x of secs){if(x.getBoundingClientRect().top<=innerHeight*.35)cur=x.id;}const t=cur&&cur!=='top'?names[cur]:'Index';if(idxlab.textContent!==t)idxlab.textContent=t;}addEventListener('scroll',dock,{passive:true});dock();
 /* logo: plain C to ornate C, one whole frame at a time */
 (()=>{const m=$('.mark'),c=$('.cm'),N=13;let f=0,to=0,raf=0,last=0;
   const draw=()=>{c.style.backgroundPosition=(-28*f)+'px 0';};
