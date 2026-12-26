@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f6">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>The room | Company</title>
+<style>
+:root{--paper:#f7f7f6;--ink:#2b2628;--soft:#5f5c5a;--rule:#cfcfca;--serif:"Times New Roman",Times,"Liberation Serif",serif;
+ --m:20px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);color-scheme:light}
+*{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 1.125rem/1.3 var(--serif);overscroll-behavior:none}
+button,a.b{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0 2px;margin:0;min-height:44px;min-width:44px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-flex;align-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:hover){button:hover,a.b:hover{text-decoration-thickness:2px}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the room: one canvas, printed once, which the phone slides without printing again */
+#room{position:fixed;inset:0;transition:opacity .45s}
+.over #room{opacity:0}
+#slide{position:absolute;inset:0;overflow:hidden}
+.sliding #slide{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+#slide::-webkit-scrollbar{display:none}
+#world{position:relative;height:100%;overflow:hidden}
+#cv{position:absolute;left:0;top:0;display:block}
+#world i{position:absolute;top:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+#keys button{position:absolute;min-width:0;min-height:0;padding:0;font-size:0;cursor:default}
+#keys button:focus-visible{outline:2px solid var(--ink);outline-offset:0;box-shadow:0 0 0 4px var(--paper)}
+.hot #keys button{cursor:pointer}
+header{position:absolute;z-index:2;top:var(--st);left:calc(var(--m) + var(--sl));right:calc(var(--m) + var(--sr));display:flex;justify-content:space-between;gap:20px;pointer-events:none;padding-top:6px}
+header>*{pointer-events:auto;background:var(--paper)}
+/* one place for words, always the same one */
+#cap{position:absolute;z-index:2;left:calc(var(--m) + var(--sl));bottom:calc(14px + var(--sb));display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
+#cap>*{pointer-events:auto}
+#say{margin:0;font-size:1.625rem;line-height:1.16;letter-spacing:-.005em;text-wrap:balance}
+#acts{display:flex;flex-wrap:wrap;gap:0 22px;min-height:44px}
+#nav{position:absolute;z-index:2;left:calc(var(--m) - 2px);right:calc(var(--m) - 2px);bottom:calc(4px + var(--sb));display:none;justify-content:space-between}
+.sliding #nav{display:flex}.sliding #cap{bottom:calc(50px + var(--sb));right:calc(var(--m) + var(--sr))}
+#nav button{text-decoration:none;white-space:nowrap;font-size:min(1.125rem,5.6vw)}#nav button[hidden]{visibility:hidden;display:inline-flex}
+.flat #cap{bottom:calc(8px + var(--sb))}.flat #say{font-size:1.05rem;line-height:1.15}.flat #acts{position:absolute;bottom:-6px;white-space:nowrap;flex-wrap:nowrap}
+.large #cap{right:calc(var(--m) + var(--sr))}.large #acts{position:static!important}
+/* one thing, close */
+dialog{border:0;padding:0;margin:0;color:var(--ink);background:transparent;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+dialog::backdrop{background:transparent}
+#near[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(6px + var(--st)) calc(var(--m) + var(--sr)) calc(14px + var(--sb)) calc(var(--m) + var(--sl))}
+#nc{position:absolute;inset:0;width:100%;height:100%}
+#near>*:not(canvas){position:relative}
+#nx{justify-self:end}
+#stage{min-height:0;margin:4px 0 12px}
+#nt{text-align:center;opacity:0;transition:opacity .4s .25s}.over #nt{opacity:1}
+#nt p{margin:0 auto 2px;max-width:24em;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.6rem);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+#nt div{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px}
+@media (max-height:480px){#near[open]:not(.sheet){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#near:not(.sheet) #nx{grid-column:2;grid-row:1}#near:not(.sheet) #stage{grid-column:1;grid-row:1/3;margin:0}#near:not(.sheet) #nt{grid-column:2;grid-row:2;align-self:center;text-align:left}#near:not(.sheet) #nt div{justify-content:flex-start}#near:not(.sheet) #nt p{font-size:min(1.7rem,9.5vh)}}
+/* the menu, a sheet of paper with live type on it */
+.sheet #stage{grid-row:2/4;margin:0}.sheet #nt{position:absolute;text-align:center;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.sheet #nt h2{font-weight:400;font-size:2.5em;line-height:1;letter-spacing:-.03em;margin:0}
+.sheet #nt p{font-size:1em;line-height:1.25;letter-spacing:0;margin:0}
+.sheet #nt .d{margin-top:.5em}
+.sheet #nt ul{list-style:none;margin:0;padding:0;font-size:1.5em;line-height:1.5}
+.sheet.flat #nc{visibility:hidden}
+.sheet.flat #nt{position:relative!important;inset:auto!important;width:min(100%,30em)!important;height:auto!important;max-height:100%;justify-self:center;align-self:center;grid-row:2/4;border:3px solid var(--ink);background:var(--paper);padding:1.2em 1.4em;gap:.9em;overflow:auto;font-size:1.1rem!important}
+.sheet>*{grid-column:1}
+#near.sheet[open]{grid-template-columns:minmax(0,1fr)}
+/* the same answers as text */
+#words{margin:auto;width:min(38rem,calc(100vw - 24px));height:fit-content;max-height:calc(100dvh - 24px - var(--st) - var(--sb));background:var(--paper);border:1px solid var(--ink)}
+#words[open]{display:flex;flex-direction:column}
+#words::backdrop{background:rgba(43,38,40,.4)}
+#words .h{display:flex;justify-content:space-between;align-items:center;padding:4px 18px;border-bottom:1px solid var(--rule)}
+#words h2{font:inherit;margin:0}
+#words dl{margin:0;padding:4px 18px 18px;overflow:auto;-webkit-overflow-scrolling:touch}
+#words dt{color:var(--soft);padding-top:12px}#words dd{margin:0;padding-bottom:10px;border-bottom:1px solid var(--rule);font-size:1.35rem;line-height:1.2}
+@media (max-width:700px),(max-height:480px){:root{--m:16px}#say{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){#keys button{outline:1px solid transparent}}
+</style>
+</head>
+<body>
+<main id="room">
+  <h1 class="vh">The room</h1>
+  <header><a class="b" id="out" href="../home/">Back</a><button type="button" id="more" aria-haspopup="dialog">Read it as text</button></header>
+  <div id="slide"><div id="world"><canvas id="cv" aria-hidden="true"></canvas><i></i><i></i><i></i><div id="keys" role="group" aria-label="Things in the room"></div></div></div>
+  <div id="cap"><p id="say" aria-live="polite"></p><div id="acts"></div></div>
+  <nav id="nav" aria-label="Slide the room"><button type="button" data-d="-1"></button><button type="button" data-d="1"></button></nav>
+</main>
+<dialog id="near" aria-labelledby="nh"><canvas id="nc" aria-hidden="true"></canvas><button type="button" id="nx">Close</button><div id="stage"></div><div id="nt"></div></dialog>
+<dialog id="words" aria-labelledby="wh"><div class="h"><h2 id="wh">The room as text</h2><button type="button">Close</button></div><dl tabindex="0"></dl></dialog>
+<noscript><p style="position:fixed;inset:80px 20px auto">Company is a dinner in London in March 2027, for fifteen people at one table. <a href="../home/#list">Put me on the list</a></p></noscript>
+<script src="data.js"></script>
+<script src="kept.js"></script>
+<script src="room.js"></script>
+</body>
+</html>
