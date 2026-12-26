@@ -23,12 +23,12 @@ button,a.b{font:inherit;color:inherit;background:none;border:0;border-radius:0;p
 #slide{position:absolute;inset:0;overflow:hidden}
 .sliding #slide{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
 #slide::-webkit-scrollbar{display:none}
-#world{position:relative;height:100%;overflow:hidden}
+#world{position:relative;height:100%;overflow:hidden;overflow:clip}
 #cv{position:absolute;left:0;top:0;display:block}
 #world i{position:absolute;top:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
 #keys button{position:absolute;min-width:0;min-height:0;padding:0;font-size:0;cursor:default}
 #keys button:focus-visible{outline:2px solid var(--ink);outline-offset:0;box-shadow:0 0 0 4px var(--paper)}
-html:not(.tabbing) :focus-visible{outline:0!important;box-shadow:none!important}
+dialog:focus{outline:0}
 .hot #keys button{cursor:pointer}
 header{position:absolute;z-index:2;top:var(--st);left:calc(var(--m) + var(--sl));right:calc(var(--m) + var(--sr));display:flex;justify-content:space-between;gap:20px;pointer-events:none;padding-top:6px}
 header>*{pointer-events:auto;background:var(--paper)}

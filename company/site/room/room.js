@@ -1,6 +1,6 @@
 (()=>{"use strict";
 /* The room. Every piece is a strip of distance fields (see bake.py); the browser walks along the strip and prints the outline
-   at screen size. Nothing is printed unless something changes. Only the bell, the clock, the books and the menu do more than turn. */
+   at screen size. Nothing is printed unless something changes. Only the bell, the clock and the menu do more than turn. */
 const LIST='../home/#list', PUT='Put me on the list';
 const SAY={door:['Leave your name and we will be in touch.',PUT],candle:['London, March 2027, one night.'],menu:['The menu for the night.'],
  chair_board:['We want to sit you next to someone you would never have met.'],loaf:['The word company comes from sharing bread.'],
@@ -13,9 +13,11 @@ const $=s=>document.querySelector(s), root=document.documentElement, slide=$('#s
 const RM=matchMedia('(prefers-reduced-motion:reduce)');let still=RM.matches;RM.addEventListener&&RM.addEventListener('change',()=>still=RM.matches);
 const coarse=matchMedia('(pointer:coarse)').matches;
 const store={get(){try{return JSON.parse(localStorage.getItem('company-room')||'[]')}catch(e){return[]}},set(v){try{localStorage.setItem('company-room',JSON.stringify(v))}catch(e){}}};
+/* the bookshelf comes in two drawings: books that turn into spell books where they stand, or ?books=still, where they never change and only the case turns */
+const BOOKS=/[?&]books=still\b/.test(location.search)?'still':'grimoire';ROOM.pieces.forEach(p=>{if(p.still&&BOOKS==='still'){p.f=p.still;p.pic=p.id+'_still'}});
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x, io=x=>{x=clamp(x);return x*x*(3-2*x)}, io5=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)};
 const ALL=ROOM.pieces.map((p,i)=>({...p,t:0,dir:0,h:0,ht:0,m:0,mt:0,seed:(i*37.7)%211})), P=ALL.filter(p=>!p.mute), by={};ALL.forEach(p=>by[p.id]=p);
-const KEPT={};(window.KEPT||[]).forEach(e=>{if(by[e.id]){KEPT[e.id]=e.line;by[e.id].t=1}});store.get().forEach(i=>{if(by[i]&&i!=='menu')by[i].t=1});if(by.clock&&by.clock.t)by.clock.m=1;
+const KEPT={};(window.KEPT||[]).forEach(e=>{if(by[e.id]){KEPT[e.id]=e.line;by[e.id].t=1}});if(by.clock&&by.clock.t)by.clock.m=by.clock.mt=1;
 const line=p=>KEPT[p.id]?[KEPT[p.id]]:SAY[p.id]||[];
 /* Time is even in ink. pace: how far a turn has got at time t, .5 being angular: moving from the first frame, slower for a moment as it
    passes angular, long and soft at the end. walk: where that is along one strip, whose f.even says where its ink changes (bake.py measures it) */
@@ -29,7 +31,7 @@ const far=p=>Math.max(paceOf(p).at(p.t),io(p.h)*.5), K=(p,f)=>walk(f&&f.even,far
 
 /* ---------------------------------------------------------------- printing: one of these per canvas */
 const VS=`attribute vec2 a;uniform vec4 Ti,A;uniform vec2 S,E,O;uniform float u;varying vec2 q,px;void main(){q=a;vec2 m=Ti.xy+a*Ti.zw;px=O+u*(vec2(A.x*m.x+A.z*m.y,A.y*m.x+A.w*m.y)+E);vec2 z=px/S*2.-1.;gl_Position=vec4(z.x,-z.y,0,1);}`;
-const FS=`precision highp float;varying vec2 q,px;uniform sampler2D F,N;uniform vec4 B;uniform vec2 S,sw,org;uniform vec4 G;uniform float k,zz,fs,K,gone,halo,mode,grow,seed,row;
+const FS=`precision highp float;varying vec2 q,px;uniform sampler2D F,N;uniform vec4 B;uniform vec2 S,sw,org;uniform vec4 G;uniform float k,zz,fs,K,gone,halo,mode,grow,seed,row,wear;
 const vec3 PA=vec3(247.,247.,246.)/255.,IK=vec3(43.,38.,40.)/255.;
 vec4 nn(vec2 p,float s){vec2 u=p/s,i=floor(u),f=u-i;f=f*f*(3.-2.*f);return (texture2D(N,(i+f+.5)/256.)-.5)*12.4;}
 float ssm(float x){x=clamp(x,0.,1.);return x*x*(3.-2.*x);}
@@ -42,7 +44,7 @@ void main(){vec2 w=(px-org)/k;
  if(d>9.*k&&body>2.*k&&halo<.5)discard;
  vec4 fine=nn(w,1.15);float ne=nn(w+seed,5.*zz/k).r,nm=nn(w+seed*1.7,18.*zz/k).g,nl=nn(w+seed*3.,170.*zz/k).b,ng=fine.a;
  float dd=d-1.4*k+1.3*zz*ne+.6*zz*nm,v=clamp(.5-dd/(4.5*zz),-1.,1.5),thin=1.-ssm(-dd/(14.*zz));
- v-=1.15*clamp(nl-.2,0.,1.5)*(.45+thin)*step(dd,5.*zz)+.1*clamp(.6+.5*nl,0.,1.)*thin;v-=gone*(2.6+nm*.3);
+ v-=wear*1.15*clamp(nl-.2,0.,1.5)*(.45+thin)*step(dd,5.*zz)+.1*clamp(.6+.5*nl,0.,1.)*thin;v-=gone*(2.6+nm*.3);
  float o=.95+.02*ng,al=ssm((v+.15*ng-.5)/.95+.5)*o,cover=max(smoothstep(.7*k,-.7*k,body-(halo>.5?1.:-2.)*k),halo*smoothstep(4.*k,2.6*k,d))*(1.-gone);
  vec3 gr=PA+ng*.0075;float A=max(cover,al/o);if(A<.004)discard;gl_FragColor=vec4(mix(gr,IK,al/max(A,.001)),A);}`;
 /* how a strip is laid out: across, down, which tile is angular, which is ornate. The one after it is the solid body */
@@ -73,7 +75,7 @@ function Printer(cv){
   part(p,f,im,x,y,u,K,halo=1,mat=ID,cord=0){if(!im)return;
    if(g2){const s=im._s||(im._s=stills(im,f.grid)),g=f.pad/f.sc,i=K<.25?0:K<.75?1:2;g2.save();g2.translate(x,y);g2.scale(u,u);g2.transform(...mat);if(cord){const b=f.box;g2.drawImage(s[i],0,f.pad+4,f.w,1,b[0]-g,b[1]-cord/u,f.w/f.sc,cord/u+4)}g2.drawImage(s[i],f.box[0]-g,f.box[1]-g,f.w/f.sc,f.h/f.sc);g2.restore();return}
    bind(im);const gd=f.grid||GRID;gl.uniform4f(U.G,im.few?2:gd[0],im.few?1:gd[1],gd[2],gd[3]);const fs=u/f.sc*D,th=f.thick*fs/k,a=p.sweep*Math.PI/180,n=Math.abs(Math.cos(a))+Math.abs(Math.sin(a)),g=f.pad/f.sc;
-   gl.uniform1f(U.fs,fs);gl.uniform1f(U.zz,k*.76*clamp(th/46,.32,.66));gl.uniform1f(U.grow,clamp((16-th)*.09,0,1)+(p.w||0)*2);gl.uniform4f(U.B,1.5/f.w,1.5/f.h,0,0);gl.uniform2f(U.sw,Math.cos(a)/n,-Math.sin(a)/n);
+   gl.uniform1f(U.fs,fs);/* the shelf is one big solid full of small cuts: a finer edge, less spread, less wear, so the spines stay open */const cuts=!!p.still;gl.uniform1f(U.wear,cuts?.6:1);gl.uniform1f(U.zz,k*.76*(cuts?.42:clamp(th/46,.32,.66)));gl.uniform1f(U.grow,(cuts?-.9:clamp((16-th)*.09,0,1))+(p.w||0)*2);gl.uniform4f(U.B,1.5/f.w,1.5/f.h,0,0);gl.uniform2f(U.sw,Math.cos(a)/n,-Math.sin(a)/n);
    gl.uniform1f(U.K,K);gl.uniform1f(U.seed,p.seed||0);gl.uniform4f(U.A,mat[0],mat[1],mat[2],mat[3]);gl.uniform2f(U.E,mat[4],mat[5]);gl.uniform2f(U.O,x*D,y*D);gl.uniform1f(U.u,u*D);gl.uniform1f(U.halo,halo);
    if(cord){gl.uniform1f(U.row,(f.pad+5)/f.h);gl.uniform4f(U.Ti,f.box[0]-g,f.box[1]-cord/u,f.w/f.sc,cord/u+5/f.sc);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.uniform1f(U.row,0)}
    gl.uniform4f(U.Ti,f.box[0]-g,f.box[1]-g,f.w/f.sc,f.h/f.sc);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)},
@@ -89,7 +91,7 @@ const script=src=>new Promise(ok=>{const s=document.createElement('script');s.sr
 /* ---------------------------------------------------------------- loading: the room is drawn from first.js, two tiles a piece. The whole strips follow, two at a time, from the middle of the screen out. Whatever is touched jumps the queue */
 const parts=p=>p.move?p.move.layers:[p], few=p=>!p.mute&&parts(p).some(o=>!o.im||o.im.few), asked={};let going=0;
 window.__strip=(id,F)=>{const p=by[id];Promise.all(parts(p).map(o=>load(F[o.id]).then(i=>[o,i]))).then(L=>{if(L.some(l=>!l[1]))return;L.forEach(([o,i])=>{for(const q of[pr,np])if(q&&o.im)q.drop(o.im);o.im=i});pr.warm(L.map(l=>l[1]));if(p.t>0)mark(p);if(show.p===p)show.dirty=true;wake()})};
-function need(p){if(asked[p.id]>5||asked[p.id]===-1||!few(p))return;const n=asked[p.id]||0;asked[p.id]=-1;going++;script('strips/'+p.id+'.js').then(ok=>{going--;if(!ok){asked[p.id]=n+1;setTimeout(()=>{need(p);wake()},2500)}fill()})}
+function need(p){if(asked[p.id]>5||asked[p.id]===-1||!few(p))return;const n=asked[p.id]||0;asked[p.id]=-1;going++;script('strips/'+(p.pic||p.id)+'.js').then(ok=>{going--;if(!ok){asked[p.id]=n+1;setTimeout(()=>{need(p);wake()},2500)}fill()})}
 function fill(){const d=p=>{const r=inkRect(p);return Math.abs(r[0]+r[2]/2-slide.scrollLeft-W/2)};for(const p of Z.filter(p=>!asked[p.id]&&few(p)).sort((a,b)=>d(a)-d(b))){if(going>1)return;need(p)}}
 
 /* ---------------------------------------------------------------- one piece, with the bell's lift and the clock's hands */
@@ -149,7 +151,7 @@ function tick(now){raf=0;const dt=clamp((now-last)/1000,.001,.05);last=now;let b
 const on=p=>p.dir?p.dir>0:p.t>=1, turned=()=>P.filter(on), save=()=>store.set(turned().filter(p=>p.id!=='menu').map(p=>p.id));
 function turn(p,to){p.t=paceOf(p).of(far(p));p.h=p.ht=0;p.dir=to?1:-1;if(p.id==='clock'){if(to)clockAt=null;p.mt=to?1:0}if(p.id==='bell'&&!still)p.m=p.m>0?p.m:.001;if(p.id!=='menu')p.btn.setAttribute('aria-pressed',to);wake()}
 let first=true,said=null;
-function touch(p){first=false;if(p.id==='menu')return openMenu();const to=!on(p);turn(p,to);save();said=to?p:null;words();clearTimeout(follow.t);if(to)follow.t=setTimeout(follow,2400)}
+function touch(p){first=false;if(p.id==='menu')return openMenu();const to=!on(p);turn(p,to);save();said=p;words();clearTimeout(follow.t);if(to)follow.t=setTimeout(follow,2400)}
 function follow(){const left=P.filter(p=>!on(p)&&p.id!=='menu'&&box(p));if(near.open||!left.length||turned().length<P.filter(box).length*ENOUGH)return;turn(left[0],true);save();follow.t=setTimeout(follow,420)}
 const every=()=>P.every(p=>on(p)||p.id==='menu'||!box(p));let done=false;
 function settled(){const e=every()&&P.every(p=>!p.dir);if(e&&!done){done=true;said='end';words()}else if(!every())done=false}
@@ -158,7 +160,7 @@ const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.tex
 function words(){const s=$('#say'),a=$('#acts');a.textContent='';
  if(said==='end'){s.textContent='The whole room has turned.';a.append(btn('See the table',openEnd));return}
  if(!said){s.textContent=first?(coarse?'Touch anything in the room.':'Click anything in the room.'):'';return}
- const l=line(said);s.textContent=l[0]||NAME[said.id]+'.';if(l[1])a.append(link(l[1]));const p=said;const c=btn('Look closer',()=>openNear(p));c.addEventListener('pointerdown',()=>large(p.id));a.append(c)}
+ const l=line(said);s.textContent=l[0]||NAME[said.id]+'.';if(l[1])a.append(link(l[1]));const p=said;const c=btn('Look closer',()=>openNear(p));c.addEventListener('pointerdown',()=>large(p.pic||p.id));a.append(c)}
 
 /* ---------------------------------------------------------------- the pointer: what is near it turns angular, whole, and relaxes again */
 let px=-1,py=-1;function lean(){for(const p of P){if(!box(p))continue;let n=false;if(px>=0&&!on(p)){if(p.id==='rug'||p.id==='table')n=hot===p;else{const r=inkRect(p),d=Math.hypot(Math.max(r[0]-px,0,px-r[0]-r[2]),Math.max(r[1]-py,0,py-r[1]-r[3]));n=hot===p||d<Math.min(60,W*.035)}}if(p.ht!==+n&&!(p.t>0)){p.ht=+n;wake()}}}
@@ -180,11 +182,11 @@ const show={p:null,e:0,to:0,own:false};let np=null,from=null,goal=null,pushed=fa
 window.__close=(id,f,src)=>load(src).then(im=>got[id]&&got[id].ok(im&&{f,im}));
 /* what has moving parts is drawn from them here too */
 const large=id=>by[id]&&by[id].move?Promise.resolve(null):(got[id]=got[id]||(()=>{let ok;const w=new Promise(r=>ok=r);const s=document.createElement('script');s.src='close/'+id+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();ok(null)};document.head.append(s);return{w,ok}})()).w;
-function open(cls){near.className=cls;near.showModal();root.classList.add('over');if(!np)np=Printer($('#nc'));np.size(innerWidth,innerHeight,innerWidth<700?3e6:6e6);try{if(!pushed){history.pushState({near:1},'');pushed=true}}catch(e){}}
+function open(cls){near.className=cls;near.showModal();if(!root.classList.contains('tabbing')){near.tabIndex=-1;near.focus({preventScroll:true})}root.classList.add('over');if(!np)np=Printer($('#nc'));np.size(innerWidth,innerHeight,innerWidth<700?3e6:6e6);try{if(!pushed){history.pushState({near:1},'');pushed=true}}catch(e){}}
 function fitStage(f,most){const r=stage.getBoundingClientRect(),b=f.box,w=b[2]-b[0],h=b[3]-b[1],u=Math.min(r.width/w,r.height/h,most||9);return[r.left+r.width/2-(b[0]+b[2])/2*u,r.top+r.height/2-(b[1]+b[3])/2*u,u]}
 /* the bell needs room for its whole swing */
 const fitNear=p=>fitStage(p.id==='bell'?{box:[-28,-76,214,298]}:p.f,3.2);
-function openNear(p){show.p=p;show.own=false;show.big=null;show.e=0;show.to=1;nearText();open('one');const o=org(p);from=[o[0]-slide.scrollLeft,o[1],o[2]];goal=fitNear(p);np.warm(parts(p).map(o=>o.im));large(p.id).then(g=>{if(g&&show.p===p){show.big=g;show.dirty=true;wake()}});show.dirty=true;$('#nx').focus();wake()}
+function openNear(p){show.p=p;show.own=false;show.big=null;show.e=0;show.to=1;nearText();open('one');const o=org(p);from=[o[0]-slide.scrollLeft,o[1],o[2]];goal=fitNear(p);np.warm(parts(p).map(o=>o.im));large(p.pic||p.id).then(g=>{if(g&&show.p===p){show.big=g;show.dirty=true;wake()}});show.dirty=true;$('#nx').focus();wake()}
 function nearText(){const p=show.p,l=line(p);nt.style.cssText='';nt.innerHTML='<p id="nh"></p><div></div>';nt.firstChild.textContent=l[0]||NAME[p.id]+'.';const d=nt.lastChild;if(l[1])d.append(link(l[1]));const b=btn('',()=>{turn(p,!on(p));save();label()}),label=()=>b.textContent=on(p)?'Turn it back':'Turn it';label();d.append(b)}
 /* the menu opens as a sheet, and the sheet turns too */
 function openMenu(){const p=by.menu;turn(p,true);said=p;words();$('#acts').textContent='';$('#acts').append(btn('Open the menu',openMenu));
@@ -196,7 +198,7 @@ function openEnd(){const s={id:'scene',sweep:0,seed:3,t:0,dir:0,h:0,ht:0};show.p
  large('scene').then(g=>{if(g&&show.p===s){show.big=g;goal=from=fitStage(g.f);show.dirty=true;s.dir=1;wake()}});$('#nx').focus();wake()}
 function closer(dt){if(!show.p)return false;const s=show;let b=false;if(s.own&&step(s.p,dt)){b=true;s.dirty=true}if(!s.own&&(s.p.dir||s.p.m!==s.lm)){s.lm=s.p.m;s.dirty=true}
  if(s.e!==s.to){s.e=still?s.to:clamp(s.e+Math.sign(s.to-s.e)*dt/(s.to?.75:.5));b=true;s.dirty=true;if(!s.e&&!s.to){finishShut();return false}}
- if(s.dirty&&goal&&!near.classList.contains('flat')){const e=io5(s.e),[x0,y0,u0]=from,[x1,y1,u1]=goal,u=Math.exp(Math.log(u0)+(Math.log(u1)-Math.log(u0))*e),q=u0===u1?e:(u-u0)/(u1-u0);np.begin(null,clamp(Math.min(innerWidth,innerHeight*1.6)/1500,.62,1.15)*(1+.4*e),[0,0]);if(s.own?s.big:true)piece(np,s.p,x0+(x1-x0)*q,y0+(y1-y0)*q,u,s.big||{f:s.p.f,im:s.p.im});np.end();s.dirty=false}
+ if(s.dirty&&goal&&!near.classList.contains('flat')){const e=io5(s.e),[x0,y0,u0]=from,[x1,y1,u1]=goal,u=Math.exp(Math.log(u0)+(Math.log(u1)-Math.log(u0))*e),q=u0===u1?e:(u-u0)/(u1-u0);np.begin(null,clamp(Math.min(innerWidth,innerHeight*1.6)/1500,.62,1.15)*(1+(s.p.still?0:.4)*e),[0,0]);if(s.own?s.big:true)piece(np,s.p,x0+(x1-x0)*q,y0+(y1-y0)*q,u,s.big||{f:s.p.f,im:s.p.im});np.end();s.dirty=false}
  return b}
 function shut(){if(!show.p||!show.to)return;show.to=0;root.classList.remove('over');if(show.own){finishShut();return}const o=org(show.p);from=[o[0]-slide.scrollLeft,o[1],o[2]];wake()}
 function finishShut(){const p=show.p;show.p=null;show.to=0;if(p&&p.id==='sheet'){turn(by.menu,false)}if(np){if(show.big)np.drop(show.big.im);if(p&&!show.own)parts(p).forEach(o=>o.im&&np.drop(o.im))}show.big=null;for(const i in got)delete got[i];if(all)wake();if(near.open)near.close();root.classList.remove('over');if(pushed){pushed=false;try{history.back()}catch(e){}}
@@ -218,7 +220,7 @@ $('#keys').append(...P.slice().sort((a,b)=>(a.desktop.x+a.f.box[0])-(b.desktop.x
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth===W&&innerHeight===H)return;if(show.p){const p=show.p;layout();np.size(innerWidth,innerHeight,innerWidth<700?3e6:6e6);if(p.id==='sheet')placeSheet();else if(p.id==='scene')goal=from=fitStage(show.big?show.big.f:p.f);else goal=fitNear(p);show.dirty=true;wake()}else layout()},90)});
 if(every())done=true;
 (async()=>{pr=Printer(cv);if(P.some(p=>p.t>0))await script('ornate.js');
- await Promise.all(ALL.flatMap(p=>parts(p).map(o=>load((p.t>0&&window.ORNATE||FIRST)[o.id]).then(i=>{if(i)i.few=true;o.im=i}))));window.FIRST=window.ORNATE=null;
+ await Promise.all(ALL.flatMap(p=>parts(p).map(o=>load(p.t>0&&window.ORNATE?ORNATE[p.pic||o.id]:FIRST[o.id]).then(i=>{if(i)i.few=true;o.im=i}))));window.FIRST=window.ORNATE=null;
  ready=true;words();layout();root.dataset.ready=1;
  /* said once, quietly: the bell lifts by itself, if it is in view and nobody has touched anything yet */
  setTimeout(()=>{if(first&&!still&&!near.open&&by.bell&&fr!=='phone'){by.bell.m=.001;wake()}},1400)})();

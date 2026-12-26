@@ -332,7 +332,7 @@ form:focus-within .fl2:not(:focus-within){filter:blur(5px);opacity:.5}
 /* the long table in the first sentence. The box has no height, so the lines never move. 100 units of the drawing are 1em, its feet a hair under the baseline */
 /* "one", the table and "table." stay on one line together, so the gap is always inside the sentence */
 .keep{white-space:nowrap}
-.word{position:relative;display:inline-block;width:4.3em;height:0;margin:0 -.02em 0 -.01em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
+.word{position:relative;display:inline-block;width:3.911em;height:0;margin:0 -.02em 0 -.01em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
 .word i{position:absolute;left:0;bottom:-.075em;width:100%;height:1.0215em}.word i::before{content:'';position:absolute;inset:-4px 0}
 .word:focus-visible i{outline:1px solid currentColor;outline-offset:3px}
 .word img,.word canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}.word canvas{opacity:0}.word.drawn canvas{opacity:1}.word.drawn img{opacity:0}
@@ -358,13 +358,14 @@ form:focus-within .fl2:not(:focus-within){filter:blur(5px);opacity:.5}
 
 .end .fl .btn{min-height:36px}
 /* the bar turns with the page */
-html{touch-action:manipulation}
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}a:active{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-width:900px){.sum{min-height:2.6em}}
 .nav,.nav.docked{left:var(--m);animation:none}
-.nav{transform:translate3d(calc(50vw - 50% - var(--m)),0,0);transition:transform .8s cubic-bezier(.3,0,.1,1),background .25s,color .25s,border-color .25s;will-change:transform;backface-visibility:hidden}
+.nav{transform:translate3d(calc(50vw - 50% - var(--m)),0,0);transition:transform .8s cubic-bezier(.3,0,.1,1),visibility 0s;will-change:transform;backface-visibility:hidden}
 .nav.docked{transform:translate3d(0,0,0)}
 .nav #idxbtn{min-width:7.4em;white-space:nowrap}
 /* on a phone it spans the page and never moves */
-@media(max-width:900px){.nav,.nav.docked{right:var(--m);width:auto;max-width:none;transform:none;transition:background .25s,color .25s,border-color .25s;will-change:auto}.nav #idxbtn{min-width:0}}
+@media(max-width:900px){.nav,.nav.docked{right:var(--m);width:auto;max-width:none;transform:none;transition:none;will-change:auto}.nav #idxbtn{min-width:0}}
 @media(prefers-reduced-motion:reduce){.nav{transition:none}}
 .nav.night{background:var(--ink);color:var(--paper);border-color:var(--paper)}.nav.night .panel{border-color:var(--paper)}.nav.night .cm{filter:invert(1)}
 .nav.night .panel .num{color:inherit;opacity:.7}.nav.night :focus-visible{outline-color:var(--paper)}
@@ -472,7 +473,7 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
   <button class="btn still" id="pause" type="button" aria-pressed="false">Pause the films</button>
 </header>
 <section id="intro">
-  <p class="big">Company is a dinner for fifteen people at <span class="keep">one <span class="word" role="button" tabindex="0" aria-label="long" aria-pressed="false"><i><img src="img/long-plain.webp" width="1326" height="315" alt=""><canvas></canvas></i></span> table.</span> They come from design, art, music and film, and most of them have never met.</p>
+  <p class="big">Company is a dinner for fifteen people at <span class="keep">one <span class="word" role="button" tabindex="0" aria-label="long" aria-pressed="false"><i><img src="img/long-plain.webp" width="1206" height="315" alt=""><canvas></canvas></i></span> table.</span> They come from design, art, music and film, and most of them have never met.</p>
 </section>
 <section id="guests">
   <h2 class="title">Guests</h2>
@@ -548,17 +549,17 @@ const cut3=(el,to)=>{el._to=to;clearTimeout(el._t);const n=()=>{const s=+el.data
 const dr=$('.draw');dr.dataset.s=0;
 /* the long table: 42 drawings, plain 0, angular 16, ornate 41. It turns as the sentence is read and turns back on the way up. A tap turns it either way, from wherever it is */
 const wd=$('.word');
-(()=>{const MID=16,END=41,CW=1326,CH=315,cv=wd.querySelector('canvas'),cx=cv.getContext('2d');let at=0,to=0,raf=0,last=0,own=false,sheet=null,big=null;
+(()=>{const MID=16,END=41,CW=1206,CH=315,cv=wd.querySelector('canvas'),cx=cv.getContext('2d');let at=0,to=0,raf=0,last=0,own=false,sheet=null,big=null;
   const show=()=>{if(!sheet)return;const n=Math.round(at),w=sheet.naturalWidth/3,h=sheet.naturalHeight/14;cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingQuality='high';cx.drawImage(sheet,n%3*w,Math.floor(n/3)*h,w,h,0,0,cv.width,cv.height);wd.classList.add('drawn');};
   /* the canvas is as many pixels as the screen shows. Phones and plain screens take the small sheet */
-  const fit=()=>{const w=Math.round(wd.offsetWidth*Math.min(3,devicePixelRatio||1)),b=w>540;if(!w)return;if(cv.width!==w){cv.width=w;cv.height=Math.round(w*CH/CW);show();}
+  const fit=()=>{const w=Math.round(wd.offsetWidth*Math.min(3,devicePixelRatio||1)),b=w>491;if(!w)return;if(cv.width!==w){cv.width=w;cv.height=Math.round(w*CH/CW);show();}
     if(big===b||big)return;big=b;const s=new Image();s.onload=()=>{if(big!==b)return;sheet=s;at=still?to:at;show();run();};s.src=b?'img/long-l.webp':'img/long-s.webp';};
   const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*.039):Math.max(to,at-d*.039);show();raf=at===to?0:requestAnimationFrame(tick);};
   const run=()=>{if(!sheet||raf||at===to)return;if(still){at=to;show();return;}last=0;raf=requestAnimationFrame(tick);};
   const go=n=>{if(n===to)return;to=n;wd.setAttribute('aria-pressed',n===END);run();};
   fit();addEventListener('resize',fit);
   if(!still){const read=()=>{const b=wd.getBoundingClientRect(),y=b.top/innerHeight;if(b.bottom<0||y>1)own=false;if(!own)go(y>.62?0:y>.4?MID:END);};addEventListener('scroll',read,{passive:true});read();}
-  const tap=()=>{own=true;go(to>0?0:END);};wd.addEventListener('click',tap);wd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)tap();}});
+  const tap=()=>{const back=to===END&&(own||at===END);own=true;go(back?0:END);};wd.addEventListener('click',tap);wd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)tap();}});
 })();
 /* on black the bar goes black and the C goes ornate */
 (()=>{const l=$('#lay'),c=$('.mark');const turn=()=>{const m=nav.getBoundingClientRect().top+18,r=l.getBoundingClientRect(),on=r.top<m&&r.bottom>m;if(on===nav.classList.contains('night'))return;nav.classList.toggle('night',on);c.dispatchEvent(new PointerEvent(on?'pointerenter':'pointerleave',{pointerType:'mouse'}));};addEventListener('scroll',turn,{passive:true});turn();})();
@@ -570,9 +571,9 @@ const eas=x=>x*x*(3-2*x),show3=()=>cell(Math.round(eas(pos/(N-1))*(N-1)),1);
 if(lc){atlas.onload=()=>{ready=true;show3();dr.classList.add('film');};const get=()=>{if(!atlas.src)atlas.src='img/lay-frames.webp';};if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){get();o.disconnect();}}),{rootMargin:'1400px 0px'}).observe(dr);else get();}
 const turnTable=to=>{if(to===orn)return;orn=to;say2();if(still){cut3(dr,to?2:0);return;}if(!ready){cut3(dr,to?2:0);pos=to?N-1:0;return;}
   dr.classList.add('film');cancelAnimationFrame(raf);at=0;const tick=t=>{const d=at?Math.min(60,t-at):0;at=t;pos=Math.max(0,Math.min(N-1,pos+(orn?1:-1)*d*.03));show3();if(pos!==(orn?N-1:0))raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);};
-dr.addEventListener('click',()=>turnTable(!orn));dr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turnTable(!orn);}});say2();
+let fresh=false;dr.addEventListener('click',()=>{if(fresh&&pos<N-1&&orn){fresh=false;return;}fresh=false;turnTable(!orn);});dr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turnTable(!orn);}});say2();
 if(still){orn=true;dr.dataset.s=2;say2();}
-else if('IntersectionObserver' in window){let seen=false;new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&seen){seen=false;orn=false;say2();cancelAnimationFrame(raf);pos=0;if(ready)show3();clearTimeout(dr._t);dr.dataset.s=0;}}),{threshold:0}).observe(dr);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;turnTable(true);}}),{rootMargin:'0px 0px -40% 0px',threshold:.5}).observe(dr);}
+else if('IntersectionObserver' in window){let seen=false;new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&seen){seen=false;orn=false;say2();cancelAnimationFrame(raf);pos=0;if(ready)show3();clearTimeout(dr._t);dr.dataset.s=0;}}),{threshold:0}).observe(dr);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;fresh=true;turnTable(true);}}),{rootMargin:'0px 0px -40% 0px',threshold:.5}).observe(dr);}
 else turnTable(true);
 /* guests: point at a name, it sharpens and its seat fills */
 (()=>{const box=$('#names'),gs=$$('.gname'),rs=$$('.ptable rect'),pn=$('#pn'),pw=$('#pw'),pr=$('#pr'),h=[pn.textContent,pw.textContent,pr.textContent=matchMedia('(hover:none)').matches?'Tap a name.':pr.textContent];let pin=null;

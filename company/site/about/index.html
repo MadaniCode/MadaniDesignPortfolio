@@ -295,7 +295,7 @@ dialog.lb::backdrop{background:var(--paper)}
 /* the long table in the first sentence. The box has no height, so the lines never move. 100 units of the drawing are 1em, its feet a hair under the baseline */
 /* "one", the table and "table." stay on one line together, so the gap is always inside the sentence */
 .keep{white-space:nowrap}
-.word{position:relative;display:inline-block;width:4.3em;height:0;margin:0 -.02em 0 -.01em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
+.word{position:relative;display:inline-block;width:3.911em;height:0;margin:0 -.02em 0 -.01em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
 .word i{position:absolute;left:0;bottom:-.075em;width:100%;height:1.0215em}.word i::before{content:'';position:absolute;inset:-4px 0}
 .word:focus-visible i{outline:1px solid currentColor;outline-offset:3px}
 .word img,.word canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}.word canvas{opacity:0}.word.drawn canvas{opacity:1}.word.drawn img{opacity:0}
@@ -321,13 +321,14 @@ dialog.lb::backdrop{background:var(--paper)}
 
 .end .fl .btn{min-height:36px}
 /* the bar turns with the page */
-html{touch-action:manipulation}
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}a:active{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-width:900px){.sum{min-height:2.6em}}
 .nav,.nav.docked{left:var(--m);animation:none}
-.nav{transform:translate3d(calc(50vw - 50% - var(--m)),0,0);transition:transform .8s cubic-bezier(.3,0,.1,1),background .25s,color .25s,border-color .25s;will-change:transform;backface-visibility:hidden}
+.nav{transform:translate3d(calc(50vw - 50% - var(--m)),0,0);transition:transform .8s cubic-bezier(.3,0,.1,1),visibility 0s;will-change:transform;backface-visibility:hidden}
 .nav.docked{transform:translate3d(0,0,0)}
 .nav #idxbtn{min-width:7.4em;white-space:nowrap}
 /* on a phone it spans the page and never moves */
-@media(max-width:900px){.nav,.nav.docked{right:var(--m);width:auto;max-width:none;transform:none;transition:background .25s,color .25s,border-color .25s;will-change:auto}.nav #idxbtn{min-width:0}}
+@media(max-width:900px){.nav,.nav.docked{right:var(--m);width:auto;max-width:none;transform:none;transition:none;will-change:auto}.nav #idxbtn{min-width:0}}
 @media(prefers-reduced-motion:reduce){.nav{transition:none}}
 .nav.night{background:var(--ink);color:var(--paper);border-color:var(--paper)}.nav.night .panel{border-color:var(--paper)}.nav.night .cm{filter:invert(1)}
 .nav.night .panel .num{color:inherit;opacity:.7}.nav.night :focus-visible{outline-color:var(--paper)}
