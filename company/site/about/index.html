@@ -413,7 +413,8 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
 .right{grid-column:3/6}
 .seat{grid-column:1/3;position:relative}
 .stand{display:block;position:sticky;top:96px;width:min(78%,330px);aspect-ratio:900/1435;margin:0 auto}
-.stand{padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.stand img{position:absolute;inset:0;translate:2.3% 0;width:100%;height:100%;opacity:0}
+.stand{padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stand{touch-action:manipulation}.stand img,.stand canvas,#chair.word img,#chair.word canvas{position:absolute;top:0;left:0;width:100%;height:100%;opacity:1;pointer-events:none}#chair canvas,#chair.drawn img{opacity:0}#chair.drawn canvas{opacity:1}
 .sum{font:400 clamp(24px,3.1vw,44px)/1.2 var(--serif);letter-spacing:-.005em;margin:clamp(26px,3vw,44px) 0 0;text-wrap:balance}
 .go2{margin-top:20px}
 @media (max-width:900px){
@@ -463,7 +464,7 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
   <h2 class="title">How</h2>
   <div class="grid"><p class="lab">Work with us</p><div class="say"><p>Help us lay the table with whatever you or your company do best.</p></div></div>
   <div class="spacer"></div>
-  <div class="grid"><div class="seat"><button type="button" class="stand" id="chair" data-s="0" aria-pressed="false" aria-label="An empty chair, tap to turn it"><img src="img/chair-plain.webp" width="900" height="1435" alt=""><img src="img/chair-angular.webp" width="900" height="1435" alt=""><img src="img/chair-ornate.webp" width="900" height="1435" alt=""></button></div><div class="right"><ul class="brings" aria-label="What you would bring"><li><button type="button" class="bring" aria-pressed="false" data-w="food"><span class="nm">Food</span><span class="ds">Cook a course, or send what you make.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="drink"><span class="nm">Drink</span><span class="ds">Wine, coffee, anything worth pouring.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="a room"><span class="nm">A room</span><span class="ds">A space in London that fits fifteen.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="print"><span class="nm">Print</span><span class="ds">Menus, name cards, the paper on the table.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="film"><span class="nm">Film</span><span class="ds">Film or photographs, so we remember it.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="my hands"><span class="nm">Your hands</span><span class="ds">Set up with us, or stay and wash up.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li></ul><p class="sum" id="sum" aria-live="polite"></p><a class="btn go2" id="mail" href="mailto:hello@madanidesign.com?subject=Help%20us%20lay%20the%20table"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Write to us</a></div></div>
+  <div class="grid"><div class="seat"><button type="button" class="stand" id="chair" aria-pressed="false" aria-label="An empty chair, tap to turn it"><img src="img/chair-plain.webp" width="990" height="1579" alt=""><canvas></canvas></button></div><div class="right"><ul class="brings" aria-label="What you would bring"><li><button type="button" class="bring" aria-pressed="false" data-w="food"><span class="nm">Food</span><span class="ds">Cook a course, or send what you make.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="drink"><span class="nm">Drink</span><span class="ds">Wine, coffee, anything worth pouring.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="a room"><span class="nm">A room</span><span class="ds">A space in London that fits fifteen.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="print"><span class="nm">Print</span><span class="ds">Menus, name cards, the paper on the table.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="film"><span class="nm">Film</span><span class="ds">Film or photographs, so we remember it.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="my hands"><span class="nm">Your hands</span><span class="ds">Set up with us, or stay and wash up.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li></ul><p class="sum" id="sum" aria-live="polite"></p><a class="btn go2" id="mail" href="mailto:hello@madanidesign.com?subject=Help%20us%20lay%20the%20table"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Write to us</a></div></div>
 </section>
 </main>
 <footer class="end"><div class="row"><span class="ty">Company</span><div class="fl"><a class="btn" href="../home/">Home</a><a class="btn" href="../home/#list">Put me on the list</a><a class="btn" href="../room/">The room</a></div></div></footer>
@@ -484,11 +485,27 @@ ib.addEventListener('click',()=>idx(ip.hidden));ip.addEventListener('click',e=>{
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ip.hidden){idx(false);ib.focus();}});
 document.addEventListener('click',e=>{if(!ip.hidden&&!e.target.closest('.nav'))idx(false);});
 
-/* plain, cut, ornate: three whole drawings, one at a time */
-const cut3=(el,to)=>{el._to=to;clearTimeout(el._t);const n=()=>{const s=+el.dataset.s||0;if(s===to)return;el.dataset.s=still?to:s+Math.sign(to-s);el._t=setTimeout(n,260);};n();};
-const ch=$('#chair'),word=ch.classList.contains('word');
-if(word){ch.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')cut3(ch,2);});ch.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')cut3(ch,0);});ch.addEventListener('click',e=>{if(e.pointerType!=='mouse')cut3(ch,+ch.dataset.s?0:2);});}
-if(!word)ch.addEventListener('click',()=>{const on=(ch._to??+ch.dataset.s)!==2;ch.setAttribute('aria-pressed',on);cut3(ch,on?2:0);});
+/* the chair: 42 drawings, plain 0, angular 16, ornate 41. It plays to any point from wherever it is. At rest on the sharpest screens it shows the full size drawing */
+const ch=$('#chair'),word=ch.classList.contains('word'),MID=16,END=41;
+const chairTo=(()=>{const C=7,CW=990,CH=1579,cv=ch.querySelector('canvas'),cx=cv.getContext('2d'),rest={};let at=0,to=0,raf=0,last=0,sheet=null,big=null;
+  const load=(src,f)=>{const s=new Image();s.onload=()=>{const ok=()=>f(s);s.decode?s.decode().then(ok,ok):ok();};s.src=src;return s;};
+  const show=()=>{if(!sheet)return;const n=Math.round(at),w=sheet.w,h=sheet.h,r=at===to&&cv.width>w&&rest[n];cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingQuality='high';
+    if(r)cx.drawImage(r,0,0,cv.width,cv.height);else if(sheet.f)cx.drawImage(sheet.f[n],0,0,cv.width,cv.height);else cx.drawImage(sheet.s,n%C*w,Math.floor(n/C)*h,w,h,0,0,cv.width,cv.height);if(at||to)ch.classList.add('drawn');};
+  /* the canvas is as many pixels as the screen shows. Phones either way up and plain screens take the small sheet */
+  const fit=()=>{const w=Math.round(ch.offsetWidth*Math.min(3,devicePixelRatio||1)),b=w>520;if(!w)return;if(cv.width!==w){cv.width=w;cv.height=Math.round(w*CH/CW);show();}
+    if(big===b||big)return;big=b;load(b?'img/chair-l.webp':'img/chair-s.webp',s=>{const w=s.naturalWidth/C,h=s.naturalHeight/6,put=f=>{if(big!==b)return;sheet={s:f?null:s,f,w,h};show();run();};
+      /* cut into its 42 drawings on arrival, so the first tap never waits */
+      window.createImageBitmap?createImageBitmap(s).then(m=>Promise.all([...Array(END+1)].map((_,n)=>createImageBitmap(m,n%C*w,Math.floor(n/C)*h,w,h))).then(f=>{m.close();put(f);})).catch(()=>put(null)):put(null);});
+    if(w>430)[['plain',0],['angular',MID],['ornate',END]].forEach(([k,n])=>load(k==='plain'?'img/chair-plain.webp':k==='angular'?'img/chair-angular.webp':'img/chair-ornate.webp',s=>{rest[n]=s;if(!raf)show();}));};
+  const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*.039):Math.max(to,at-d*.039);raf=at===to?0:requestAnimationFrame(tick);show();};
+  const run=()=>{if(!sheet||raf||at===to)return;if(still){at=to;show();return;}last=0;raf=requestAnimationFrame(tick);};
+  /* the drawings are fetched when the chair is a screen or so away */
+  let near=false;const come=()=>{if(!near){near=true;fit();}};
+  if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();come();}},{rootMargin:'1200px 0px'}).observe(ch);else come();
+  addEventListener('resize',()=>{if(near)fit();});
+  const go=n=>{if(n===to)return;to=n;ch.setAttribute('aria-pressed',n===END);come();run();};go.end=()=>to===END;return go;})();
+if(word){ch.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')chairTo(END);});ch.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')chairTo(0);});}
+ch.addEventListener('click',e=>{if(!word||e.pointerType!=='mouse')chairTo(chairTo.end()?0:END);});
 /* hosts */
 (()=>{const p=$('#pair'),f=$('#faces'),b=[...p.querySelectorAll('[data-h]')],fs=[...f.children];let pin=null;
   const show=h=>{[p,f].forEach(x=>x.classList.toggle('live',h!==null));b.forEach(x=>x.classList.toggle('on',x.dataset.h===h));fs.forEach((x,i)=>x.classList.toggle('on',String(i)===h));};
@@ -498,6 +515,6 @@ if(!word)ch.addEventListener('click',()=>{const on=(ch._to??+ch.dataset.s)!==2;c
   function up(){const w=rs.filter(r=>r.getAttribute('aria-pressed')==='true').map(r=>r.dataset.w),l=list(w);
     sum.textContent=w.length?'I would bring '+l+'.':'Tell us what you would bring.';
     mail.href='mailto:hello@madanidesign.com?subject='+encodeURIComponent('Help us lay the table')+(w.length?'&body='+encodeURIComponent('Hello,\n\nI would bring '+l+'.\n\n'):'');
-    if(!word)cut3(ch,w.length>1?2:w.length);}
+    if(!word)chairTo(w.length>1?END:w.length?MID:0);}
   rs.forEach(r=>r.addEventListener('click',()=>{r.setAttribute('aria-pressed',r.getAttribute('aria-pressed')!=='true');up();}));up();})();
 </script></body></html>
