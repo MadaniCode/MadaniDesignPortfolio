@@ -282,14 +282,14 @@ dialog.lb::backdrop{background:var(--paper)}
 .prof .ptable{display:block;flex:none;height:clamp(230px,24vw,350px)}
 @media (max-width:900px){.prof,.prof.open{position:static;translate:none;visibility:visible;display:flex;min-height:0!important;padding:14px 12px 16px;border:0;background:var(--card);width:auto}.prof .ptable,.prof.open .ptable{display:block;height:230px;flex:none}}
 /* type does the work, a drawing can stand in a sentence like a word */
-.draw video{position:absolute;max-width:none;object-fit:fill;mix-blend-mode:lighten;opacity:0}.draw.film video{opacity:1}.draw.film img{opacity:0!important}
+.draw canvas{pointer-events:none;position:absolute;max-width:none;object-fit:fill;mix-blend-mode:lighten;opacity:0}.draw.film canvas{opacity:1}.draw.film img{opacity:0!important}
 .big{margin:0;padding:0 var(--m);font:400 clamp(36px,6vw,100px)/1.14 var(--serif);letter-spacing:-.018em;text-wrap:pretty}
 .word,.draw{position:relative;display:inline-block}
-.word{height:1.2em;aspect-ratio:1527/1806;margin:-.4em .05em -.4em .07em;padding:0;vertical-align:-.31em;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.word::before{content:'';position:absolute;inset:-10px -8px}
+.word{display:inline-block;width:1.015em;height:0;margin:0 .05em 0 .07em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.word i{position:absolute;left:0;bottom:-.31em;width:100%;height:1.2em}.word i::before{content:'';position:absolute;inset:-6px -8px}
 .draw{cursor:pointer;-webkit-tap-highlight-color:transparent}.draw:focus-visible,.word:focus-visible{outline:1px solid currentColor;outline-offset:6px}
 .tf video,#film,#tablefilm{cursor:pointer}
-.word img,.draw img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.word img,.draw img{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none}
 .word:not([data-s]) img:first-child,.draw:not([data-s]) img:first-child,[data-s="0"] img:nth-child(1),[data-s="1"] img:nth-child(2),[data-s="2"] img:nth-child(3){opacity:1}
 .wide{margin:0;padding:0 var(--m)}.wide video{width:100%;aspect-ratio:16/9;object-fit:cover}.wide figcaption{font-size:15px;margin-top:10px}
 /* one flood of black, the drawing sits straight on it */
@@ -316,6 +316,12 @@ dialog.lb::backdrop{background:var(--paper)}
 section .fl2 .field input{border-radius:0}
 @media (max-width:600px){.nav .row{gap:16px}}
 .field{max-width:calc(100% - .5em)}
+@media(max-width:900px){.lede .fact:not(:nth-child(3)) .sub{min-height:2.6em}}
+/* one centre, one baseline */
+.nav .row{display:grid;grid-template-columns:1fr auto 1fr}.nav .row>:first-child{justify-self:start}.nav .row>:last-child{justify-self:end}
+.lab{margin:0}@media(min-width:901px){.grid:has(>.lab){align-items:baseline}.lab{padding-top:0}}
+@media(pointer:coarse){.host figcaption a{align-items:flex-end}}
+.go{padding:0 13px;gap:8px}.go svg{width:1.05em;height:1.05em}
 /* thumbs */
 .nav .mark{position:relative}.nav .mark::after{content:'';position:absolute;inset:-12px -14px}
 @media (pointer:coarse){.btn,.end .fl .btn,.nav .row{min-height:44px}.nav .row>*{min-height:44px;display:inline-flex;align-items:center}.host figcaption a,.faces a{min-height:44px}}
@@ -327,8 +333,8 @@ section .fl2 .field input{border-radius:0}
 .say a:not(.btn){text-decoration-thickness:1px}
 /* hosts: point at a name, the rest of the line softens and the face comes up */
 .pair{grid-column:1/4;font:400 clamp(32px,4.6vw,74px)/1.14 var(--serif);letter-spacing:-.015em;margin:0;text-wrap:balance}
-.pair button{font:inherit;letter-spacing:inherit;padding:.02em .16em;margin:0 -.16em;cursor:pointer;transition:filter .3s,opacity .3s}
-.pair .r{display:inline-block;padding:.02em .16em;margin:0 -.16em;transition:filter .3s,opacity .3s}
+.pair button{font:inherit;letter-spacing:inherit;padding:0 .16em;margin:0 -.16em;cursor:pointer;transition:filter .3s,opacity .3s}
+.pair .r{display:inline-block;padding:0 .16em;margin:0 -.16em;transition:filter .3s,opacity .3s}
 .pair.live button:not(.on),.pair.live .r:not(.on){filter:blur(.13em);opacity:.45}
 .faces{grid-column:4/6;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin:0}
 .faces figure{margin:0;transition:opacity .3s}
@@ -338,7 +344,9 @@ section .fl2 .field input{border-radius:0}
 /* what would you bring: a row goes black when you pick it */
 .brings{border-bottom:1px solid var(--ink)}
 .bring{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.6em;column-gap:var(--g);align-items:baseline;text-align:left;border-top:1px solid var(--ink);padding:clamp(12px,1.35vw,20px) 0;cursor:pointer;transition:background .2s,color .2s,padding .25s cubic-bezier(.2,.7,.2,1)}
-.bring .nm{font:400 clamp(28px,3.3vw,50px)/1.08 var(--serif);letter-spacing:-.012em}
+.bring .nm{align-self:center;white-space:nowrap;font:400 clamp(28px,3.3vw,50px)/1.08 var(--serif);letter-spacing:-.012em}
+li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--paper)}
+@media(pointer:coarse){.faces a{align-items:flex-start}}
 .bring .ds{font-size:15px;line-height:1.3;color:var(--soft);align-self:center}
 .bring .tick{font-size:20px;line-height:0;align-self:center;justify-self:end;transition:rotate .25s}
 .bring[aria-pressed=true]{background:var(--ink);color:var(--paper);padding-left:12px;padding-right:12px}
@@ -349,14 +357,14 @@ section .fl2 .field input{border-radius:0}
 .right{grid-column:3/6}
 .seat{grid-column:1/3;position:relative}
 .stand{display:block;position:sticky;top:96px;width:min(78%,330px);aspect-ratio:900/1435;margin:0 auto}
-.stand{padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.stand img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.stand{padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.stand img{position:absolute;inset:0;translate:2.3% 0;width:100%;height:100%;opacity:0}
 .sum{font:400 clamp(24px,3.1vw,44px)/1.2 var(--serif);letter-spacing:-.005em;margin:clamp(26px,3vw,44px) 0 0;text-wrap:balance}
 .go2{margin-top:20px}
 @media (max-width:900px){
  .pair,.faces{grid-column:1/-1}.faces{margin-top:14px;max-width:460px}
  .right,.seat,.wide5{grid-column:1/-1}
  .seat{height:auto}.stand{position:relative;top:auto;width:min(34vw,170px);margin:0 auto 6px}
- .bring,.wide5 .bring{grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) 1.3em}
+ .bring,.wide5 .bring{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) 1.3em}
 }
 @media (max-width:600px){.bring .ds{font-size:14px}}
 </style></head><body>
@@ -429,10 +437,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!ip.hidden){idx(false);ib.fo
 document.addEventListener('click',e=>{if(!ip.hidden&&!e.target.closest('.nav'))idx(false);});
 
 /* plain, cut, ornate: three whole drawings, one at a time */
-const cut3=(el,to)=>{clearTimeout(el._t);const n=()=>{const s=+el.dataset.s||0;if(s===to)return;el.dataset.s=still?to:s+Math.sign(to-s);el._t=setTimeout(n,260);};n();};
+const cut3=(el,to)=>{el._to=to;clearTimeout(el._t);const n=()=>{const s=+el.dataset.s||0;if(s===to)return;el.dataset.s=still?to:s+Math.sign(to-s);el._t=setTimeout(n,260);};n();};
 const ch=$('#chair'),word=ch.classList.contains('word');
 if(word){ch.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')cut3(ch,2);});ch.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')cut3(ch,0);});ch.addEventListener('click',e=>{if(e.pointerType!=='mouse')cut3(ch,+ch.dataset.s?0:2);});}
-if(!word)ch.addEventListener('click',()=>{const on=+ch.dataset.s!==2;ch.setAttribute('aria-pressed',on);cut3(ch,on?2:0);});
+if(!word)ch.addEventListener('click',()=>{const on=(ch._to??+ch.dataset.s)!==2;ch.setAttribute('aria-pressed',on);cut3(ch,on?2:0);});
 /* hosts */
 (()=>{const p=$('#pair'),f=$('#faces'),b=[...p.querySelectorAll('[data-h]')],fs=[...f.children];let pin=null;
   const show=h=>{[p,f].forEach(x=>x.classList.toggle('live',h!==null));b.forEach(x=>x.classList.toggle('on',x.dataset.h===h));fs.forEach((x,i)=>x.classList.toggle('on',String(i)===h));};
