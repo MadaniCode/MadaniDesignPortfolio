@@ -96,6 +96,8 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px
     .go{height:48px;flex:1 1 100%;justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.nav{display:grid;grid-template-columns:1fr auto 1fr}.nav>:last-child{justify-self:end}
+@media(max-width:360px){.nav{gap:12px}}
 </style>
 </head>
 <body>
