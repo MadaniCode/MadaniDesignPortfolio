@@ -322,7 +322,14 @@ dialog.lb::backdrop{background:var(--paper)}
 
 .end .fl .btn{min-height:36px}
 /* the bar turns with the page */
-.nav{transition:left .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,border-color .2s}
+html{touch-action:manipulation}
+.nav,.nav.docked{left:var(--m);animation:none}
+.nav{transform:translate3d(calc(50vw - 50% - var(--m)),0,0);transition:transform .8s cubic-bezier(.3,0,.1,1),background .25s,color .25s,border-color .25s;will-change:transform;backface-visibility:hidden}
+.nav.docked{transform:translate3d(0,0,0)}
+.nav #idxbtn{min-width:7.4em;white-space:nowrap}
+/* on a phone it spans the page and never moves */
+@media(max-width:900px){.nav,.nav.docked{right:var(--m);width:auto;max-width:none;transform:none;transition:background .25s,color .25s,border-color .25s;will-change:auto}.nav #idxbtn{min-width:0}}
+@media(prefers-reduced-motion:reduce){.nav{transition:none}}
 .nav.night{background:var(--ink);color:var(--paper);border-color:var(--paper)}.nav.night .panel{border-color:var(--paper)}.nav.night .cm{filter:invert(1)}
 .nav.night .panel .num{color:inherit;opacity:.7}.nav.night :focus-visible{outline-color:var(--paper)}
 section .fl2 .field input{border-radius:0}
