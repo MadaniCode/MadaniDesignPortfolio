@@ -413,6 +413,32 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 /* thumbs */
 .nav .mark{position:relative}.nav .mark::after{content:'';position:absolute;inset:-12px -14px}
 @media (pointer:coarse){.btn,.end .fl .btn,.nav .row{min-height:44px}.nav .row>*{min-height:44px;display:inline-flex;align-items:center}.host figcaption a,.faces a{min-height:44px}}
+
+/* the foot of every page: one rail across the sheet, five pegs, a link hung on each. The peg of the page you are on is turned.
+   pegs.webp: 5 pegs x 30 drawings, 84 by 72 each, plain to ornate, the cord's loop drawn in. --i counts from Home */
+.foot{position:relative;margin-top:clamp(72px,9vw,140px);padding-bottom:calc(clamp(40px,5vw,80px) + env(safe-area-inset-bottom));font:400 clamp(21px,1.75vw,27px)/30px var(--serif);--drop:48px}
+.foot::before{content:'';display:block;height:22px;background:url(img/rail.webp) 50% 0/1440px 22px repeat-x}
+.foot ul{margin:0 var(--m);padding-top:64px}
+.foot li{height:48px;margin-left:calc((100% - 62px)/4*(4 - var(--i)))}
+.foot li:nth-child(1){--i:0;--y:-31px}.foot li:nth-child(2){--i:1;--y:-140px}.foot li:nth-child(3){--i:2;--y:-77px}.foot li:nth-child(4){--i:3;--y:-203px}.foot li:nth-child(5){--i:4;--y:-112px}
+.foot a{position:relative;display:block;height:48px;width:fit-content;min-width:52px;padding-top:15px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.foot span{display:inline-block}
+.foot i{position:absolute;left:-32px;top:calc(var(--i)*-1*var(--drop) - 73.5px);width:84px;height:72px;background:url(img/pegs.webp) 0 calc(var(--i)*-360px)/504px 1800px no-repeat;pointer-events:none}
+.foot [aria-current] i{background-position:-420px calc(var(--i)*-360px - 288px)}
+/* the cord, from the loop down to its word, each one longer than the last */
+.foot a::before{content:'';position:absolute;left:6px;width:8px;bottom:29px;height:calc(var(--i)*var(--drop) + 28px);background:url(img/cord.webp) 0 var(--y)/8px 240px repeat-y;pointer-events:none}
+/* the peg and the cord are part of the link */
+.foot a::after{content:'';position:absolute;left:-13px;width:46px;bottom:31px;height:calc(var(--i)*var(--drop) + 86px)}
+.foot a:is([aria-current],:focus-visible,:active)>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+@media (hover:hover){.foot a:hover>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
+.foot a:focus-visible{outline:0}.foot a:focus-visible>span{outline:2px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.foot a:is(:hover,:active,:focus-visible) i{background-position:-420px calc(var(--i)*-360px - 288px)}}
+/* room for all five side by side: they read left to right and still step down */
+@media (min-width:1100px){
+ .foot{--drop:30px}
+ .foot ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(max-content,1fr);gap:var(--g)}
+ .foot li{height:auto;margin:calc(var(--i)*var(--drop)) 0 0}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sound" viewBox="0 0 20 20"><path d="M3 7.5h3l4.5-3.5v12L6 12.5H3z"/><path d="M13 7.2c1.6 1.5 1.6 4.100 0 5.600M15.300 4.800c3 2.900 3 7.500 0 10.400"/></symbol>
@@ -485,7 +511,7 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
       </div>
   </div></div>
 </section>
-<footer class="end"><div class="row"><span class="ty">Company</span><div class="fl"><a class="btn" href="../about/">About</a><a class="btn" href="../about/#how">Help us lay the table</a><a class="btn" href="mailto:hello@madanidesign.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>hello@madanidesign.com</a><a class="btn" href="../room/">The room</a></div></div></footer>
+<footer class="foot"><nav aria-label="Footer"><ul><li><a href="#top" aria-current="page"><i></i><span>Home</span></a></li><li><a href="../about/"><i></i><span>About</span></a></li><li><a href="../room/"><i></i><span>The room</span></a></li><li><a href="../about/#how"><i></i><span>Help us lay the table</span></a></li><li><a href="mailto:hello@madanidesign.com"><i></i><span>hello@madanidesign.com</span></a></li></ul></nav></footer>
 <script>
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* logo film */
