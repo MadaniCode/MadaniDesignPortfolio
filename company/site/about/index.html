@@ -291,13 +291,18 @@ dialog.lb::backdrop{background:var(--paper)}
 /* type does the work, a drawing can stand in a sentence like a word */
 .draw canvas{pointer-events:none;position:absolute;max-width:none;object-fit:fill;mix-blend-mode:lighten;opacity:0}.draw.film canvas{opacity:1}.draw.film img{opacity:0!important}
 .big{margin:0;padding:0 var(--m);font:400 clamp(36px,6vw,100px)/1.14 var(--serif);letter-spacing:-.018em;text-wrap:pretty}
-.word,.draw{position:relative;display:inline-block}
-.word{display:inline-block;width:1.015em;height:0;margin:0 .05em 0 .07em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.word i{position:absolute;left:0;bottom:-.31em;width:100%;height:1.2em}.word i::before{content:'';position:absolute;inset:-6px -8px}
-.draw{cursor:pointer;-webkit-tap-highlight-color:transparent}.draw:focus-visible,.word:focus-visible{outline:1px solid currentColor;outline-offset:6px}
+.draw{position:relative;display:inline-block}
+/* the long table in the first sentence. The box has no height, so the lines never move. 100 units of the drawing are 1em, its feet a hair under the baseline */
+/* "one", the table and "table." stay on one line together, so the gap is always inside the sentence */
+.keep{white-space:nowrap}
+.word{position:relative;display:inline-block;width:4.3em;height:0;margin:0 -.02em 0 -.01em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
+.word i{position:absolute;left:0;bottom:-.075em;width:100%;height:1.0215em}.word i::before{content:'';position:absolute;inset:-4px 0}
+.word:focus-visible i{outline:1px solid currentColor;outline-offset:3px}
+.word img,.word canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}.word canvas{opacity:0}.word.drawn canvas{opacity:1}.word.drawn img{opacity:0}
+.draw{cursor:pointer;-webkit-tap-highlight-color:transparent}.draw:focus-visible{outline:1px solid currentColor;outline-offset:6px}
 .tf video,#film,#tablefilm{cursor:pointer}
-.word img,.draw img{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none}
-.word:not([data-s]) img:first-child,.draw:not([data-s]) img:first-child,[data-s="0"] img:nth-child(1),[data-s="1"] img:nth-child(2),[data-s="2"] img:nth-child(3){opacity:1}
+.draw img{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.draw:not([data-s]) img:first-child,[data-s="0"] img:nth-child(1),[data-s="1"] img:nth-child(2),[data-s="2"] img:nth-child(3){opacity:1}
 .wide{margin:0;padding:0 var(--m)}.wide video{width:100%;aspect-ratio:16/9;object-fit:cover}.wide figcaption{font-size:15px;margin-top:10px}
 /* one flood of black, the drawing sits straight on it */
 #lay{overflow:hidden;overflow:clip;background:var(--ink);color:var(--paper);border:0;padding:clamp(40px,8svh,96px) 0 clamp(48px,7vw,100px)}

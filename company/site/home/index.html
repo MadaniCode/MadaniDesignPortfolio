@@ -328,13 +328,18 @@ form:focus-within .fl2:not(:focus-within){filter:blur(5px);opacity:.5}
 /* type does the work, a drawing can stand in a sentence like a word */
 .draw canvas{pointer-events:none;position:absolute;max-width:none;object-fit:fill;mix-blend-mode:lighten;opacity:0}.draw.film canvas{opacity:1}.draw.film img{opacity:0!important}
 .big{margin:0;padding:0 var(--m);font:400 clamp(36px,6vw,100px)/1.14 var(--serif);letter-spacing:-.018em;text-wrap:pretty}
-.word,.draw{position:relative;display:inline-block}
-.word{display:inline-block;width:1.015em;height:0;margin:0 .05em 0 .07em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.word i{position:absolute;left:0;bottom:-.31em;width:100%;height:1.2em}.word i::before{content:'';position:absolute;inset:-6px -8px}
-.draw{cursor:pointer;-webkit-tap-highlight-color:transparent}.draw:focus-visible,.word:focus-visible{outline:1px solid currentColor;outline-offset:6px}
+.draw{position:relative;display:inline-block}
+/* the long table in the first sentence. The box has no height, so the lines never move. 100 units of the drawing are 1em, its feet a hair under the baseline */
+/* "one", the table and "table." stay on one line together, so the gap is always inside the sentence */
+.keep{white-space:nowrap}
+.word{position:relative;display:inline-block;width:4.3em;height:0;margin:0 -.02em 0 -.01em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
+.word i{position:absolute;left:0;bottom:-.075em;width:100%;height:1.0215em}.word i::before{content:'';position:absolute;inset:-4px 0}
+.word:focus-visible i{outline:1px solid currentColor;outline-offset:3px}
+.word img,.word canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}.word canvas{opacity:0}.word.drawn canvas{opacity:1}.word.drawn img{opacity:0}
+.draw{cursor:pointer;-webkit-tap-highlight-color:transparent}.draw:focus-visible{outline:1px solid currentColor;outline-offset:6px}
 .tf video,#film,#tablefilm{cursor:pointer}
-.word img,.draw img{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none}
-.word:not([data-s]) img:first-child,.draw:not([data-s]) img:first-child,[data-s="0"] img:nth-child(1),[data-s="1"] img:nth-child(2),[data-s="2"] img:nth-child(3){opacity:1}
+.draw img{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.draw:not([data-s]) img:first-child,[data-s="0"] img:nth-child(1),[data-s="1"] img:nth-child(2),[data-s="2"] img:nth-child(3){opacity:1}
 .wide{margin:0;padding:0 var(--m)}.wide video{width:100%;aspect-ratio:16/9;object-fit:cover}.wide figcaption{font-size:15px;margin-top:10px}
 /* one flood of black, the drawing sits straight on it */
 #lay{overflow:hidden;overflow:clip;background:var(--ink);color:var(--paper);border:0;padding:clamp(40px,8svh,96px) 0 clamp(48px,7vw,100px)}
@@ -409,7 +414,7 @@ section .fl2 .field input{border-radius:0}
   <button class="btn still" id="pause" type="button" aria-pressed="false">Pause the films</button>
 </header>
 <section id="intro">
-  <p class="big">Company is a dinner in London, fifteen people at one <span class="word" role="button" tabindex="0" aria-label="laid"><i><img src="img/plain-s.webp" width="420" height="496" alt=""><img src="img/angular-s.webp" width="420" height="496" alt=""><img src="img/ornate-s.webp" width="420" height="496" alt=""></i></span> table. They come from design, art, music and film, and most of them have never met.</p>
+  <p class="big">Company is a dinner in London, fifteen people at <span class="keep">one <span class="word" role="button" tabindex="0" aria-label="long" aria-pressed="false"><i><img src="img/long-plain.webp" width="1326" height="315" alt=""><canvas></canvas></i></span> table.</span> They come from design, art, music and film, and most of them have never met.</p>
   <div class="spacer"></div>
   <ul class="grid lede">
     <li class="fact"><span class="num">Who</span><span class="oval">15 seats</span><span class="sub">One table.</span></li>
@@ -490,12 +495,21 @@ if(!still){const kick=()=>{if(held)return;[v,tf].forEach(x=>{const r=x.getBoundi
 $$('.field input').forEach(i=>{const snug=()=>{const f=i.parentElement;f.style.fontSize='';const l=f.closest('label').clientWidth-10,w=i.scrollWidth;if(w>i.clientWidth+1||w>l)f.style.fontSize=Math.max(.55,i.clientWidth/w*.98).toFixed(3)+'em';};i.addEventListener('input',()=>requestAnimationFrame(snug));addEventListener('resize',snug);});
 /* plain, cut, ornate: three whole drawings, one at a time */
 const cut3=(el,to)=>{el._to=to;clearTimeout(el._t);const n=()=>{const s=+el.dataset.s||0;if(s===to)return;el.dataset.s=still?to:s+Math.sign(to-s);el._t=setTimeout(n,260);};n();};
-const wd=$('.word'),dr=$('.draw');wd.dataset.s=0;dr.dataset.s=0;
-/* the small table lays itself as the sentence is read, and unlays on the way back up */
-let own=false;
-if(!still){const read=()=>{const b=wd.getBoundingClientRect(),y=b.top/innerHeight;if(b.bottom<0||y>1)own=false,clearTimeout(wd._t);if(!own)wd.dataset.s=y>.62?0:y>.4?1:2;};addEventListener('scroll',read,{passive:true});read();}
-/* and it answers a tap, there and back */
-const wt=()=>{const c=own&&wd._to!=null?wd._to:+wd.dataset.s;own=true;cut3(wd,c>0?0:2);};wd.addEventListener('click',wt);wd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wt();}});
+const dr=$('.draw');dr.dataset.s=0;
+/* the long table: 42 drawings, plain 0, angular 16, ornate 41. It turns as the sentence is read and turns back on the way up. A tap turns it either way, from wherever it is */
+const wd=$('.word');
+(()=>{const MID=16,END=41,CW=1326,CH=315,cv=wd.querySelector('canvas'),cx=cv.getContext('2d');let at=0,to=0,raf=0,last=0,own=false,sheet=null,big=null;
+  const show=()=>{if(!sheet)return;const n=Math.round(at),w=sheet.naturalWidth/3,h=sheet.naturalHeight/14;cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingQuality='high';cx.drawImage(sheet,n%3*w,Math.floor(n/3)*h,w,h,0,0,cv.width,cv.height);wd.classList.add('drawn');};
+  /* the canvas is as many pixels as the screen shows. Phones and plain screens take the small sheet */
+  const fit=()=>{const w=Math.round(wd.offsetWidth*Math.min(3,devicePixelRatio||1)),b=w>540;if(!w)return;if(cv.width!==w){cv.width=w;cv.height=Math.round(w*CH/CW);show();}
+    if(big===b||big)return;big=b;const s=new Image();s.onload=()=>{if(big!==b)return;sheet=s;at=still?to:at;show();run();};s.src=b?'img/long-l.webp':'img/long-s.webp';};
+  const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*.039):Math.max(to,at-d*.039);show();raf=at===to?0:requestAnimationFrame(tick);};
+  const run=()=>{if(!sheet||raf||at===to)return;if(still){at=to;show();return;}last=0;raf=requestAnimationFrame(tick);};
+  const go=n=>{if(n===to)return;to=n;wd.setAttribute('aria-pressed',n===END);run();};
+  fit();addEventListener('resize',fit);
+  if(!still){const read=()=>{const b=wd.getBoundingClientRect(),y=b.top/innerHeight;if(b.bottom<0||y>1)own=false;if(!own)go(y>.62?0:y>.4?MID:END);};addEventListener('scroll',read,{passive:true});read();}
+  const tap=()=>{own=true;go(to>0?0:END);};wd.addEventListener('click',tap);wd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)tap();}});
+})();
 /* on black the bar goes black and the C goes ornate */
 (()=>{const l=$('#lay'),c=$('.mark');const turn=()=>{const m=nav.getBoundingClientRect().top+18,r=l.getBoundingClientRect(),on=r.top<m&&r.bottom>m;if(on===nav.classList.contains('night'))return;nav.classList.toggle('night',on);c.dispatchEvent(new PointerEvent(on?'pointerenter':'pointerleave',{pointerType:'mouse'}));};addEventListener('scroll',turn,{passive:true});turn();})();
 /* the laid table: one clip, there (0 to A) and back (B to the end). It turns when you reach it, and every tap turns it again */
