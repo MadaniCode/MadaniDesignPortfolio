@@ -463,7 +463,7 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
 .bring .ds{font-size:15px;line-height:1.3;color:var(--soft);align-self:center}
 .bring .tick{font-size:20px;line-height:0;align-self:center;justify-self:end;transition:rotate .25s}
 .bring[aria-pressed=true]{background:var(--ink);color:var(--paper);padding-left:12px;padding-right:12px}
-.bring[aria-pressed=true] .ds{color:#c9c9c4}.bring[aria-pressed=true] .tick{rotate:45deg}
+.bring[aria-pressed=true] .ds{color:#c9c9c4}
 @media (hover:hover){.bring:not([aria-pressed=true]):hover{background:var(--card);padding-left:12px;padding-right:12px}}
 .wide5{grid-column:1/-1}
 .wide5 .bring{grid-template-columns:minmax(0,2fr) minmax(0,2fr) 1fr}
@@ -471,7 +471,7 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
 .seat{grid-column:1/3;position:relative}
 .stand{display:block;position:sticky;top:96px;width:min(78%,330px);aspect-ratio:900/1435;margin:0 auto}
 .stand{padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.stand{touch-action:manipulation}.stand img,.stand canvas,#chair.word img,#chair.word canvas{position:absolute;top:0;left:0;width:100%;height:100%;opacity:1;pointer-events:none}#chair canvas,#chair.drawn img{opacity:0}#chair.drawn canvas{opacity:1}
+.stand{touch-action:manipulation}#chair img,#chair canvas{position:absolute;left:-2.889%;top:-4.739%;width:106.667%;height:104.739%;max-width:none;pointer-events:none}#chair canvas,#chair.drawn img{opacity:0}#chair.drawn canvas{opacity:1}
 .sum{font:400 clamp(24px,3.1vw,44px)/1.2 var(--serif);letter-spacing:-.005em;margin:clamp(26px,3vw,44px) 0 0;text-wrap:balance}
 .go2{margin-top:20px}
 @media (max-width:900px){
@@ -529,7 +529,7 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
   <h2 class="title">How</h2>
   <div class="grid"><p class="lab">Work with us</p><div class="say"><p>Help us lay the table with whatever you or your company do best.</p></div></div>
   <div class="spacer"></div>
-  <div class="grid"><div class="seat"><button type="button" class="stand" id="chair" aria-pressed="false" aria-label="An empty chair, tap to turn it"><img src="img/chair-plain.webp?v=4354c07d" width="990" height="1579" alt=""><canvas></canvas></button></div><div class="right"><ul class="brings" aria-label="What you would bring"><li><button type="button" class="bring" aria-pressed="false" data-w="food"><span class="nm">Food</span><span class="ds">Cook a course, or send what you make.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="drink"><span class="nm">Drink</span><span class="ds">Wine, coffee, anything worth pouring.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="a room"><span class="nm">A room</span><span class="ds">A space in London that fits fifteen.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="print"><span class="nm">Print</span><span class="ds">Menus, name cards, the paper on the table.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="film"><span class="nm">Film</span><span class="ds">Film or photographs, so we remember it.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="my hands"><span class="nm">Your hands</span><span class="ds">Set up with us, or stay and wash up.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li></ul><p class="sum" id="sum" aria-live="polite"></p><a class="btn go2" id="mail" href="mailto:hello@madanidesign.com?subject=Help%20us%20lay%20the%20table"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Write to us</a></div></div>
+  <div class="grid"><div class="seat"><div class="stand" id="chair" role="img" aria-label="A plain chair"><img src="img/chair-still.webp?v=14bf2c93" width="528" height="827" alt=""><canvas></canvas></div></div><div class="right"><ul class="brings" aria-label="What you would bring"><li><button type="button" class="bring" aria-pressed="false" data-w="food"><span class="nm">Food</span><span class="ds">Cook a course, or send what you make.</span><span class="tick" aria-hidden="true"></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="drink"><span class="nm">Drink</span><span class="ds">Wine, coffee, anything worth pouring.</span><span class="tick" aria-hidden="true"></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="a room"><span class="nm">A room</span><span class="ds">A space in London that fits fifteen.</span><span class="tick" aria-hidden="true"></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="print"><span class="nm">Print</span><span class="ds">Menus, name cards, the paper on the table.</span><span class="tick" aria-hidden="true"></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="film"><span class="nm">Film</span><span class="ds">Film or photographs, so we remember it.</span><span class="tick" aria-hidden="true"></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="my hands"><span class="nm">Your hands</span><span class="ds">Set up with us, or stay and wash up.</span><span class="tick" aria-hidden="true"></span></button></li></ul><p class="sum" id="sum" aria-live="polite"></p><a class="btn go2" id="mail" href="mailto:hello@madanidesign.com?subject=Help%20us%20lay%20the%20table"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Write to us</a></div></div>
 </section>
 </main>
 <footer class="foot"><span data-turn="41" data-cols="7" role="button" tabindex="0" aria-label="A chair, turn it" aria-pressed="false"><i></i></span><nav aria-label="Footer"><ul class="pg"><li><a href="../home/"><span>Home</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="#top" aria-current="page"><span>About</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="../room/"><span>The room</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li></ul><ul class="ac"><li><a href="#how"><span>Help us lay the table</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="../home/#list"><span>Put me on the list</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="mailto:hello@madanidesign.com"><span>hello@madanidesign.com</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li></ul></nav><p class="sm">Company dinner<br>London, March 2027<br>Madani and Thrtnmo</p><p class="wm"><svg viewBox="37 20.25 811.5 180.5" role="img" aria-label="Company"><path d="M153.737 22.6825L156.257 66.367L152.057 67.2071C145.336 42.8446 129.374 26.8829 106.692 26.8829C77.289 26.8829 60.4873 52.9256 60.4873 88.2092C60.4873 124.333 78.1291 147.015 108.372 147.015C128.534 147.015 144.496 136.094 155.417 118.452L159.617 121.813C147.856 145.335 128.534 158.777 101.652 158.777C62.1674 158.777 36.9648 130.214 36.9648 90.7295C36.9648 51.2454 65.5278 20.1622 105.012 20.1622C120.974 20.1622 131.895 24.3627 141.136 28.5631C146.176 31.0834 149.536 28.5631 151.217 22.6825H153.737Z"/><path d="M214.221 57.1259C241.944 57.1259 260.426 77.2879 260.426 105.851C260.426 135.254 240.264 158.776 212.541 158.776C184.818 158.776 166.336 137.774 166.336 110.051C166.336 80.6483 186.498 57.1259 214.221 57.1259ZM211.701 63.8465C194.899 63.8465 186.498 80.6483 186.498 102.491C186.498 130.213 196.579 152.056 215.061 152.056C231.863 152.056 240.264 134.414 240.264 113.412C240.264 85.6888 230.183 63.8465 211.701 63.8465Z" fill-rule="evenodd" clip-rule="evenodd"/><path d="M262.945 70.5672L292.348 57.9659H295.709V76.4478C304.95 65.5267 315.031 57.1259 328.472 57.1259C341.913 57.1259 350.314 63.8465 354.515 77.2879C364.596 65.5267 375.517 57.1259 388.958 57.1259C408.28 57.1259 417.521 69.7272 417.521 92.4095V137.774C417.521 147.855 420.042 150.375 430.963 151.216V156.256H385.598V151.216C395.679 150.375 398.199 147.855 398.199 137.774V94.9298C398.199 77.2879 392.319 70.5672 381.398 70.5672C372.157 70.5672 362.916 77.2879 356.195 84.8487V137.774C356.195 147.855 358.715 150.375 368.796 151.216V156.256H324.272V151.216C334.353 150.375 336.873 147.855 336.873 137.774V94.9298C336.873 78.128 331.832 70.5672 320.071 70.5672C310.83 70.5672 302.429 77.2879 296.549 84.0086V137.774C296.549 147.855 299.069 150.375 309.15 151.216V156.256H263.785V151.216C274.707 150.375 277.227 147.855 277.227 137.774V85.6888C277.227 74.7677 273.866 72.2474 264.625 74.7677L262.945 70.5672Z"/><path d="M431.805 70.5672L461.208 57.9659H464.568V75.6078C473.809 63.8465 483.89 57.1259 496.491 57.1259C519.174 57.1259 534.295 76.4478 534.295 104.171C534.295 136.934 514.133 158.776 488.09 158.776C478.009 158.776 470.449 156.256 465.408 152.056V180.619C465.408 190.7 468.769 193.22 481.37 194.06V199.1H432.645V194.06C443.566 193.22 446.086 190.7 446.086 180.619V85.6888C446.086 74.7677 442.726 72.2474 433.485 74.7677L431.805 70.5672ZM465.408 84.0086V131.053C465.408 143.655 473.809 151.216 486.41 151.216C503.212 151.216 514.133 136.094 514.133 110.891C514.133 87.369 503.212 70.5672 487.25 70.5672C478.85 70.5672 471.289 76.4478 465.408 84.0086Z" fill-rule="evenodd" clip-rule="evenodd"/><path d="M595.62 95.7698V89.0491C595.62 71.4073 589.739 63.8465 577.138 63.8465C567.897 63.8465 562.016 68.8871 562.016 76.4478C562.016 78.9681 562.856 80.6483 562.856 83.1685C562.856 89.0491 558.656 93.2496 552.775 93.2496C546.895 93.2496 542.694 89.0491 542.694 83.1685C542.694 69.7272 559.496 57.1259 581.338 57.1259C604.86 57.1259 614.942 67.2069 614.942 89.8892V136.094C614.942 142.815 616.622 146.175 620.822 146.175C624.182 146.175 626.703 143.655 629.223 141.135L631.743 144.495C625.863 152.896 619.142 157.936 610.741 157.936C602.34 157.936 597.3 152.896 595.62 142.815C585.539 152.896 575.457 158.776 563.696 158.776C549.415 158.776 540.174 148.695 540.174 135.254C540.174 116.772 556.135 109.211 595.62 95.7698ZM595.62 102.491C569.577 111.731 560.336 119.292 560.336 131.053C560.336 140.294 565.376 146.175 573.777 146.175C581.338 146.175 588.899 141.135 595.62 135.254V102.491Z" fill-rule="evenodd" clip-rule="evenodd"/><path d="M633.426 70.5672L662.829 57.9659H666.189V76.4478C676.27 64.6866 688.031 57.1259 701.473 57.1259C720.795 57.1259 730.036 70.5672 730.036 92.4095V137.774C730.036 147.855 732.556 150.375 743.477 151.216V156.256H698.112V151.216C708.193 150.375 710.714 147.855 710.714 137.774V94.9298C710.714 78.128 704.833 70.5672 693.072 70.5672C682.991 70.5672 673.75 77.2879 667.029 84.8487V137.774C667.029 147.855 669.55 150.375 679.631 151.216V156.256H634.266V151.216C645.187 150.375 647.707 147.855 647.707 137.774V85.6888C647.707 74.7677 644.347 72.2474 635.106 74.7677L633.426 70.5672Z"/><path d="M740.955 59.6462H787.16V64.6868C776.239 65.5268 773.718 68.0471 777.919 78.1281L801.441 131.894L821.603 79.8083C825.804 68.8872 824.124 65.5268 812.362 64.6868V59.6462H848.486V64.6868C840.085 65.5268 835.885 69.7273 831.684 79.8083L795.561 167.177C787.16 188.179 776.239 200.781 760.277 200.781C751.036 200.781 745.156 195.74 745.156 189.02C745.156 183.139 749.356 178.939 755.237 178.939C761.957 178.939 765.318 183.979 771.198 183.979C777.919 183.979 782.959 175.578 787.16 165.497L791.36 155.416L756.077 78.1281C751.876 68.8872 748.516 65.5268 740.955 64.6868V59.6462Z"/></svg></p></footer>
@@ -550,37 +550,164 @@ ib.addEventListener('click',()=>idx(ip.hidden));ip.addEventListener('click',e=>{
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ip.hidden){idx(false);ib.focus();}});
 document.addEventListener('click',e=>{if(!ip.hidden&&!e.target.closest('.nav'))idx(false);});
 
-/* the chair: 42 drawings, plain 0, angular 16, ornate 41. It plays to any point from wherever it is. At rest on the sharpest screens it shows the full size drawing */
-const ch=$('#chair'),word=ch.classList.contains('word'),MID=16,END=41;
-const chairTo=(()=>{const C=7,CW=990,CH=1579,cv=ch.querySelector('canvas'),cx=cv.getContext('2d'),rest={};let at=0,to=0,raf=0,last=0,sheet=null,big=null;
-  const load=(src,f)=>{const s=new Image();s.onload=()=>{const ok=()=>f(s);s.decode?s.decode().then(ok,ok):ok();};s.src=src;return s;};
-  const show=()=>{if(!sheet)return;const n=Math.round(at),w=sheet.w,h=sheet.h,r=at===to&&cv.width>w&&rest[n];cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingQuality='high';
-    if(r)cx.drawImage(r,0,0,cv.width,cv.height);else if(sheet.f)cx.drawImage(sheet.f[n],0,0,cv.width,cv.height);else cx.drawImage(sheet.s,n%C*w,Math.floor(n/C)*h,w,h,0,0,cv.width,cv.height);if(at||to)ch.classList.add('drawn');};
-  /* the canvas is as many pixels as the screen shows. Phones either way up and plain screens take the small sheet */
-  const fit=()=>{const w=Math.round(ch.offsetWidth*Math.min(3,devicePixelRatio||1)),b=w>520;if(!w)return;if(cv.width!==w){cv.width=w;cv.height=Math.round(w*CH/CW);show();}
-    if(big===b||big)return;big=b;load(b?'img/chair-l.webp?v=2d906583':'img/chair-s.webp?v=b777a9bd',s=>{const w=s.naturalWidth/C,h=s.naturalHeight/6,put=f=>{if(big!==b)return;sheet={s:f?null:s,f,w,h};show();run();};
-      /* cut into its 42 drawings on arrival, so the first tap never waits */
-      window.createImageBitmap?createImageBitmap(s).then(m=>Promise.all([...Array(END+1)].map((_,n)=>createImageBitmap(m,n%C*w,Math.floor(n/C)*h,w,h))).then(f=>{m.close();put(f);})).catch(()=>put(null)):put(null);});
-    if(w>430)[['plain',0],['angular',MID],['ornate',END]].forEach(([k,n])=>load(k==='plain'?'img/chair-plain.webp?v=4354c07d':k==='angular'?'img/chair-angular.webp?v=1b762d6d':'img/chair-ornate.webp?v=55426531',s=>{rest[n]=s;if(!raf)show();}));};
-  const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*.039):Math.max(to,at-d*.039);raf=at===to?0:requestAnimationFrame(tick);show();};
-  const run=()=>{if(!sheet||raf||at===to)return;if(still){at=to;show();return;}last=0;raf=requestAnimationFrame(tick);};
-  /* the drawings are fetched when the chair is a screen or so away */
-  let near=false;const come=()=>{if(!near){near=true;fit();}};
-  if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();come();}},{rootMargin:'1200px 0px'}).observe(ch);else come();
-  addEventListener('resize',()=>{if(near)fit();});
-  const go=n=>{if(n===to)return;to=n;ch.setAttribute('aria-pressed',n===END);come();run();};go.end=()=>to===END;return go;})();
-if(word){ch.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')chairTo(END);});ch.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')chairTo(0);});}
-ch.addEventListener('click',e=>{if(!word||e.pointerType!=='mouse')chairTo(chairTo.end()?0:END);});
+/* the chair, drawn live from numbers. at rest it is plain. the first row picked turns it, through angular, into an ornate chair. each row more, or less, turns that chair into another */
+const ch=$('#chair'),chairTo=(()=>{
+/* units: 900 wide, 1435 high, y down, the floor is 1405. the chair is one drawing with two dials: x, 0 plain, 1 angular, 2 ornate, and D, which ornate chair. every number in D can slide to any other chair's */
+const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,mx=(a,b,t)=>a+(b-a)*t,ss=x=>(x=cl(x),x*x*(3-2*x)),N=72;
+const e1=t=>(t=cl(t),t*t*(2.2-1.2*t)),e2=t=>1-e1(1-t);
+/* the change starts at the feet and climbs */
+const LAG=.34,hi=y=>cl((1405-y)/1340),aa=(x,y)=>e1(x*(1+LAG)-LAG*hi(y)),oo=(x,y)=>x>1?e2((x-1)*(1+LAG)-LAG*hi(y)):0;
+/* a smooth line through points [s,a,b,..], read at s */
+const seg=(r,s)=>{const d=r[r.length-1][0]>r[0][0]?1:-1;let i=0;while(i<r.length-2&&(s-r[i+1][0])*d>0)i++;return i;};
+const thru=(r,s)=>{const i=seg(r,s);const a=r[i],b=r[i+1],h=b[0]-a[0],t=cl((s-a[0])/h),z=r[i-1],y=r[i+2];
+  return a.map((v,k)=>{if(!k)return s;const d=(b[k]-v)/h,m=z?(b[k]-z[k])/(b[0]-z[0]):d,n=y?(y[k]-v)/(y[0]-a[0]):d;return v+(b[k]-v)*t*t*(3-2*t)+h*(m*t*(1-t)*(1-t)-n*t*t*(1-t));});};
+const line=(r,s)=>{const i=seg(r,s),a=r[i],b=r[i+1],t=cl((s-a[0])/(b[0]-a[0]));return a.map((v,k)=>mx(v,b[k],t));};
+const smp=(R,f)=>[...Array(N+1)].map((_,i)=>f(R,mx(R[0][0],R[R.length-1][0],i/N)));
+const ring=(x,y,r)=>[...Array(40)].map((_,i)=>[x+r*Math.cos(i*Math.PI/20),y+r*Math.sin(i*Math.PI/20)]);
+/* a curl wound on at the end of an upright. T: turn in degrees (its sign is the way it winds), first and last radius, width, ball */
+const curl=(e,b,T)=>{const way=T[0]<0?-1:1,turn=Math.abs(T[0]),r0=T[1],r1=T[2],w=T[3],ball=mx(w,T[4],ss(turn/110));
+  const n=e.length-1,c=i=>[(e[i][1]+e[i][2])/2,e[i][0]],[x0,y0]=c(n),[x1,y1]=c(n-4);let th=Math.atan2(y0-y1,x0-x1),x=x0,y=y0;
+  const M=60,w0=Math.abs(e[n][2]-e[n][1])*.97*Math.abs(Math.sin(th)),g=ss(b/.85),h=b**1.1;let K=0;for(let i=0;i<M;i++)K+=mx(1/r0,1/r1,i/(M-1));const ds=turn*Math.PI/180/K,L=[],R=[];
+  let ww,nx,ny;for(let i=0;i<=M;i++){nx=-Math.sin(th);ny=Math.cos(th);ww=mx(w0,mx(w0,w,ss(i/M)),ss(b/.6));L.push([x+nx*ww/2,y+ny*ww/2]);R.push([x-nx*ww/2,y-ny*ww/2]);if(i<M){th+=way*mx(1/r0,1/r1,i/(M-1))*ds*h;x+=Math.cos(th)*ds*g;y+=Math.sin(th)*ds*g;}}
+  const r=mx(ww/2,ball/2,ss((b-.2)/.8)),A=e.map(r=>[r[1],r[0]]),B=e.map(r=>[r[2],r[0]]);R.reverse();const o=[y0>y1?A.concat(L,R,B.reverse()):B.concat(L,R,A.reverse())];for(let j=0;j<5;j++){const t=j/4,i=M-Math.round((1-t)*14),rr=mx(ww/2,r,t*t),q=way*(rr-ww/2)*.9,a=L[i],z=R[M-i],d=Math.hypot(a[0]-z[0],a[1]-z[1])||1;o.push(ring((a[0]+z[0])/2+(a[0]-z[0])/d*q,(a[1]+z[1])/2+(a[1]-z[1])/d*q,rr*mx(.3,1,ss(b/.4))));}return o;};
+/* an upright: plain and angular edges are fixed, the ornate edge O, the curl T and the knob come from the chair. a foot keeps to the floor */
+const up=(P,A,floor)=>{const p=smp(P,line),a=smp(A,line);return(x,O,T,knob)=>{const e=p.map((r,i)=>{const ta=aa(x,r[0]),tb=oo(x,r[0]);return r.map((v,k)=>mx(mx(v,a[i][k],ta),O[i*3+k],tb));}),b=oo(x,p[N][0]);
+  const o=T&&b>0&&Math.abs(T[0])>3?curl(e,b,T):[e.map(r=>[r[1],r[0]]).concat(e.map(r=>[r[2],r[0]]).reverse())];
+  if(knob>.5&&b>0)o.push(ring((e[N][1]+e[N][2])/2,e[N][0]-knob*b*.55,knob*b));
+  if(floor){let lo=0;o.forEach(q=>q.forEach(v=>lo=Math.max(lo,v[1])));const y0=mx(e[0][0],floor,.35),k=(floor-y0)/(lo-y0);o.forEach(q=>q.forEach(v=>{if(v[1]>y0)v[1]=y0+(v[1]-y0)*k;}));}return o;};};
+/* a line that grows out from its first point. rows [x,y,width] */
+const strand=R=>{const s=[0];for(let i=1;i<R.length;i++)s.push(s[i-1]+Math.hypot(R[i][0]-R[i-1][0],R[i][1]-R[i-1][1]));const T=s[s.length-1],q=R.map((r,i)=>[s[i]/T,...r]);
+  return(g,more=0)=>{if(g<=.001)return[];const n=80,L=[],Q=[];for(let i=0;i<=n;i++){const u=g*i/n,[,x,y,w]=thru(q,u),[,a,b]=thru(q,Math.max(0,u-.004)),[,c,d]=thru(q,Math.min(1,u+.004)),h=Math.hypot(c-a,d-b)||1,tip=(g-u)*T,ww=w*mx(.85,1,ss(g*1.2)),cap=Math.sqrt(cl(1-(1-cl(tip/(ww/2)))**2)),e=(ww/2+(typeof more=='function'?more(u):more))*cap,nx=-(d-b)/h*e,ny=(c-a)/h*e;L.push([x+nx,y+ny]);Q.push([x-nx,y-ny]);}return[L.concat(Q.reverse())];};};
+/* ---- the fixed parts: plain, then angular (cut corners and facets) */
+const LEG={l:up([[800,60,140],[1276,60,142]],[[800,52,146],[1040,48,152],[1090,56,146],[1282,74,122]],1279),
+  f:up([[930,308,388],[1405,308,390]],[[930,300,384],[1090,286,396],[1200,298,390],[1405,322,376]],1405),
+  r:up([[800,692,770],[1285,694,764]],[[800,674,774],[1080,680,776],[1285,690,748]],1285),
+  b:up([[880,450,512],[1156,450,510]],[[880,440,520],[985,434,520],[1156,456,500]],1156)};
+const POST={b:up([[700,445,512],[64,444,512]],[[700,428,526],[420,422,520],[230,432,518],[104,440,522],[76,506,522]]),
+  r:up([[800,692,770],[196,692,770]],[[800,674,774],[500,678,796],[330,690,772],[244,696,752],[196,700,712]])};
+const mid=(o,y)=>{const e=o[0],n=e.length;let b=0;for(let i=0;i<=N;i++)if(Math.abs(e[i][1]-y)<Math.abs(e[b][1]-y))b=i;return(e[b][0]+e[n-1-b][0])/2;};
+/* slats: plain [y at the left, fall to the right, height left, height right], angular top and bottom lines */
+const SLP=[[133,124,109,116],[305,130,103,103],[447,150,115,78]],
+  SLA=[[[[480,150],[590,158],[700,236],[735,262]],[[480,246],[530,270],[628,316],[682,376],[735,402]]],[[[480,316],[520,336],[600,394],[735,446]],[[480,436],[534,456],[670,514],[735,540]]],[[[480,480],[540,500],[600,528],[735,578]],[[480,574],[530,592],[584,626],[670,682],[735,712]]]];
+/* a slat in the chair's own shape S: [y, fall, height left, right, arch, drop, slit, where it peaks, overhang] */
+const slat=(k,S,x,x0,x1)=>{const A=[],B=[],C=[],D=[],P=SLP[k],[y,d,h0,h1,a,e,sl,c,ov]=S,ta=aa(x,P[0]+100),g=oo(x,P[0]+100);
+  for(let i=0;i<=N;i++){const u=i/N,v=u<c?u/c/2:.5+(u-c)/(1-c)/2,w=Math.sin(Math.PI*v),X=mx(x0-ov*g,x1+ov*g,u),xa=480+255*u,
+    pt=P[0]+P[1]*u,pb=pt+mx(P[2],P[3],u),ot=y+d*u+e-(a+e*.6)*w**1.25,ob=ot+mx(h0,h1,u)*(.8+.2*w),t=mx(mx(pt,line(SLA[k][0],xa)[1],ta),ot,g),b=mx(mx(pb,line(SLA[k][1],xa)[1],ta),ob,g);A.push([X,t]);B.push([X,b]);
+    const r=sl*Math.sqrt(cl(1-((v-.5)/.33)**2))*ss((g-.4)/.6);if(r>.6){C.push([X,(t+b)/2-r]);D.push([X,(t+b)/2+r]);}}return[A.concat(B.reverse()),C.length>3?C.concat(D.reverse()):null];};
+/* rails between the legs: plain and angular [x, top, bottom]. the chair gives [thin end, thick middle, hang, how far it has gone up under the seat, bead] */
+const RLP={f:[[350,1172,1216],[735,1062,1104]],l:[[100,964,1012],[345,1086,1136]],b:[[100,1030,1076],[300,980,1024],[502,932,970]]},
+  RLA={f:[[350,1170,1238],[560,1108,1160],[735,1048,1096]],l:[[100,982,1042],[200,1020,1072],[345,1080,1136]],b:[[100,1012,1062],[200,996,1036],[300,964,1012],[502,926,966]]},UPTO={f:258,l:196,b:236};
+const rail=(n,x,[k0,k1,D,lift,bead])=>{const P=RLP[n],A=RLA[n],a=P[0][0],z=P[P.length-1][0],T=[],B=[],M=90,ta=aa(x,1100),g=oo(x,1100);for(let i=0;i<=M;i++){const u=i/M,X=mx(a,z,u),p=line(P,X),q=line(A,X),s=1-(2*u-1)**2,
+    c=(p[1]+p[2])/2+D*s-UPTO[n]*lift,h=(mx(k0,k1,s*s)+bead*Math.exp(-(((u-.5)/.075)**2)))/2;T.push([X,mx(mx(p[1],q[1],ta),c-h,g)]);B.push([X,mx(mx(p[2],q[2],ta),c+h,g)]);}return[T.concat(B.reverse())];};
+/* the seat: [x, back edge], [x, front edge], then along the front the line of paper and the seat rail under it */
+const SUP=smp([[34,775],[445,660],[480,650],[520,668],[690,748],[784,792]],line),SUA=smp([[44,768],[180,738],[300,706],[430,684],[560,694],[690,756],[784,800]],line),
+  SDP=smp([[34,832],[110,834],[300,922],[335,930],[620,852],[784,856]],line),SDA=smp([[44,826],[120,836],[296,924],[396,926],[690,836],[784,846]],line),
+  GX=[0,.07,.13,.35,.42,.52,.72,.82,1],GP=[0,0,8,11,20,24,13,0,0],GA=[0,0,10,12,12,12,12,8,0],RX=[0,.06,.35,.42,.5,.75,1],RP=[0,46,40,36,40,40,34],RA=[0,52,50,44,48,52,40],at=(X,Y,u)=>line(X.map((v,i)=>[v,Y[i]]),u)[1];
+const seat=(x,S)=>{const ta=aa(x,800),g=oo(x,800),ed=(P,A,O)=>P.map((r,i)=>[mx(mx(r[0],A[i][0],ta),O[i*2],g),mx(mx(r[1],A[i][1],ta),O[i*2+1],g)]),a=ed(SUP,SUA,S.u),d=ed(SDP,SDA,S.d).map((r,i)=>{const u=i/N;return[r[0],r[1],mx(mx(at(GX,GP,u),at(GX,GA,u),ta),S.g[i],g),mx(mx(at(RX,RP,u),at(RX,RA,u),ta),S.r[i],g)];});
+  const m=d.slice(Math.round(.05*N),Math.round(.93*N)+1),b=(f,h)=>m.map(r=>[r[0],f(r)]).concat(m.map(r=>[r[0],h(r)]).reverse());return{skirt:b(r=>r[1]-6,r=>r[1]+r[2]+r[3]),gap:b(r=>r[1],r=>r[1]+r[2]),top:a.concat(d.map(r=>[r[0],r[1]]).reverse())};};
+/* arms: each reaches forward from its post, the support comes up from the seat to meet it, then the end winds under */
+const ARM={f:strand([[478,372,58],[400,378,44],[300,408,38],[200,444,38],[110,476,42],[50,506,40],[36,552,34],[66,580,30],[94,560,30]]),fs:strand([[104,800,50],[90,730,42],[100,650,32],[128,560,32],[152,462,40]]),
+  n:strand([[735,470,62],[650,474,48],[550,500,42],[450,534,42],[360,562,46],[292,580,44],[262,622,36],[288,654,31],[318,640,31]]),ns:strand([[352,926,50],[346,850,40],[360,760,34],[388,660,34],[410,552,42]])};
+/* ---- everything, back to front. [outline, 1 ink or 0 paper] */
+const chair=(x,D)=>{const o=[],ink=a=>a.forEach(q=>o.push([q,1])),cut=q=>q&&o.push([q,0]),go=oo(x,700);
+  ink(rail('b',x,D.rb));ink(LEG.b(x,D.lb));const pb=POST.b(x,D.pb,D.tpb,D.kn[0]),pr=POST.r(x,D.pr,D.tpr,D.kn[1]);
+  const yy=k=>mx(SLP[k][0],D.sl[k][0],go),dd=k=>mx(SLP[k][1],D.sl[k][1],go);
+  /* what stands in the back: up from the seat to the crest. [where across, width, how far grown, belly, top] */
+  D.sp.forEach(([f,w,g,be,top])=>{const X=mx(482,730,f),y0=660+(X-480)*.467;g*=go;if(g>.01)ink(strand([0,.26,.52,.78,1].map((t,i)=>[X,mx(y0,top,t),w*[.8,1+be,.62-be*.2,.95+be*.45,.85][i]]))(g));});
+  [0,1,2].forEach(k=>{const[a,h]=slat(k,D.sl[k],x,mid(pb,yy(k)+60),mid(pr,yy(k)+dd(k)+50));ink([a]);cut(h);});
+  ink(pb);ink(pr);ink(LEG.l(x,D.ll,D.tl));ink(LEG.r(x,D.lr));ink(rail('l',x,D.rl));ink(rail('f',x,D.rf));ink(LEG.f(x,D.lf,D.tf));
+  const s=seat(x,D.se),hands=D.arm[0]*go,r=ss(hands/.6)*.72+ss((hands-.4)/.6)*.28,t=ss(hands/.6);
+  ink(ARM.fs(t));ink(ARM.f(r));ink([s.skirt]);cut(s.gap);ink([s.top]);
+  if(hands>.004){const k=ss(hands*4),e=u=>mx(-7,11,ss((u-.08)/.12)*k),b=u=>mx(-7,9,ss((u+.02)/.08));ARM.ns(t,b).forEach(cut);ink(ARM.ns(t));ARM.n(r,e).forEach(cut);ink(ARM.n(r));if(t>0)ink([ring(405,570,17*cl((t-.9)*10))]);ink([ring(734,474,24*cl(hands*6))]);}
+  return o;};
+/* ---- the six ornate chairs. each is a whole chair: its legs, its back, its seat */
+const fl=a=>[].concat(...a),sy=(R,top)=>R.map(r=>[R[0][0]-(R[0][0]-r[0])*(R[0][0]-top)/(R[0][0]-R[R.length-1][0]),r[1],r[2]]),
+  U=(R,f=thru)=>fl(smp(R,f)),
+  /* legs. cab: a knee and a curled foot. turned: one swelling. sabre: swept out. taper: slim and straight */
+  CAB={l:[[800,64,146],[870,44,140],[950,44,128],[1040,84,136],[1130,118,152],[1205,112,142]],f:[[930,304,392],[1000,292,390],[1080,294,384],[1170,328,396],[1250,352,408],[1306,360,404]],r:[[800,692,770],[900,694,784],[1000,700,780],[1100,712,776],[1200,736,792],[1285,764,822]],b:[[880,452,520],[950,456,516],[1040,470,520],[1100,476,516],[1156,470,508]]},
+  BOX={l:[800,1276,100,82,-1],f:[930,1405,348,82,-1],r:[800,1285,730,76,1],b:[880,1156,481,62,1]},
+  leg=(n,kind,q=1)=>{if(kind=='cab')return U(CAB[n]);const[y0,y1,c,W,s]=BOX[n],end=kind=='toe'?y1-58:y1;return fl([...Array(N+1)].map((_,i)=>{const u=i/N,
+    w=W*(kind=='turned'?.84-.3*u+.46*q*Math.exp(-(((u-.25)/.12)**2))+.2*Math.exp(-(((u-.9)/.05)**2)):kind=='sabre'?1-.4*u:1.02-.46*u*q),x=c+s*(kind=='sabre'?(n=='b'?24:n=='r'?50:74)*u**2.1*q:kind=='turned'?0:9*u);return[mx(y0,end,u),x-w/2,x+w/2];}));},
+  PB=[[700,445,520],[600,450,526],[480,442,516],[360,442,512],[250,458,520],[150,480,532],[70,488,540]],PR=[[800,692,770],[700,686,776],[560,682,768],[440,688,764],[330,706,772],[230,734,786],[165,752,798]],
+  /* the seat: corners eased, a modest swell on top, a bow to the front, and a seat rail that is deeper at the legs than between them */
+  mkseat=(sw,bow,arch,over,ga)=>({u:U([[34-over,776],[150,740-sw],[300,700-sw],[440,660-sw*.5],[482,650-sw*.3],[524,666-sw*.4],[690,746-sw*.6],[784+over,792]]).filter((_,i)=>i%2<2),
+    d:U([[34-over,834],[108,836+bow*.4],[200,876+bow],[296,920+bow*.5],[338,932+bow*.2],[392,920+bow*.5],[500,888+bow],[620,854+bow*.6],[784+over,858]]),
+    g:[...Array(N+1)].map((_,i)=>at(GX,[0,0,7,12,17,15,10,3,0],i/N)*ga),r:[...Array(N+1)].map((_,i)=>thru([[0,0],[.06,50],[.24,50-arch],[.36,52],[.42,54],[.49,52],[.68,50-arch*1.15],[.88,48],[1,36]],i/N)[1])});
+const mk=o=>o,NO=[0,40,30,30,30],UPR=[18,18,0,1,0],
+DES=[
+ /* 1 the scroll back: tall posts curled outward, three arched slats, curled feet */
+ {lb:leg('b','cab'),ll:leg('l','cab'),lf:leg('f','cab'),lr:leg('r','cab'),tl:[125,48,30,26,50],tf:[200,56,30,31,60],pb:U(PB),pr:U(PR),tpb:[-235,62,40,36,74],tpr:[225,54,34,32,64],kn:[0,0],
+  sl:[[133,124,88,84,52,24,0,.44,0],[300,130,82,78,44,24,0,.47,0],[452,150,76,66,36,22,0,.45,0]],sp:[[.24,24,0,.2,300],[.5,30,0,.2,330],[.77,22,0,.2,360]],rb:UPR,rl:UPR,rf:UPR,se:mkseat(7,7,22,6,1),arm:[0]},
+ /* 2 the spindle back: straight posts under one wide crest, three spindles, turned legs, plain rails */
+ {lb:leg('b','turned',.6),ll:leg('l','turned'),lf:leg('f','turned',1.1),lr:leg('r','turned',.8),tl:NO,tf:NO,pb:U(sy([[700,447,512],[420,450,508],[64,454,504]],168),line),pr:U(sy([[800,692,768],[500,696,764],[196,700,760]],292),line),tpb:NO,tpr:NO,kn:[0,0],
+  sl:[[112,122,92,84,34,10,0,.46,26],[548,150,36,30,8,0,0,.5,0],[548,150,36,30,8,0,0,.5,0]],sp:[[.2,24,1,.3,238],[.5,32,1,.42,262],[.79,20,1,.25,292]],rb:[26,26,0,0,0],rl:[26,24,0,0,16],rf:[24,26,0,0,22],se:mkseat(4,10,14,2,.9),arm:[0]},
+ /* 3 the splat back: a yoke that overhangs, one shaped splat, swept legs with a small toe */
+ {lb:leg('b','sabre'),ll:leg('l','sabre'),lf:leg('f','sabre'),lr:leg('r','sabre'),tl:NO,tf:NO,pb:U(sy(PB,128)),pr:U(sy(PR,250)),tpb:NO,tpr:NO,kn:[0,0],
+  sl:[[122,122,78,70,32,12,0,.5,34],[130,122,50,46,24,12,0,.5,0],[552,150,34,30,10,0,0,.5,0]],sp:[[.3,20,0,.2,330],[.5,74,1,.5,236],[.7,20,0,.2,330]],rb:UPR,rl:UPR,rf:UPR,se:mkseat(9,4,26,8,1.1),arm:[0]},
+ /* 4 the low armchair: a short back of two deep slats, small curls, arms, slim legs on turned-out toes */
+ {lb:leg('b','taper'),ll:leg('l','toe'),lf:leg('f','toe'),lr:leg('r','taper',.8),tl:[-100,30,20,22,40],tf:[-120,32,20,24,46],pb:U(sy([[700,446,514],[420,448,510],[64,450,506]],236),line),pr:U(sy([[800,692,770],[500,694,766],[196,696,762]],362),line),tpb:NO,tpr:NO,kn:[0,0],
+  sl:[[222,126,96,90,46,14,0,.45,16],[230,126,70,66,36,14,0,.47,0],[474,146,70,60,30,16,0,.45,0]],sp:[[.24,24,0,.2,420],[.5,30,0,.2,440],[.77,22,0,.2,460]],rb:UPR,rl:UPR,rf:[20,30,0,0,0],se:mkseat(6,9,18,4,1),arm:[1]},
+ /* 5 the tall ladder: the highest back, a ball on each post, three slim bowed slats, straight slim legs and rails */
+ {lb:leg('b','taper',.7),ll:leg('l','taper'),lf:leg('f','taper',1.05),lr:leg('r','taper',.85),tl:NO,tf:NO,pb:U(sy([[700,446,512],[400,452,506],[64,458,500]],22),line),pr:U(sy([[800,692,768],[500,698,762],[196,704,756]],150),line),tpb:NO,tpr:NO,kn:[33,29],
+  sl:[[96,122,60,54,34,8,0,.46,0],[262,128,52,48,28,8,0,.48,0],[430,140,46,42,22,8,0,.5,0]],sp:[[.24,24,0,.2,300],[.5,30,0,.2,330],[.77,22,0,.2,360]],rb:[22,22,0,0,0],rl:[22,22,0,0,0],rf:[22,24,0,0,0],se:mkseat(3,5,12,0,.8),arm:[0]},
+ /* 6 the great chair: curled posts, a crest, one splat, arms and curled feet */
+ {lb:leg('b','cab'),ll:leg('l','cab'),lf:leg('f','cab'),lr:leg('r','cab'),tl:[140,44,28,26,48],tf:[180,52,30,30,56],pb:U(sy(PB,96)),pr:U(sy(PR,200)),tpb:[-200,56,36,34,66],tpr:[190,50,32,30,58],kn:[0,0],
+  sl:[[176,124,84,80,44,16,10,.45,0],[190,124,60,56,30,14,0,.47,0],[552,150,34,30,10,0,0,.5,0]],sp:[[.3,20,0,.2,330],[.5,62,1,.38,290],[.7,20,0,.2,330]],rb:UPR,rl:UPR,rf:UPR,se:mkseat(8,8,24,6,1),arm:[1]}];
+/* a chair as one row of numbers and back, so one chair can slide into another */
+const KEYS=Object.keys(DES[0]),flat=d=>{const a=[];KEYS.forEach(k=>{const v=d[k];if(k=='se')['u','d','g','r'].forEach(j=>a.push(...v[j]));else if(Array.isArray(v[0]))v.forEach(r=>a.push(...r));else a.push(...v);});return a;},
+  fold=a=>{let i=0;const d={},take=n=>{const r=a.slice(i,i+n);i+=n;return r;};KEYS.forEach(k=>{const v=DES[0][k];d[k]=k=='se'?{u:take(v.u.length),d:take(v.d.length),g:take(v.g.length),r:take(v.r.length)}:Array.isArray(v[0])?v.map(r=>take(r.length)):take(v.length);});return d;},
+  ROW=DES.map(flat),
+  /* which numbers are things that grow or go (curls, knobs, slits, spindles, rails gone up, arms): the ones going leave first */
+  GROW=(()=>{const m=DES.map((d,j)=>{const c={};KEYS.forEach(k=>{const v=d[k];c[k]=k=='se'?{u:v.u.map(()=>0),d:v.d.map(()=>0),g:v.g.map(()=>0),r:v.r.map(()=>0)}:Array.isArray(v[0])?v.map(r=>r.map((_,i)=>k=='sp'&&i==2||k=='sl'&&i==6?1:0)):v.map((_,i)=>k[0]=='t'&&!i||k=='kn'||k=='arm'||k[0]=='r'&&i==3?1:0);});return c;});return flat(m[0]);})();
+/* ---- the print. the rough edge and the pale grain belong to the paper, from one seed, so nothing at rest ever shimmers */
+const BX=-30,BY=-80,BW=960,BH=1503,rnd=(a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;})(7);
+const field=(d,q)=>{const w=Math.ceil(BW/d)+3,h=Math.ceil(BH/d)+3,a=new Float32Array(w*h);for(let i=0;i<w*h;i++)a[i]=Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(6.2832*rnd())*q;
+  return(x,y)=>{x=cl((x-BX)/d,0,w-2);y=cl((y-BY)/d,0,h-2);const i=x|0,j=y|0,k=j*w+i,u=ss(x-i),v=ss(y-j);return(a[k]*(1-u)+a[k+1]*u)*(1-v)+(a[k+w]*(1-u)+a[k+w+1]*u)*v;};};
+const n1=field(2.1,1.7),n2=field(5,1.7),n3=field(15,2.1),big=field(120,1.4),EW=481,EH=753,edge=new Float32Array(EW*EH);
+for(let j=0,k=0;j<EH;j++)for(let i=0;i<EW;i++){const x=BX+i*2,y=BY+j*2;edge[k++]=n1(x,y)+n2(x,y)+n3(x,y);}
+/* one outline, walked in short steps and roughened */
+const rough=(c,q)=>{const n=q.length,S=2.4;c.beginPath();let first=1;for(let i=0;i<n;i++){const a=q[i],b=q[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy);if(l<.02)continue;const m=Math.max(1,Math.round(l/S)),nx=dy/l,ny=-dx/l;
+  for(let j=0;j<m;j++){const x=a[0]+dx*j/m,y=a[1]+dy*j/m,I=cl((x-BX)/2|0,0,EW-1),J=cl((y-BY)/2|0,0,EH-1),e=Math.min(2.8,edge[J*EW+I]);if(first){c.moveTo(x+nx*e,y+ny*e);first=0;}else c.lineTo(x+nx*e,y+ny*e);}}c.closePath();c.fill();};
+/* where the ink ran thin: on the seat and low on the legs */
+const THIN=[[455,772,150,75,.39],[735,1190,75,150,.33],[345,1250,60,90,.16],[540,1290,110,50,.14]];
+const grain=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),m=x.createImageData(w,h),d=m.data,s=BW/w,g=new Float32Array(1024*1024);for(let i=0;i<g.length;i++)g[i]=rnd();
+  const G=1.7,GW=Math.ceil(BW/G)+2;for(let j=0,k=3;j<h;j++){const Y=BY+j*s,gj=Math.floor(j*s/G);for(let i=0;i<w;i++,k+=4){const X=BX+i*s;let p=0;for(const[a,b,e,f,q]of THIN){const u=(X-a)/e,v=(Y-b)/f,r=u*u+v*v;if(r<6)p+=q*Math.exp(-r);}
+    const t=cl(p*(1+.1*big(X,Y))+.012,0,.46)-g[gj*GW+Math.floor(i*s/G)&1048575];d[k]=t>0?Math.min(1,t*5)*217:0;}}x.putImageData(m,0,0);return c;};
+const paint=(c,gr,x,D)=>{const w=c.canvas.width,s=w/BW;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,c.canvas.height);c.setTransform(s,0,0,s,-BX*s,-BY*s);c.fillStyle='#0a0a0a';
+  for(const[q,ink]of chair(x,D)){c.globalCompositeOperation=ink?'source-over':'destination-out';rough(c,q);}c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-out';c.drawImage(gr,0,0);c.globalCompositeOperation='source-over';};
+/* ---- the movement. two things move: x, plain 0 through angular 1 to ornate 2, at a steady pace the drawing itself eases, and the row of numbers that says which ornate chair, every number chasing the next chair's without overshoot. either can be turned round at any moment */
+const cv=ch.querySelector('canvas'),cx=cv&&cv.getContext('2d'),MS=1080,M=ROW[0].length;let gr=null,raf=0,last=0,x=0,vx=0,tx=0,cur=ROW[0].slice(),vel=cur.map(()=>0),tar=ROW[0];
+const show=()=>{if(gr){paint(cx,gr,x,fold(cur));ch.classList.add('drawn');}};
+const fit=()=>{const w=Math.round(ch.offsetWidth*BW/900*Math.min(3,devicePixelRatio||1));if(!cx||!w||cv.width===w&&gr)return;cv.width=w;cv.height=Math.round(w*BH/BW);gr=grain(w,cv.height);show();};
+const settle=()=>{x=tx;vx=0;cur=tar.slice();vel.fill(0);};
+const tick=t=>{const d=last?Math.min(50,t-last):16,s=d/1000;last=t;let on=0;
+  const want=tx>x?2/MS:tx<x?-2/MS:0;vx+=(want-vx)*Math.min(1,d/70);const nx=x+vx*d;if(!want||(tx-nx)*want<=0){x=tx;vx=0;}else{x=cl(nx,0,2);on=1;}
+  /* while the chair is still plain or angular nobody can see which ornate chair is coming, so the numbers are simply set */
+  if(x<=1&&tx>x){cur=tar.slice();vel.fill(0);}
+  else for(let i=0;i<M;i++){const g=tar[i]-cur[i];if(!g&&!vel[i])continue;const w=GROW[i]?(Math.abs(tar[i])<Math.abs(cur[i])?11:6.2):7.6;vel[i]+=(w*w*g-2*w*vel[i])*s;cur[i]+=vel[i]*s;
+    if(Math.abs(tar[i]-cur[i])<.02&&Math.abs(vel[i])<.3){cur[i]=tar[i];vel[i]=0;}else on=1;}
+  show();raf=on?requestAnimationFrame(tick):0;};
+let near=0;const come=()=>{if(!near){near=1;fit();}};
+if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();come();}},{rootMargin:'900px 0px'}).observe(ch);else come();
+addEventListener('resize',()=>{if(near)fit();});
+/* touch the chair and the next row down is picked. with all six picked, a touch lets them all go. the rows always say what the chair shows */
+ch.addEventListener('click',()=>{const r=$$('.bring'),f=r.filter(b=>b.getAttribute('aria-pressed')!=='true');(f.length?[f[0]]:r).forEach(b=>b.click());});
+const SAY=['A plain chair','A chair with tall curled posts and curled feet','A chair with a crest, three spindles and turned legs','A chair with one shaped splat and swept legs','A low armchair','A tall ladder back chair','An armchair with curled posts and curled feet'];
+/* n rows picked: none is the plain chair, then each one more is the next ornate chair */
+const to=n=>{n=cl(n,0,6);tx=n?2:0;if(n)tar=ROW[n-1];ch.setAttribute('aria-label',SAY[n]);ch.dataset.chair=n;
+  if(still||!cx){settle();show();return;}come();if(!raf){last=0;raf=requestAnimationFrame(tick);}};
+to.at=()=>[x,cur.every((v,i)=>v===tar[i])?1:0];return to;
+})();
 /* hosts */
 (()=>{const p=$('#pair'),f=$('#faces'),b=[...p.querySelectorAll('[data-h]')],fs=[...f.children];let pin=null;
   const show=h=>{[p,f].forEach(x=>x.classList.toggle('live',h!==null));b.forEach(x=>x.classList.toggle('on',x.dataset.h===h));fs.forEach((x,i)=>x.classList.toggle('on',String(i)===h));};
   p.querySelectorAll('button').forEach(x=>{x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(x.dataset.h);});x.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')show(pin);});x.addEventListener('focus',()=>{if(x.matches(':focus-visible'))show(x.dataset.h);});x.addEventListener('blur',()=>show(pin));x.addEventListener('click',()=>{pin=pin===x.dataset.h?null:x.dataset.h;show(pin);});});})();
-/* what you bring: rows, one sentence, one letter. Company turns the chair ornate */
+/* what you bring: rows, one sentence, one letter. every row picked turns the chair into another chair */
 (()=>{const rs=$$('.bring'),sum=$('#sum'),mail=$('#mail'),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
   function up(){const w=rs.filter(r=>r.getAttribute('aria-pressed')==='true').map(r=>r.dataset.w),l=list(w);
     sum.textContent=w.length?'I would bring '+l+'.':'Tell us what you would bring.';
     mail.href='mailto:hello@madanidesign.com?subject='+encodeURIComponent('Help us lay the table')+(w.length?'&body='+encodeURIComponent('Hello,\n\nI would bring '+l+'.\n\n'):'');
-    if(!word)chairTo(w.length>1?END:w.length?MID:0);}
+    chairTo(w.length);}
   rs.forEach(r=>r.addEventListener('click',()=>{r.setAttribute('aria-pressed',r.getAttribute('aria-pressed')!=='true');up();}));up();})();
 
 /* the foot: one picture and the pages as words. Point at the picture or tap it and it turns ornate, every drawing in between, and back from wherever it is; a tap holds it. Where the picture is marked to arrive it turns as you reach it. Where it stands inside a link, the link turns it and the next page waits, about half a second, until it has turned */
