@@ -295,8 +295,8 @@ dialog.lb::backdrop{background:var(--paper)}
 /* the long table in the first sentence. The box has no height, so the lines never move. 100 units of the drawing are 1em, its feet a hair under the baseline */
 /* "one", the table and "table." stay on one line together, so the gap is always inside the sentence */
 .keep{white-space:nowrap}
-.word{position:relative;display:inline-block;width:3.911em;height:0;margin:0 -.02em 0 -.01em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
-.word i{position:absolute;left:0;bottom:-.075em;width:100%;height:1.0215em}.word i::before{content:'';position:absolute;inset:-4px 0}
+.word{position:relative;display:inline-block;width:3.819em;height:0;margin:0 -.05em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
+.word i{position:absolute;left:0;bottom:-.057em;width:100%;height:1.045em}.word i::before{content:'';position:absolute;inset:-5px 0}
 .word:focus-visible i{outline:1px solid currentColor;outline-offset:3px}
 .word img,.word canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}.word canvas{opacity:0}.word.drawn canvas{opacity:1}.word.drawn img{opacity:0}
 .draw{cursor:pointer;-webkit-tap-highlight-color:transparent}.draw:focus-visible{outline:1px solid currentColor;outline-offset:6px}
@@ -374,6 +374,14 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 .film{position:relative}#pause{position:absolute;right:var(--m);bottom:0;margin:0;border:0;background:none;color:var(--ink);padding:0 12px;min-height:44px;font-size:15px}
 #pause:hover{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 @media(hover:none){.ptable .hit{pointer-events:none}}
+/* one film per shape */
+.film .frame{position:relative}.film .frame canvas.hold,.film .frame noscript img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+@media(max-width:600px) and (orientation:portrait){.film .frame{height:calc(66svh - 64px)!important}}
+@media(min-width:901px){.film .frame{height:calc(64svh - 102px);min-height:max(380px,calc((100vw - 2*var(--m))/3.55))}}
+@media(orientation:landscape) and (max-height:500px){.film .frame{aspect-ratio:auto;height:calc(100svh - 2*var(--m) - 82px);min-height:200px}}
+#pause{position:relative;display:block;right:auto;bottom:auto;width:max-content;margin:0 0 0 auto;padding:9px 0 0;min-height:0;height:30px;line-height:21px;text-align:right}
+#pause::after{content:'';position:absolute;inset:-2px -14px -12px -14px}
+.film .frame canvas.gr{position:absolute;left:0;top:0;pointer-events:none}
 /* thumbs */
 .nav .mark{position:relative}.nav .mark::after{content:'';position:absolute;inset:-12px -14px}
 @media (pointer:coarse){.btn,.end .fl .btn,.nav .row{min-height:44px}.nav .row>*{min-height:44px;display:inline-flex;align-items:center}.host figcaption a,.faces a{min-height:44px}}
@@ -398,11 +406,14 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 .foot li a:focus-visible .ic{width:.8em;opacity:1;margin-left:.3em;translate:0 0}
 @media (hover:hover){.foot li a:hover .ic{width:.8em;opacity:1;margin-left:.3em;translate:0 0}}
 @media (prefers-reduced-motion:reduce){.foot li a .ic{transition:none}}
-/* on a phone: the chair and the word stand on one line at the top, the two columns under them, the small lines last */
-.foot [data-turn]{grid-column:1;grid-row:1;width:74px}
-.foot .wm{grid-column:2;grid-row:1;width:150px;margin:0 0 -7px}
-.foot nav{grid-column:1/-1;grid-row:2;margin-top:26px}
-.foot .sm{grid-column:2;grid-row:3;margin-top:14px}
+/* on a phone (and up to 900 wide): one stack on the left margin. The word across three of the four columns, the pages in one column, the small lines, and the chair one column wide at the bottom right with its feet on the last small line and its drawn edge (the picture has a little air at its right) on the right margin. Gaps are 28 and 12 from the scale */
+@media (max-width:900px){
+ .foot{grid-template-columns:minmax(0,1fr) auto;padding-top:28px;--end:28px}
+ .foot .wm{grid-column:1/-1;grid-row:1;justify-self:start;width:min(calc((100% - 30px)*.75 + 20px),290px)}
+ .foot nav{grid-column:1/-1;grid-row:2;display:block;margin-top:28px}
+ .foot .sm{grid-column:1;grid-row:3;margin-top:12px}
+ .foot [data-turn]{grid-column:2;grid-row:2/4;justify-self:end;--cw:min(calc((100vw - 2*var(--m) - 30px)/4),90px);width:var(--cw);margin:0 calc(var(--cw)*-.12) 5px 0}
+}
 @media (min-width:901px){
  .foot{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(28px,3vw,44px);padding-top:clamp(28px,3.2vw,52px);--end:clamp(32px,3.6vw,52px)}
  .foot [data-turn]{grid-column:1;grid-row:1;width:clamp(112px,10vw,146px);margin:0}

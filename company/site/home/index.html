@@ -332,8 +332,8 @@ form:focus-within .fl2:not(:focus-within){filter:blur(5px);opacity:.5}
 /* the long table in the first sentence. The box has no height, so the lines never move. 100 units of the drawing are 1em, its feet a hair under the baseline */
 /* "one", the table and "table." stay on one line together, so the gap is always inside the sentence */
 .keep{white-space:nowrap}
-.word{position:relative;display:inline-block;width:3.911em;height:0;margin:0 -.02em 0 -.01em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
-.word i{position:absolute;left:0;bottom:-.075em;width:100%;height:1.0215em}.word i::before{content:'';position:absolute;inset:-4px 0}
+.word{position:relative;display:inline-block;width:3.819em;height:0;margin:0 -.05em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
+.word i{position:absolute;left:0;bottom:-.057em;width:100%;height:1.045em}.word i::before{content:'';position:absolute;inset:-5px 0}
 .word:focus-visible i{outline:1px solid currentColor;outline-offset:3px}
 .word img,.word canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}.word canvas{opacity:0}.word.drawn canvas{opacity:1}.word.drawn img{opacity:0}
 .draw{cursor:pointer;-webkit-tap-highlight-color:transparent}.draw:focus-visible{outline:1px solid currentColor;outline-offset:6px}
@@ -411,6 +411,14 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 .film{position:relative}#pause{position:absolute;right:var(--m);bottom:0;margin:0;border:0;background:none;color:var(--ink);padding:0 12px;min-height:44px;font-size:15px}
 #pause:hover{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 @media(hover:none){.ptable .hit{pointer-events:none}}
+/* one film per shape */
+.film .frame{position:relative}.film .frame canvas.hold,.film .frame noscript img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+@media(max-width:600px) and (orientation:portrait){.film .frame{height:calc(66svh - 64px)!important}}
+@media(min-width:901px){.film .frame{height:calc(64svh - 102px);min-height:max(380px,calc((100vw - 2*var(--m))/3.55))}}
+@media(orientation:landscape) and (max-height:500px){.film .frame{aspect-ratio:auto;height:calc(100svh - 2*var(--m) - 82px);min-height:200px}}
+#pause{position:relative;display:block;right:auto;bottom:auto;width:max-content;margin:0 0 0 auto;padding:9px 0 0;min-height:0;height:30px;line-height:21px;text-align:right}
+#pause::after{content:'';position:absolute;inset:-2px -14px -12px -14px}
+.film .frame canvas.gr{position:absolute;left:0;top:0;pointer-events:none}
 /* thumbs */
 .nav .mark{position:relative}.nav .mark::after{content:'';position:absolute;inset:-12px -14px}
 @media (pointer:coarse){.btn,.end .fl .btn,.nav .row{min-height:44px}.nav .row>*{min-height:44px;display:inline-flex;align-items:center}.host figcaption a,.faces a{min-height:44px}}
@@ -435,11 +443,14 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 .foot li a:focus-visible .ic{width:.8em;opacity:1;margin-left:.3em;translate:0 0}
 @media (hover:hover){.foot li a:hover .ic{width:.8em;opacity:1;margin-left:.3em;translate:0 0}}
 @media (prefers-reduced-motion:reduce){.foot li a .ic{transition:none}}
-/* on a phone: the chair and the word stand on one line at the top, the two columns under them, the small lines last */
-.foot [data-turn]{grid-column:1;grid-row:1;width:74px}
-.foot .wm{grid-column:2;grid-row:1;width:150px;margin:0 0 -7px}
-.foot nav{grid-column:1/-1;grid-row:2;margin-top:26px}
-.foot .sm{grid-column:2;grid-row:3;margin-top:14px}
+/* on a phone (and up to 900 wide): one stack on the left margin. The word across three of the four columns, the pages in one column, the small lines, and the chair one column wide at the bottom right with its feet on the last small line and its drawn edge (the picture has a little air at its right) on the right margin. Gaps are 28 and 12 from the scale */
+@media (max-width:900px){
+ .foot{grid-template-columns:minmax(0,1fr) auto;padding-top:28px;--end:28px}
+ .foot .wm{grid-column:1/-1;grid-row:1;justify-self:start;width:min(calc((100% - 30px)*.75 + 20px),290px)}
+ .foot nav{grid-column:1/-1;grid-row:2;display:block;margin-top:28px}
+ .foot .sm{grid-column:1;grid-row:3;margin-top:12px}
+ .foot [data-turn]{grid-column:2;grid-row:2/4;justify-self:end;--cw:min(calc((100vw - 2*var(--m) - 30px)/4),90px);width:var(--cw);margin:0 calc(var(--cw)*-.12) 5px 0}
+}
 @media (min-width:901px){
  .foot{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(28px,3vw,44px);padding-top:clamp(28px,3.2vw,52px);--end:clamp(32px,3.6vw,52px)}
  .foot [data-turn]{grid-column:1;grid-row:1;width:clamp(112px,10vw,146px);margin:0}
@@ -488,11 +499,31 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 <li><a href="#top" aria-current="page">Home</a></li><li><a href="../about/">About</a></li><li><a href="../room/">The room</a></li></ol></div>
 </nav>
 <header class="film" id="top"><h1 class="vh">Company</h1>
-  <div class="frame"><video id="film" poster="poster.png?v=e96ca025" muted loop playsinline preload="none" aria-label="The Company wordmark, animated"><source src="sting.mp4?v=07f61c8a" type="video/mp4"></video></div>
+  <div class="frame"><video id="film" muted loop playsinline preload="auto" aria-label="The Company wordmark, animated"></video><noscript><img src="film-strip.png?v=390ba308" alt="Company"></noscript></div>
+  <script>(()=>{const v=document.getElementById('film'),b=v.parentNode,G=true;let now;
+const A=[[1.3,'film-phone.mp4?v=3a179269','film-phone.png?v=6bdcbcde',7.27],[1.95,'film-tablet.mp4?v=a3b36bbc','film-tablet.png?v=70b0105f',7.27],[2.85,'film-laptop.mp4?v=fb79fc3e','film-laptop.png?v=476a4d52',7.27],[1/0,'film-strip.mp4?v=e889af15','film-strip.png?v=390ba308',6.67]];
+const pick=()=>{const r=b.clientWidth/b.clientHeight;return A.find(a=>r<a[0])||A[3];};
+const put=a=>{now=a;v.poster=a[2];v.src=a[1];};put(pick());
+const swap=()=>{const a=pick();if(!b.clientHeight||a===now)return;const t=v.currentTime,on=!v.paused;b.querySelectorAll('canvas.hold').forEach(c=>c.remove());let c=null;
+if(v.readyState>1){c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.className='hold';c.setAttribute('aria-hidden','true');c.getContext('2d').drawImage(v,0,0);b.append(c);}
+const off=()=>{if(c)c.remove();c=null;};put(a);
+v.addEventListener('loadedmetadata',()=>{if(now!==a)return;const show=()=>v.requestVideoFrameCallback?v.requestVideoFrameCallback(off):requestAnimationFrame(()=>requestAnimationFrame(off));
+if(t>.05){v.addEventListener('seeked',show,{once:true});v.currentTime=t;}else show();if(on)v.play().catch(()=>{});},{once:true});setTimeout(off,3000);};
+let w;new ResizeObserver(()=>{clearTimeout(w);w=setTimeout(swap,120);}).observe(b);
+if(G){const g=document.createElement('canvas'),x=g.getContext('2d'),n=document.createElement('canvas');g.className='gr';g.setAttribute('aria-hidden','true');b.append(g);
+n.width=n.height=256;const y=n.getContext('2d'),d=y.createImageData(256,256),q=d.data;
+for(let i=0;i<q.length;i+=4){const e=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random()),l=e>0;q[i]=q[i+1]=q[i+2]=l?255:0;q[i+3]=Math.min(255,Math.abs(e)*(l?6.9:6));}
+y.putImageData(d,0,0);const pat=x.createPattern(n,'repeat');let last=-1;
+const size=()=>{const r=devicePixelRatio||1,W=Math.round(b.clientWidth*r),H=Math.round(b.clientHeight*r);if(W&&(g.width!==W||g.height!==H)){g.width=W;g.height=H;g.style.width=W/r+'px';g.style.height=H/r+'px';last=-1;}};
+size();new ResizeObserver(size).observe(b);
+(function f(){const t=v.currentTime,k=v.readyState>1&&(t>0||!v.paused)&&t<now[3]?Math.floor(t*12):-2;
+if(k!==last){last=k;x.clearRect(0,0,g.width,g.height);if(k>-2){const ox=k*97%256,oy=k*61%256;x.save();x.translate(-ox,-oy);x.fillStyle=pat;x.fillRect(ox,oy,g.width,g.height);x.restore();}}
+requestAnimationFrame(f);})();}
+})();</script>
   <button class="btn still" id="pause" type="button" aria-pressed="false">Pause the films</button>
 </header>
 <section id="intro">
-  <p class="big">Company is a dinner for fifteen people at <span class="keep">one <span class="word" role="button" tabindex="0" aria-label="long" aria-pressed="false"><i><img src="img/long-plain.webp?v=105ba0f2" width="1206" height="315" alt=""><canvas></canvas></i></span> table.</span> They come from design, art, music and film, and most of them have never met.</p>
+  <p class="big">Company is a dinner for fifteen people at <span class="keep">one <span class="word" role="button" tabindex="0" aria-label="long" aria-pressed="false"><i><img src="img/long-plain.webp?v=692e0d73" width="1206" height="330" alt=""><canvas></canvas></i></span> table.</span> They come from design, art, music and film, and most of them have never met.</p>
 </section>
 <section id="guests">
   <h2 class="title">Guests</h2>
@@ -536,7 +567,7 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* logo film */
 const v=$('#film');
-if(matchMedia('(max-width:600px) and (orientation:portrait)').matches){v.poster='poster-tall.png?v=53fc8b44';v.src='sting-tall.mp4?v=ba0b3426';v.preload='auto';v.load();}else v.preload='auto';
+
 const I=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 if(!still)v.play().catch(()=>{});else v.removeAttribute('loop');
 /* the bar starts in the middle and moves aside for the titles */
@@ -568,11 +599,11 @@ const cut3=(el,to)=>{el._to=to;clearTimeout(el._t);const n=()=>{const s=+el.data
 const dr=$('.draw');dr.dataset.s=0;
 /* the long table: 42 drawings, plain 0, angular 16, ornate 41. It turns as the sentence is read and turns back on the way up. A tap turns it either way, from wherever it is */
 const wd=$('.word');
-(()=>{const MID=16,END=41,CW=1206,CH=315,cv=wd.querySelector('canvas'),cx=cv.getContext('2d');let at=0,to=0,raf=0,last=0,own=false,sheet=null,big=null;
+(()=>{const MID=16,END=41,CW=1206,CH=330,cv=wd.querySelector('canvas'),cx=cv.getContext('2d');let at=0,to=0,raf=0,last=0,own=false,sheet=null,big=null;
   const show=()=>{if(!sheet)return;const n=Math.round(at),w=sheet.naturalWidth/3,h=sheet.naturalHeight/14;cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingQuality='high';cx.drawImage(sheet,n%3*w,Math.floor(n/3)*h,w,h,0,0,cv.width,cv.height);wd.classList.add('drawn');};
   /* the canvas is as many pixels as the screen shows. Phones and plain screens take the small sheet */
-  const fit=()=>{const w=Math.round(wd.offsetWidth*Math.min(3,devicePixelRatio||1)),b=w>491;if(!w)return;if(cv.width!==w){cv.width=w;cv.height=Math.round(w*CH/CW);show();}
-    if(big===b||big)return;big=b;const s=new Image();s.onload=()=>{if(big!==b)return;sheet=s;at=still?to:at;show();run();};s.src=b?'img/long-l.webp?v=0bf2d54e':'img/long-s.webp?v=f0392ac7';};
+  const fit=()=>{const w=Math.round(wd.offsetWidth*Math.min(3,devicePixelRatio||1)),b=w>557;if(!w)return;if(cv.width!==w){cv.width=w;cv.height=Math.round(w*CH/CW);show();}
+    if(big===b||big)return;big=b;const s=new Image();s.onload=()=>{if(big!==b)return;sheet=s;at=still?to:at;show();run();};s.src=b?'img/long-l.webp?v=9a6022d7':'img/long-s.webp?v=9167e810';};
   const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*.039):Math.max(to,at-d*.039);show();raf=at===to?0:requestAnimationFrame(tick);};
   const run=()=>{if(!sheet||raf||at===to)return;if(still){at=to;show();return;}last=0;raf=requestAnimationFrame(tick);};
   const go=n=>{if(n===to)return;to=n;wd.setAttribute('aria-pressed',n===END);run();};
