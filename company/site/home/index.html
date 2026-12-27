@@ -415,31 +415,40 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 .nav .mark{position:relative}.nav .mark::after{content:'';position:absolute;inset:-12px -14px}
 @media (pointer:coarse){.btn,.end .fl .btn,.nav .row{min-height:44px}.nav .row>*{min-height:44px;display:inline-flex;align-items:center}.host figcaption a,.faces a{min-height:44px}}
 
-/* the foot of every page: one rail across the sheet, five pegs, a link hung on each. The peg of the page you are on is turned.
-   pegs.webp: 5 pegs x 30 drawings, 84 by 72 each, plain to ornate, the cord's loop drawn in. --i counts from Home */
-.foot{position:relative;margin-top:clamp(72px,9vw,140px);padding-bottom:calc(clamp(40px,5vw,80px) + env(safe-area-inset-bottom));font:400 clamp(21px,1.75vw,27px)/30px var(--serif);--drop:48px}
-.foot::before{content:'';display:block;height:22px;background:url(img/rail.webp?v=b75e62ce) 50% 0/1440px 22px repeat-x}
-.foot ul{margin:0 var(--m);padding-top:64px}
-.foot li{height:48px;margin-left:calc((100% - 62px)/4*(4 - var(--i)))}
-.foot li:nth-child(1){--i:0;--y:-31px}.foot li:nth-child(2){--i:1;--y:-140px}.foot li:nth-child(3){--i:2;--y:-77px}.foot li:nth-child(4){--i:3;--y:-203px}.foot li:nth-child(5){--i:4;--y:-112px}
-.foot a{position:relative;display:block;height:48px;width:fit-content;min-width:52px;padding-top:15px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.foot span{display:inline-block}
-.foot i{position:absolute;left:-32px;top:calc(var(--i)*-1*var(--drop) - 73.5px);width:84px;height:72px;background:url(img/pegs.webp?v=1524139e) 0 calc(var(--i)*-360px)/504px 1800px no-repeat;pointer-events:none}
-.foot [aria-current] i{background-position:-420px calc(var(--i)*-360px - 288px)}
-/* the cord, from the loop down to its word, each one longer than the last */
-.foot a::before{content:'';position:absolute;left:6px;width:8px;bottom:29px;height:calc(var(--i)*var(--drop) + 28px);background:url(img/cord.webp?v=7d92df22) 0 var(--y)/8px 240px repeat-y;pointer-events:none}
-/* the peg and the cord are part of the link */
-.foot a::after{content:'';position:absolute;left:-13px;width:46px;bottom:31px;height:calc(var(--i)*var(--drop) + 86px)}
-.foot a:is([aria-current],:focus-visible,:active)>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-@media (hover:hover){.foot a:hover>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
-.foot a:focus-visible{outline:0}.foot a:focus-visible>span{outline:2px solid var(--ink);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){.foot a:is(:hover,:active,:focus-visible) i{background-position:-420px calc(var(--i)*-360px - 288px)}}
-/* room for all five side by side: they read left to right and still step down */
-@media (min-width:1100px){
- .foot{--drop:30px}
- .foot ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(max-content,1fr);gap:var(--g)}
- .foot li{height:auto;margin:calc(var(--i)*var(--drop)) 0 0}
+/* the foot of every page: one picture, large, and the pages as plain words. About half a phone screen. The picture is the one thing that answers a touch */
+.foot{position:relative;margin-top:clamp(72px,9vw,140px);padding:0 var(--m) calc(var(--end,28px) + env(safe-area-inset-bottom));font:400 clamp(21px,1.75vw,27px)/30px var(--serif)}
+.foot ul{margin:0;padding:0;list-style:none}
+.foot a{display:flex;align-items:center;width:fit-content;min-height:44px;color:inherit;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.foot li a[aria-current]>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.foot a:focus-visible{outline:0}.foot li a:focus-visible>span{outline:2px solid currentColor;outline-offset:4px}
+.foot [data-turn]{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
+.foot [data-turn] i{display:block;pointer-events:none}
+.foot [data-turn]:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+/* a rule, the chair from About small at the left (chair-s and chair-l, its own 42 drawings, 7 by 6), the pages and the things to do in two short columns of plain Times, the small lines, and Company written out in the plain wordmark */
+.foot{border-top:1px solid var(--ink);padding-top:24px;--end:24px;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:end}
+.foot nav{display:grid;grid-template-columns:96px minmax(0,1fr)}
+.foot .sm{margin:0;font:400 15px/1.45 var(--sans)}
+.foot .wm{margin:0}.foot .wm svg{display:block;width:100%;height:auto;fill:currentColor}
+.foot [data-turn] i{aspect-ratio:990/1579;background:url(img/chair-s.webp?v=b777a9bd) var(--at,0 0)/700% 600% no-repeat}
+/* the arrow of the bar at the top: it slides out beside a link you point at or tab to. Fingers do not hover, so nothing is left behind after a tap */
+.foot li a .ic{width:0;height:.8em;opacity:0;margin-left:0;translate:-6px 0;transition:width .35s cubic-bezier(.2,.7,.2,1),margin .35s cubic-bezier(.2,.7,.2,1),opacity .25s,translate .35s cubic-bezier(.2,.7,.2,1)}
+.foot li a:focus-visible .ic{width:.8em;opacity:1;margin-left:.3em;translate:0 0}
+@media (hover:hover){.foot li a:hover .ic{width:.8em;opacity:1;margin-left:.3em;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.foot li a .ic{transition:none}}
+/* on a phone: the chair and the word stand on one line at the top, the two columns under them, the small lines last */
+.foot [data-turn]{grid-column:1;grid-row:1;width:74px}
+.foot .wm{grid-column:2;grid-row:1;width:150px;margin:0 0 -7px}
+.foot nav{grid-column:1/-1;grid-row:2;margin-top:26px}
+.foot .sm{grid-column:2;grid-row:3;margin-top:14px}
+@media (min-width:901px){
+ .foot{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(28px,3vw,44px);padding-top:clamp(28px,3.2vw,52px);--end:clamp(32px,3.6vw,52px)}
+ .foot [data-turn]{grid-column:1;grid-row:1;width:clamp(112px,10vw,146px);margin:0}
+ .foot [data-turn] i{background-image:url(img/chair-l.webp?v=2d906583)}
+ .foot nav{grid-column:3/6;grid-row:1;grid-template-columns:1fr 2fr;column-gap:var(--g);margin:0 0 -9px}
+ .foot .wm{grid-column:1/3;grid-row:2;width:clamp(150px,13vw,190px);margin:0 0 -1px}
+ .foot .sm{grid-column:4/6;grid-row:2;margin:0}
 }
+@media (min-width:1280px){.foot nav{grid-column:4/6;grid-template-columns:1fr 1fr}.foot .sm{grid-column:5}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sound" viewBox="0 0 20 20"><path d="M3 7.5h3l4.5-3.5v12L6 12.5H3z"/><path d="M13 7.2c1.6 1.5 1.6 4.100 0 5.600M15.300 4.800c3 2.900 3 7.500 0 10.400"/></symbol>
@@ -512,7 +521,7 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
       </div>
   </div></div>
 </section>
-<footer class="foot"><nav aria-label="Footer"><ul><li><a href="#top" aria-current="page"><i></i><span>Home</span></a></li><li><a href="../about/"><i></i><span>About</span></a></li><li><a href="../room/"><i></i><span>The room</span></a></li><li><a href="../about/#how"><i></i><span>Help us lay the table</span></a></li><li><a href="mailto:hello@madanidesign.com"><i></i><span>hello@madanidesign.com</span></a></li></ul></nav></footer>
+<footer class="foot"><span data-turn="41" data-cols="7" role="button" tabindex="0" aria-label="A chair, turn it" aria-pressed="false"><i></i></span><nav aria-label="Footer"><ul class="pg"><li><a href="#top" aria-current="page"><span>Home</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="../about/"><span>About</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="../room/"><span>The room</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li></ul><ul class="ac"><li><a href="../about/#how"><span>Help us lay the table</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li><li><a href="mailto:hello@madanidesign.com"><span>hello@madanidesign.com</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></li></ul></nav><p class="sm">Company dinner<br>London, March 2027</p><p class="wm"><svg viewBox="37 20.25 811.5 180.5" role="img" aria-label="Company"><path d="M153.737 22.6825L156.257 66.367L152.057 67.2071C145.336 42.8446 129.374 26.8829 106.692 26.8829C77.289 26.8829 60.4873 52.9256 60.4873 88.2092C60.4873 124.333 78.1291 147.015 108.372 147.015C128.534 147.015 144.496 136.094 155.417 118.452L159.617 121.813C147.856 145.335 128.534 158.777 101.652 158.777C62.1674 158.777 36.9648 130.214 36.9648 90.7295C36.9648 51.2454 65.5278 20.1622 105.012 20.1622C120.974 20.1622 131.895 24.3627 141.136 28.5631C146.176 31.0834 149.536 28.5631 151.217 22.6825H153.737Z"/><path d="M214.221 57.1259C241.944 57.1259 260.426 77.2879 260.426 105.851C260.426 135.254 240.264 158.776 212.541 158.776C184.818 158.776 166.336 137.774 166.336 110.051C166.336 80.6483 186.498 57.1259 214.221 57.1259ZM211.701 63.8465C194.899 63.8465 186.498 80.6483 186.498 102.491C186.498 130.213 196.579 152.056 215.061 152.056C231.863 152.056 240.264 134.414 240.264 113.412C240.264 85.6888 230.183 63.8465 211.701 63.8465Z" fill-rule="evenodd" clip-rule="evenodd"/><path d="M262.945 70.5672L292.348 57.9659H295.709V76.4478C304.95 65.5267 315.031 57.1259 328.472 57.1259C341.913 57.1259 350.314 63.8465 354.515 77.2879C364.596 65.5267 375.517 57.1259 388.958 57.1259C408.28 57.1259 417.521 69.7272 417.521 92.4095V137.774C417.521 147.855 420.042 150.375 430.963 151.216V156.256H385.598V151.216C395.679 150.375 398.199 147.855 398.199 137.774V94.9298C398.199 77.2879 392.319 70.5672 381.398 70.5672C372.157 70.5672 362.916 77.2879 356.195 84.8487V137.774C356.195 147.855 358.715 150.375 368.796 151.216V156.256H324.272V151.216C334.353 150.375 336.873 147.855 336.873 137.774V94.9298C336.873 78.128 331.832 70.5672 320.071 70.5672C310.83 70.5672 302.429 77.2879 296.549 84.0086V137.774C296.549 147.855 299.069 150.375 309.15 151.216V156.256H263.785V151.216C274.707 150.375 277.227 147.855 277.227 137.774V85.6888C277.227 74.7677 273.866 72.2474 264.625 74.7677L262.945 70.5672Z"/><path d="M431.805 70.5672L461.208 57.9659H464.568V75.6078C473.809 63.8465 483.89 57.1259 496.491 57.1259C519.174 57.1259 534.295 76.4478 534.295 104.171C534.295 136.934 514.133 158.776 488.09 158.776C478.009 158.776 470.449 156.256 465.408 152.056V180.619C465.408 190.7 468.769 193.22 481.37 194.06V199.1H432.645V194.06C443.566 193.22 446.086 190.7 446.086 180.619V85.6888C446.086 74.7677 442.726 72.2474 433.485 74.7677L431.805 70.5672ZM465.408 84.0086V131.053C465.408 143.655 473.809 151.216 486.41 151.216C503.212 151.216 514.133 136.094 514.133 110.891C514.133 87.369 503.212 70.5672 487.25 70.5672C478.85 70.5672 471.289 76.4478 465.408 84.0086Z" fill-rule="evenodd" clip-rule="evenodd"/><path d="M595.62 95.7698V89.0491C595.62 71.4073 589.739 63.8465 577.138 63.8465C567.897 63.8465 562.016 68.8871 562.016 76.4478C562.016 78.9681 562.856 80.6483 562.856 83.1685C562.856 89.0491 558.656 93.2496 552.775 93.2496C546.895 93.2496 542.694 89.0491 542.694 83.1685C542.694 69.7272 559.496 57.1259 581.338 57.1259C604.86 57.1259 614.942 67.2069 614.942 89.8892V136.094C614.942 142.815 616.622 146.175 620.822 146.175C624.182 146.175 626.703 143.655 629.223 141.135L631.743 144.495C625.863 152.896 619.142 157.936 610.741 157.936C602.34 157.936 597.3 152.896 595.62 142.815C585.539 152.896 575.457 158.776 563.696 158.776C549.415 158.776 540.174 148.695 540.174 135.254C540.174 116.772 556.135 109.211 595.62 95.7698ZM595.62 102.491C569.577 111.731 560.336 119.292 560.336 131.053C560.336 140.294 565.376 146.175 573.777 146.175C581.338 146.175 588.899 141.135 595.62 135.254V102.491Z" fill-rule="evenodd" clip-rule="evenodd"/><path d="M633.426 70.5672L662.829 57.9659H666.189V76.4478C676.27 64.6866 688.031 57.1259 701.473 57.1259C720.795 57.1259 730.036 70.5672 730.036 92.4095V137.774C730.036 147.855 732.556 150.375 743.477 151.216V156.256H698.112V151.216C708.193 150.375 710.714 147.855 710.714 137.774V94.9298C710.714 78.128 704.833 70.5672 693.072 70.5672C682.991 70.5672 673.75 77.2879 667.029 84.8487V137.774C667.029 147.855 669.55 150.375 679.631 151.216V156.256H634.266V151.216C645.187 150.375 647.707 147.855 647.707 137.774V85.6888C647.707 74.7677 644.347 72.2474 635.106 74.7677L633.426 70.5672Z"/><path d="M740.955 59.6462H787.16V64.6868C776.239 65.5268 773.718 68.0471 777.919 78.1281L801.441 131.894L821.603 79.8083C825.804 68.8872 824.124 65.5268 812.362 64.6868V59.6462H848.486V64.6868C840.085 65.5268 835.885 69.7273 831.684 79.8083L795.561 167.177C787.16 188.179 776.239 200.781 760.277 200.781C751.036 200.781 745.156 195.74 745.156 189.02C745.156 183.139 749.356 178.939 755.237 178.939C761.957 178.939 765.318 183.979 771.198 183.979C777.919 183.979 782.959 175.578 787.16 165.497L791.36 155.416L756.077 78.1281C751.876 68.8872 748.516 65.5268 740.955 64.6868V59.6462Z"/></svg></p></footer>
 <script>
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* logo film */
@@ -639,5 +648,22 @@ f.addEventListener('submit',e=>{
   fetch(ML_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{j&&j.success?finish():fail();}).catch(fail);
 });
 
+})();
+/* the foot: one picture and the pages as words. Point at the picture or tap it and it turns ornate, every drawing in between, and back from wherever it is; a tap holds it. Where the picture is marked to arrive it turns as you reach it. Where it stands inside a link, the link turns it and the next page waits, about half a second, until it has turned */
+(()=>{const foot=document.querySelector('.foot'),el=foot&&foot.querySelector('[data-turn]');if(!el)return;
+  const N=+el.dataset.turn,C=+el.dataset.cols,R=Math.ceil((N+1)/C),im=el.firstElementChild,A=el.closest('a'),h=A||el,still=matchMedia('(prefers-reduced-motion: reduce)').matches,V=N<20?N/450:.039;
+  let at=0,to=0,raf=0,last=0,v=V,pin=false,then=null;
+  const show=()=>{const n=Math.round(at);im.style.setProperty('--at',n%C*100/(C-1)+'% '+Math.floor(n/C)*100/(R-1)+'%');};
+  const done=()=>{if(then&&at===N){const f=then;then=null;f();}};
+  const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*v):Math.max(to,at-d*v);show();raf=at===to?0:requestAnimationFrame(tick);if(!raf)done();};
+  const go=(n,s)=>{v=s||V;to=n;if(!A)el.setAttribute('aria-pressed',n===N);if(still){at=n;show();done();return;}if(!raf&&at!==to){last=0;raf=requestAnimationFrame(tick);}};
+  h.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(N);});h.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin)go(0);});
+  if(A){let sure=false,back=0;const rest=()=>{clearTimeout(back);back=setTimeout(()=>{if(!A.matches(':hover'))go(0);},900);};
+    A.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')go(N,N/380);});A.addEventListener('pointercancel',()=>go(0));
+    A.addEventListener('focus',()=>{if(A.matches(':focus-visible'))go(N);});A.addEventListener('blur',()=>go(0));
+    A.addEventListener('click',e=>{if(sure||still||at===N||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button){rest();return;}e.preventDefault();const f=()=>{sure=true;A.click();sure=false;};then=f;go(N,N/380);setTimeout(()=>{if(then===f){then=null;f();}},520);});
+    addEventListener('pageshow',e=>{if(e.persisted){then=null;at=to=0;show();}});}
+  else{const tap=()=>{pin=!pin;go(pin?N:0);};el.addEventListener('click',tap);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)tap();}});
+    if(el.hasAttribute('data-arrive')&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.6){pin=true;go(N);}else if(!e.isIntersecting){pin=false;then=null;at=to=0;el.setAttribute('aria-pressed',false);show();}}),{threshold:[0,.6]}).observe(el);}
 })();
 </script></body></html>
