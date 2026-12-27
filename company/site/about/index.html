@@ -378,54 +378,30 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 .nav .mark{position:relative}.nav .mark::after{content:'';position:absolute;inset:-12px -14px}
 @media (pointer:coarse){.btn,.end .fl .btn,.nav .row{min-height:44px}.nav .row>*{min-height:44px;display:inline-flex;align-items:center}.host figcaption a,.faces a{min-height:44px}}
 
-/* the foot of every page: shelves across the whole sheet. Each link stands on its shelf and the shelf underlines it, with a thing from the room beside most of them. Home carries none of the table's things, they are on the black table just above.
-   The things are the room's own drawings at the room's own scale: --u is css px per px of the room's drawing.
-   foot-things.webp: every thing plain and ornate */
-.foot{position:relative;overflow:hidden;margin-top:clamp(64px,8vw,130px);border-top:1px solid var(--ink);font:400 clamp(21px,6.2vw,26px)/1 var(--serif);letter-spacing:-.01em;--u:.33px;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
-.foot ul{list-style:none;margin:0;padding:44px 0 0;position:relative}
-.foot li{position:relative;display:flex;align-items:flex-end;padding:0 var(--m);height:var(--h)}
-/* the shelf */
-.foot li::after,.foot ul::before,.foot ul::after{content:'';position:absolute;left:-100vw;right:-100vw;bottom:-12px;height:16px;background:url(img/foot-shelf.webp?v=c396aef7) var(--sx,0) 0/1440px 16px repeat-x;pointer-events:none}
-.foot ul::before,.foot ul::after{display:none}
-/* the word. White round the letters, so a tail that hangs down cuts the shelf as it would cut an underline */
-.foot a{position:relative;z-index:1;flex:none;display:block;min-width:48px;padding:calc(48px - 1em - 1px) 8px 1px 0;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.foot a>span{display:block;text-shadow:2.5px 0 0 var(--paper),-2.5px 0 0 var(--paper),0 1.5px 0 var(--paper),2px 1.2px 0 var(--paper),-2px 1.2px 0 var(--paper),1px 1.5px 0 var(--paper),-1px 1.5px 0 var(--paper)}
-/* the page you are on: its word is grey and a ball of ink stands in front of it */
-.foot [aria-current]{color:var(--soft)}
-.foot [aria-current]>span::before{content:'';display:inline-block;width:.36em;height:.36em;margin:0 .3em 0 1px;border-radius:50%;background:var(--ink);vertical-align:.03em}
-.foot a:focus-visible{outline:0}.foot a:focus-visible>span{outline:2px solid var(--ink);outline-offset:3px}
-/* a thing stands after its word, its foot a hair into the shelf. --g is the air before it, --ir and --il the paper round its ink */
-.foot i{flex:none;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;margin-left:calc(var(--g,0px) - var(--u)*var(--il));margin-right:calc(var(--u)*var(--ir)*-1)}
-.foot i{background:url(img/foot-things.webp?v=b38c84d2) no-repeat;background-size:calc(var(--u)*1000) calc(var(--u)*1819)}
-.foot .vase{width:calc(var(--u)*304);height:calc(var(--u)*431);margin-bottom:calc(var(--u)*-5.5);--il:8.3;--ir:8.2;background-position:calc(var(--u)*0) calc(var(--u)*-759)}.foot .vase.or{background-position:calc(var(--u)*-310) calc(var(--u)*-759)}
-.foot .candle{width:calc(var(--u)*170);height:calc(var(--u)*261);margin-bottom:calc(var(--u)*-4.9);--il:8.6;--ir:8.8;background-position:calc(var(--u)*-678) calc(var(--u)*-1196)}.foot .candle.or{background-position:calc(var(--u)*0) calc(var(--u)*-1558)}
-.foot .lamp{width:calc(var(--u)*387);height:calc(var(--u)*753);margin-bottom:calc(var(--u)*-4.6);--il:8;--ir:8.8;--cx:193;background-position:calc(var(--u)*0) calc(var(--u)*0)}.foot .lamp.or{background-position:calc(var(--u)*-393) calc(var(--u)*0)}
-.foot .jug{width:calc(var(--u)*222);height:calc(var(--u)*196);margin-bottom:calc(var(--u)*-4.7);--il:8.6;--ir:8.7;background-position:calc(var(--u)*-176) calc(var(--u)*-1558)}.foot .jug.or{background-position:calc(var(--u)*-404) calc(var(--u)*-1558)}
-.foot .menu{width:calc(var(--u)*330);height:calc(var(--u)*356);margin-bottom:calc(var(--u)*-4.2);--il:8.4;--ir:8.9;background-position:calc(var(--u)*-620) calc(var(--u)*-759)}.foot .menu.or{background-position:calc(var(--u)*0) calc(var(--u)*-1196)}
-.foot .bell{width:calc(var(--u)*165);height:calc(var(--u)*296);margin-bottom:calc(var(--u)*-5);--il:8.5;--ir:8.5;background-position:calc(var(--u)*-336) calc(var(--u)*-1196)}.foot .bell.or{background-position:calc(var(--u)*-507) calc(var(--u)*-1196)}
-.foot{--lh:748.4}
-/* the lamp hangs. Its cord runs up through the shelves to the line at the top */
-.foot .lamp,.foot b{position:absolute;left:var(--lx);margin-right:0}
-.foot .lamp{bottom:var(--l);margin-left:calc(var(--u)*var(--cx)*-1)}
-.foot b{bottom:calc(var(--l) + var(--u)*var(--lh) - 1px);height:1600px;width:calc(var(--u)*48);margin-left:calc(var(--u)*-24);background:url(img/foot-cord.webp?v=f5aadbe3) 0 100%/100% calc(var(--u)*600) repeat-y;pointer-events:none}
-/* a phone, and anything narrower than a laptop: one link to a shelf. The lamp's own drawing ends inside the Home shelf's line, the cord above it is the page's */
-@media (max-width:1099px){
- .on-home{--h:150px;--sx:-120px}.on-about{--h:130px;--sx:-610px}.on-room{--h:132px;--sx:-1010px;--l:12px;--lx:76%}.on-help{--h:98px;--sx:-333px}.on-list{--h:108px;--sx:-900px}.on-mail{--h:104px;--sx:-777px}
- .foot .vase{--g:34px}.foot .menu{--g:26px}.foot .candle{--g:22px}
- .foot :is(.jug,.bell){margin-left:auto}
-}
-@media (max-width:339px){.foot .bell{display:none}}
-/* a laptop and wider: three long shelves, the links stepped along them so no two stand one above another. The lamp hangs through the top two */
+/* the foot of every page: one rail across the sheet, five pegs, a link hung on each. The peg of the page you are on is turned.
+   pegs.webp: 5 pegs x 30 drawings, 84 by 72 each, plain to ornate, the cord's loop drawn in. --i counts from Home */
+.foot{position:relative;margin-top:clamp(72px,9vw,140px);padding-bottom:calc(clamp(40px,5vw,80px) + env(safe-area-inset-bottom));font:400 clamp(21px,1.75vw,27px)/30px var(--serif);--drop:48px}
+.foot::before{content:'';display:block;height:22px;background:url(img/rail.webp?v=b75e62ce) 50% 0/1440px 22px repeat-x}
+.foot ul{margin:0 var(--m);padding-top:64px}
+.foot li{height:48px;margin-left:calc((100% - 62px)/4*(4 - var(--i)))}
+.foot li:nth-child(1){--i:0;--y:-31px}.foot li:nth-child(2){--i:1;--y:-140px}.foot li:nth-child(3){--i:2;--y:-77px}.foot li:nth-child(4){--i:3;--y:-203px}.foot li:nth-child(5){--i:4;--y:-112px}
+.foot a{position:relative;display:block;height:48px;width:fit-content;min-width:52px;padding-top:15px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.foot span{display:inline-block}
+.foot i{position:absolute;left:-32px;top:calc(var(--i)*-1*var(--drop) - 73.5px);width:84px;height:72px;background:url(img/pegs.webp?v=1524139e) 0 calc(var(--i)*-360px)/504px 1800px no-repeat;pointer-events:none}
+.foot [aria-current] i{background-position:-420px calc(var(--i)*-360px - 288px)}
+/* the cord, from the loop down to its word, each one longer than the last */
+.foot a::before{content:'';position:absolute;left:6px;width:8px;bottom:29px;height:calc(var(--i)*var(--drop) + 28px);background:url(img/cord.webp?v=7d92df22) 0 var(--y)/8px 240px repeat-y;pointer-events:none}
+/* the peg and the cord are part of the link */
+.foot a::after{content:'';position:absolute;left:-13px;width:46px;bottom:31px;height:calc(var(--i)*var(--drop) + 86px)}
+.foot a:is([aria-current],:focus-visible,:active)>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+@media (hover:hover){.foot a:hover>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
+.foot a:focus-visible{outline:0}.foot a:focus-visible>span{outline:2px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.foot a:is(:hover,:active,:focus-visible) i{background-position:-420px calc(var(--i)*-360px - 288px)}}
+/* room for all five side by side: they read left to right and still step down */
 @media (min-width:1100px){
- .foot{--u:clamp(.38px,.0285vw,.56px);font-size:clamp(30px,2.5vw,48px);--r1:calc(var(--u)*470);--r2:calc(var(--u)*400);--r3:calc(var(--u)*395);padding-bottom:calc(var(--u)*150)}
- .foot ul{height:calc(var(--r1) + var(--r2) + var(--r3));padding:0}
- .foot li{position:absolute;height:auto;padding:0;left:calc(var(--m) + var(--w)*1%);bottom:var(--y)}
- .foot li::after{display:none}.foot ul::before,.foot ul::after,.foot .on-mail::after{display:block}
- .foot ul::before{bottom:calc(var(--r2) + var(--r3) - 12px);--sx:-400px}.foot ul::after{bottom:calc(var(--r3) - 12px);--sx:-1010px}.foot .on-mail::after{--sx:-777px}
- .on-home,.on-about{--y:calc(var(--r2) + var(--r3))}.on-help{--y:var(--r3)}.on-list,.on-mail,.on-room{--y:0px}
- .on-home{--w:0}.on-about{--w:36}.on-help{--w:14}.on-list{--w:0}.on-mail{--w:28}.foot.h .on-mail{--w:0}.on-room{--w:70}
- .foot i{--g:calc(var(--u)*46)}.foot .vase{--g:calc(var(--u)*30)}.foot .menu{--g:calc(var(--u)*56)}.foot .jug{--g:calc(var(--u)*80)}.foot .candle{--g:calc(var(--u)*64)}.foot .bell{--g:calc(var(--u)*70)}
- .foot .on-room{--lx:calc(100% + var(--u)*330);--l:calc(var(--r2) + var(--r3) - var(--u)*var(--lh) - 3px)}
+ .foot{--drop:30px}
+ .foot ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(max-content,1fr);gap:var(--g)}
+ .foot li{height:auto;margin:calc(var(--i)*var(--drop)) 0 0}
 }
 
 @media(min-width:901px){#who .faces{grid-column:1/4;grid-row:1}#who .pair{grid-column:4/6;grid-row:1;align-self:end;margin-bottom:26px}}
@@ -518,7 +494,7 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
   <div class="grid"><div class="seat"><button type="button" class="stand" id="chair" aria-pressed="false" aria-label="An empty chair, tap to turn it"><img src="img/chair-plain.webp?v=4354c07d" width="990" height="1579" alt=""><canvas></canvas></button></div><div class="right"><ul class="brings" aria-label="What you would bring"><li><button type="button" class="bring" aria-pressed="false" data-w="food"><span class="nm">Food</span><span class="ds">Cook a course, or send what you make.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="drink"><span class="nm">Drink</span><span class="ds">Wine, coffee, anything worth pouring.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="a room"><span class="nm">A room</span><span class="ds">A space in London that fits fifteen.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="print"><span class="nm">Print</span><span class="ds">Menus, name cards, the paper on the table.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="film"><span class="nm">Film</span><span class="ds">Film or photographs, so we remember it.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li><li><button type="button" class="bring" aria-pressed="false" data-w="my hands"><span class="nm">Your hands</span><span class="ds">Set up with us, or stay and wash up.</span><span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button></li></ul><p class="sum" id="sum" aria-live="polite"></p><a class="btn go2" id="mail" href="mailto:hello@madanidesign.com?subject=Help%20us%20lay%20the%20table"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Write to us</a></div></div>
 </section>
 </main>
-<footer class="foot"><nav aria-label="Footer"><ul><li class="on-home"><a href="../home/"><span>Home</span></a><i class="vase" data-n="vase" aria-hidden="true"></i></li><li class="on-about"><a href="#top" aria-current="page"><span>About</span></a><i class="menu" data-n="menu" aria-hidden="true"></i></li><li class="on-room"><a href="../room/"><span>The room</span></a><b aria-hidden="true"></b><i class="lamp" data-n="lamp" aria-hidden="true"></i></li><li class="on-help"><a href="#how"><span>Help us lay the table</span></a><i class="jug" data-n="jug" aria-hidden="true"></i></li><li class="on-list"><a href="../home/#list"><span>Put me on the list</span></a><i class="candle" data-n="candle" aria-hidden="true"></i></li><li class="on-mail"><a href="mailto:hello@madanidesign.com"><span>hello@madanidesign.com</span></a><i class="bell" data-n="bell" aria-hidden="true"></i></li></ul></nav></footer>
+<footer class="foot"><nav aria-label="Footer"><ul><li><a href="../home/"><i></i><span>Home</span></a></li><li><a href="#top" aria-current="page"><i></i><span>About</span></a></li><li><a href="../room/"><i></i><span>The room</span></a></li><li><a href="#how"><i></i><span>Help us lay the table</span></a></li><li><a href="mailto:hello@madanidesign.com"><i></i><span>hello@madanidesign.com</span></a></li></ul></nav></footer>
 <script>const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* the bar starts in the middle and moves aside for the titles */
 const nav=$('#nav');const idxlab=$('#idxlab'),secs=$$('section[id]'),names={};Object.assign(names,{why:'Why',who:'Who',how:'How'});function dock(){nav.classList.toggle('docked',scrollY>40);let cur='';for(const x of secs){if(x.getBoundingClientRect().top<=innerHeight*.35)cur=x.id;}const t=cur&&cur!=='top'?names[cur]:'Index';if(idxlab.textContent!==t)idxlab.textContent=t;}addEventListener('scroll',dock,{passive:true});dock();
@@ -569,27 +545,20 @@ ch.addEventListener('click',e=>{if(!word||e.pointerType!=='mouse')chairTo(chairT
     if(!word)chairTo(w.length>1?END:w.length?MID:0);}
   rs.forEach(r=>r.addEventListener('click',()=>{r.setAttribute('aria-pressed',r.getAttribute('aria-pressed')!=='true');up();}));up();})();
 
-/* the foot: point at a link, tab to it, or press it, and the thing beside it turns ornate through its own drawings. Let go and it turns back from wherever it is. Touch a thing and only the thing turns.
-   Nothing in the foot moves by itself.
-   The drawings of a thing are fetched the first time it is needed and let go again a few seconds after it comes to rest. At rest it shows the small sheet of them all */
-(()=>{const foot=document.querySelector('.foot');if(!foot)return;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,N=23,MS={lamp:1300},
-  S={vase:'img/foot-vase.webp?v=3262c552',candle:'img/foot-candle.webp?v=db1935ba',lamp:'img/foot-lamp.webp?v=607b27c3',jug:'img/foot-jug.webp?v=4f11db37',menu:'img/foot-menu.webp?v=dc74c45b',bell:'img/foot-bell.webp?v=40c05161'};
-  const thing=i=>{const n=i.dataset.n,home=false,V=N/(MS[n]||1000);let at=home?N:0,to=at,raf=0,last=0,v=V,img=null,then=null,bin=0;
-    const still=()=>{i.classList.toggle('or',at===N);i.style.cssText='';bin=setTimeout(()=>{img=null;},5000);if(then&&at===N){const f=then;then=null;f();}};
-    const show=()=>{const k=Math.round(at);i.style.backgroundPosition=k%4*100/3+'% '+(k>>2)*20+'%';};
-    const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*v):Math.max(to,at-d*v);if(at===to){raf=0;still();}else{show();raf=requestAnimationFrame(tick);}};
-    const start=()=>{if(raf||at===to)return;if(calm){at=to;still();return;}clearTimeout(bin);if(!img){img=new Image();const m=img;m.src=S[n];m.ok=(m.decode?m.decode():new Promise((a,b)=>{m.onload=a;m.onerror=b;})).then(()=>{m.on=1;},()=>{m.on=2;});}
-      const m=img;if(!m.on){m.ok.then(start);return;}if(m.on===2){at=to;still();return;}
-      i.style.backgroundImage='url('+m.src+')';i.style.backgroundSize='400% 600%';show();last=0;raf=requestAnimationFrame(tick);};
-    return{el:i,home,V,go:(on,s)=>{v=s||V;to=on?N:0;start();},set:on=>{cancelAnimationFrame(raf);raf=0;then=null;at=to=on?N:0;still();},on:()=>to===N,done:()=>at===N,wait:f=>{then=f;},drop:f=>{if(then===f){then=null;return true;}return false;}};};
-  const mouse=e=>e.pointerType==='mouse';
-  foot.querySelectorAll('li').forEach(li=>{const a=li.querySelector('a'),T=[...li.querySelectorAll('i')].map(thing),t=T[0];
-    T.forEach(x=>{x.el.addEventListener('click',()=>x.go(!x.on()));x.el.addEventListener('pointerenter',e=>{if(mouse(e))x.go(true);});x.el.addEventListener('pointerleave',e=>{if(mouse(e))x.go(x.home);});});
-    addEventListener('pageshow',e=>{if(e.persisted)T.forEach(x=>x.set(x.home));});if(!a||!t)return;
-    const here=a.hasAttribute('aria-current');let back=0;const on=s=>{clearTimeout(back);t.go(true,s);},off=()=>t.go(false);
-    a.addEventListener('pointerenter',e=>{if(mouse(e))on();});a.addEventListener('pointerleave',e=>{if(mouse(e))off();else back=setTimeout(off,700);});a.addEventListener('pointercancel',off);
-    a.addEventListener('pointerdown',e=>{if(!mouse(e))on(t.V*2.2);});a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))on();});a.addEventListener('blur',off);
-    /* on a phone the next page waits, about half a second at most, until the thing has turned */
-    let sure=false;a.addEventListener('click',e=>{if(calm||sure||here||t.done()||a.protocol==='mailto:'||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||e.detail===0)return;e.preventDefault();const f=()=>{sure=true;a.click();sure=false;back=setTimeout(off,900);};t.wait(f);on(t.V*2.2);setTimeout(()=>{if(t.drop(f))f();},520);});});
+/* the foot: point at a link, tab to it or press it and its peg turns ornate, let go and it turns back from wherever it is. The page you are on turns its own peg as the rail comes into view. On a phone the next page waits, under half a second, until the peg has turned */
+(()=>{const foot=document.querySelector('.foot');if(!foot||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const END=29,all=[...foot.querySelectorAll('a')].map((a,r)=>{
+    const i=a.querySelector('i'),here=a.hasAttribute('aria-current');let at=here?END:0,to=at,raf=0,last=0,v=.034,then=null,drop=0;
+    const show=()=>{const n=Math.round(at);i.style.backgroundPosition=-(n%6)*84+'px '+-(r*360+Math.floor(n/6)*72)+'px';};
+    const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*v):Math.max(to,at-d*v);show();raf=at===to?0:requestAnimationFrame(tick);if(!raf&&then&&at===END){const f=then;then=null;f();}};
+    const go=(n,s)=>{clearTimeout(drop);v=s||.034;to=n;if(!raf&&at!==to){last=0;raf=requestAnimationFrame(tick);}};
+    const on=()=>go(END),off=()=>{if(!here&&!then)go(0);};
+    a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on();});a.addEventListener('pointerdown',e=>go(END,e.pointerType==='mouse'?0:.07));
+    a.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off();else drop=setTimeout(off,700);});a.addEventListener('pointercancel',off);
+    a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))on();});a.addEventListener('blur',off);
+    let sure=false;a.addEventListener('click',e=>{if(sure||here||at===END||a.protocol==='mailto:'||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();const f=()=>{sure=true;a.click();sure=false;drop=setTimeout(off,700);};then=f;go(END,.07);setTimeout(()=>{if(then===f){then=null;f();}},600);});
+    return{here,go,set:n=>{at=to=n;then=null;show();}};}),me=all.find(x=>x.here);
+  addEventListener('pageshow',e=>{if(e.persisted)all.forEach(x=>{if(!x.here)x.set(0);});});
+  if(me&&'IntersectionObserver' in window){me.set(0);new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.3)me.go(END);else if(!e.isIntersecting)me.set(0);}),{threshold:[0,.3]}).observe(foot.querySelector('ul'));}
 })();
 </script></body></html>
