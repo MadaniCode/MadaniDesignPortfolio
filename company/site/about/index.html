@@ -413,6 +413,16 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 }
 @media (min-width:1280px){.foot nav{grid-column:4/6;grid-template-columns:1fr 1fr}.foot .sm{grid-column:5}}
 
+/* the grid pass (27 Dec). One grid for every page: five columns, 20 at the sides and 16 between, above 900 wide; under that four columns, 14 at the sides and 10 between, used in pairs. Gaps come from one short scale: 8, 12, 20, 28, 64 on a phone, the same steps growing with the screen. Only edges and gaps here, nothing else */
+@media(max-width:600px) and (orientation:portrait){section#intro{margin-top:20px}}
+@media(min-width:901px){section#intro{margin-top:28px}}
+.wide figcaption{margin-top:8px}
+.foot{margin-top:clamp(64px,9vw,140px)}
+@media(max-width:900px){#guests .names{margin-top:12px}
+ .foot nav{margin-top:28px}.foot .sm{margin-top:12px}}
+/* on the narrowest phones the email is wider than its column, so it may break instead of pushing the page sideways */
+@media(max-width:345px){.foot li a{white-space:normal;overflow-wrap:anywhere}}
+
 @media(min-width:901px){#who .faces{grid-column:1/4;grid-row:1}#who .pair{grid-column:4/6;grid-row:1;align-self:end;margin-bottom:26px}}
 #who .pair{font-size:clamp(21px,1.75vw,27px);line-height:1.3;letter-spacing:0}
 @media(max-width:900px){#who .faces{order:-1;margin:0;max-width:none}#who .pair{margin-top:14px}}
@@ -460,6 +470,14 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
  .bring,.wide5 .bring{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) 1.3em}
 }
 @media (max-width:600px){.bring .ds{font-size:14px}}
+/* the grid pass (27 Dec): what each row says starts on a column, the fourth of five on a wide screen and the second half on a phone. Gaps on the same scale as Home */
+@media(min-width:901px){.right .bring{grid-template-columns:calc((100% - 2*var(--g))/3) minmax(0,1fr) 1.6em}}
+@media(max-width:900px){.right .bring{grid-template-columns:calc((100% - var(--g))/2) minmax(0,1fr) 1.3em}#who .pair{margin-top:12px}}
+/* under 390 wide the half is too narrow for two lines of it, so the row keeps its old split */
+@media(max-width:389px){.right .bring{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) 1.3em}}
+.sum{margin-top:clamp(28px,3vw,44px)}
+/* the portraits: one column each, the first and the second of five, so both start and end on a column edge. The hosts line stays on the fourth */
+@media(min-width:901px){#who .faces{grid-column:1/3}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sound" viewBox="0 0 20 20"><path d="M3 7.5h3l4.5-3.5v12L6 12.5H3z"/><path d="M13 7.2c1.6 1.5 1.6 4.100 0 5.600M15.300 4.800c3 2.900 3 7.500 0 10.400"/></symbol>

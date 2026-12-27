@@ -449,6 +449,16 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
  .foot .sm{grid-column:4/6;grid-row:2;margin:0}
 }
 @media (min-width:1280px){.foot nav{grid-column:4/6;grid-template-columns:1fr 1fr}.foot .sm{grid-column:5}}
+
+/* the grid pass (27 Dec). One grid for every page: five columns, 20 at the sides and 16 between, above 900 wide; under that four columns, 14 at the sides and 10 between, used in pairs. Gaps come from one short scale: 8, 12, 20, 28, 64 on a phone, the same steps growing with the screen. Only edges and gaps here, nothing else */
+@media(max-width:600px) and (orientation:portrait){section#intro{margin-top:20px}}
+@media(min-width:901px){section#intro{margin-top:28px}}
+.wide figcaption{margin-top:8px}
+.foot{margin-top:clamp(64px,9vw,140px)}
+@media(max-width:900px){#guests .names{margin-top:12px}
+ .foot nav{margin-top:28px}.foot .sm{margin-top:12px}}
+/* on the narrowest phones the email is wider than its column, so it may break instead of pushing the page sideways */
+@media(max-width:345px){.foot li a{white-space:normal;overflow-wrap:anywhere}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sound" viewBox="0 0 20 20"><path d="M3 7.5h3l4.5-3.5v12L6 12.5H3z"/><path d="M13 7.2c1.6 1.5 1.6 4.100 0 5.600M15.300 4.800c3 2.900 3 7.500 0 10.400"/></symbol>
