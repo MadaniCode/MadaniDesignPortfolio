@@ -1,0 +1,20 @@
+/* The way round the room on a phone. Everything hangs on .nx (nav.js puts it on, ?nav=off leaves it off) and .sliding (room.js: a phone held upright).
+   Anywhere else the rule is not there and the room is as it was. */
+.nx.sliding #nav{display:none}
+#round{display:none}
+.nx.sliding #round{display:block;position:absolute;z-index:2;left:0;right:0;bottom:calc(4px + var(--sb));height:62px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#round canvas{position:absolute;left:0;top:0;pointer-events:none}
+#round button{position:absolute;top:0;height:100%;width:33.334%;min-width:44px;padding:0;text-decoration:none;touch-action:none}
+#round button:focus-visible{outline-offset:-3px}
+.nx.sliding #cap{bottom:calc(70px + var(--sb))}
+
+/* ?words=few (few.js). Fewer words on a phone. The words stay in the page for a screen reader and come back under a keyboard. */
+.ar,.cm{display:none}
+.few.sliding .t,.few.sliding .quiet:not(:focus-visible),.few.sliding:not(.named) #say[data-n],.few.sliding:not(.named) #nh.nm{position:absolute;width:1px;height:1px;min-width:0;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.few.sliding .ar{display:block;flex:none;width:1.9rem;height:1.17rem;overflow:visible;fill:currentColor}
+.few.sliding .cm{display:block;width:28px;height:28px;background:url(cmark.png) 0 0/392px 28px no-repeat}
+.few.sliding #out,.few.sliding .go,.few.sliding #nx{text-decoration:none}
+.few.sliding header{padding-top:8px}
+.few.sliding #cap{pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.few.sliding #cap.go{cursor:pointer}
+.few.sliding #nx{justify-self:start}

@@ -690,7 +690,7 @@ f.addEventListener('submit',e=>{
 });
 
 })();
-/* the foot: one picture and the pages as words. Point at the picture or tap it and it turns ornate, every drawing in between, and back from wherever it is; a tap holds it. Where the picture is marked to arrive it turns as you reach it. Where it stands inside a link, the link turns it and the next page waits, about half a second, until it has turned */
+/* the foot: one picture and the pages as words. Tap or click the picture and it turns ornate, every drawing in between, and back from wherever it is. Pointing at it turns nothing. Where the picture is marked to arrive it turns as you reach it. Where it stands inside a link, the link turns it and the next page waits, about half a second, until it has turned */
 (()=>{const foot=document.querySelector('.foot'),el=foot&&foot.querySelector('[data-turn]');if(!el)return;
   const N=+el.dataset.turn,C=+el.dataset.cols,R=Math.ceil((N+1)/C),im=el.firstElementChild,A=el.closest('a'),h=A||el,still=matchMedia('(prefers-reduced-motion: reduce)').matches,V=N<20?N/450:.039;
   let at=0,to=0,raf=0,last=0,v=V,pin=false,then=null;
@@ -698,8 +698,7 @@ f.addEventListener('submit',e=>{
   const done=()=>{if(then&&at===N){const f=then;then=null;f();}};
   const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*v):Math.max(to,at-d*v);show();raf=at===to?0:requestAnimationFrame(tick);if(!raf)done();};
   const go=(n,s)=>{v=s||V;to=n;if(!A)el.setAttribute('aria-pressed',n===N);if(still){at=n;show();done();return;}if(!raf&&at!==to){last=0;raf=requestAnimationFrame(tick);}};
-  h.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(N);});h.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin)go(0);});
-  if(A){let sure=false,back=0;const rest=()=>{clearTimeout(back);back=setTimeout(()=>{if(!A.matches(':hover'))go(0);},900);};
+  if(A){let sure=false,back=0;const rest=()=>{clearTimeout(back);back=setTimeout(()=>go(0),900);};
     A.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')go(N,N/380);});A.addEventListener('pointercancel',()=>go(0));
     A.addEventListener('focus',()=>{if(A.matches(':focus-visible'))go(N);});A.addEventListener('blur',()=>go(0));
     A.addEventListener('click',e=>{if(sure||still||at===N||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button){rest();return;}e.preventDefault();const f=()=>{sure=true;A.click();sure=false;};then=f;go(N,N/380);setTimeout(()=>{if(then===f){then=null;f();}},520);});
@@ -707,4 +706,12 @@ f.addEventListener('submit',e=>{
   else{const tap=()=>{pin=!pin;go(pin?N:0);};el.addEventListener('click',tap);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)tap();}});
     if(el.hasAttribute('data-arrive')&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.6){pin=true;go(N);}else if(!e.isIntersecting){pin=false;then=null;at=to=0;el.setAttribute('aria-pressed',false);show();}}),{threshold:[0,.6]}).observe(el);}
 })();
+/* with a mouse, pointing at a drawing only marks it as live, and a click turns it, as a tap does. a: its ink a little heavier. b: a thin line round its own shape. No blur, no colour, nothing moves. Once clicked the mark steps back so the turn is seen clean. The keyboard's place carries the same mark */
+(()=>{const MARK=({a:'a',b:'b'})[new URLSearchParams(location.search).get('mark')]||'a',T=['.word','.draw','.foot [data-turn]','#chair'],els=[...document.querySelectorAll(T.join(','))];if(!els.length)return;
+  const ring=(id,src,ink)=>'<filter id="'+id+'" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">'+src+'<feMorphology in="s" operator="dilate" radius="3.6" result="o"/><feMorphology in="s" operator="dilate" radius="2.6" result="i"/><feComposite in="o" in2="i" operator="out" result="r"/><feFlood flood-color="'+ink+'"/><feComposite in2="r" operator="in" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+  const lum='<feColorMatrix type="luminanceToAlpha"/><feComponentTransfer result="s"><feFuncA type="linear" slope="3" intercept="-.6"/></feComponentTransfer>',own='<feComponentTransfer in="SourceAlpha" result="s"><feFuncA type="linear" slope="3" intercept="-.6"/></feComponentTransfer>';
+  document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="mk-a" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feMorphology operator="dilate" radius=".55"/></filter>'+ring('mk-b',own,'#0a0a0a')+ring('mk-bw',own,'#f7f7f6')+ring('mk-bl',lum,'#f7f7f6')+'</defs></svg>');
+  const on=s=>T.flatMap(t=>[t+'.lit',t+':focus-visible']).map(t=>s.split(',').map(x=>t+x).join(',')).join(','),st=document.createElement('style');
+  st.textContent=MARK==='a'?on('>*')+'{filter:url(#mk-a)}':on('>i,>img')+'{filter:url(#mk-b)}'+on('>canvas')+'{filter:url(#mk-b)}.draw.lit>img,.draw:focus-visible>img{filter:url(#mk-bw)}.draw.lit>canvas,.draw:focus-visible>canvas{filter:none}';document.head.append(st);
+  els.forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')el.classList.add('lit');});el.addEventListener('pointerleave',()=>el.classList.remove('lit'));el.addEventListener('click',()=>el.classList.remove('lit'));});})();
 </script></body></html>

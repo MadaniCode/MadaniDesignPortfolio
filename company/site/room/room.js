@@ -111,7 +111,7 @@ const inkRect=p=>{const[x,y,u]=org(p),b=p.f.box;return[x+b[0]*u,y+b[1]*u,(b[2]-b
 function layout(){
  W=innerWidth;H=innerHeight;const a=W/H,was=fr;fr=a>1.5&&H<520?'landscape':a>=1.12?'desktop':W>=600||a>.8?'tablet':'phone';[cw,ch]=ROOM.canvas[fr];const s=getComputedStyle($('header')),top=$('header').offsetTop,cap=$('#cap');
  const z=parseFloat(getComputedStyle(root).fontSize)/16,lg=z>1.25;root.classList.toggle('large',lg);const slid=fr==='phone';root.classList.toggle('sliding',slid);root.classList.toggle('flat',fr==='landscape');pad=0;cap.style.cssText='';$('#acts').style.cssText='';
- if(slid){capH=Math.max(134*(lg?z*1.25:1),H*.17);sc=Math.min(W/1080,(H-top-44-capH)/1490);pad=Math.max(0,(W-1080*sc)/2);ox=pad;const free=H-capH-1490*sc;oy=Math.max(top+30,free*.4);stops=STOPS.map(x=>ROOM.view.phone.stops[x[0]]*sc)}
+ if(slid){capH=Math.max((134+(window.NAVUP||0))*(lg?z*1.25:1),H*.17);sc=Math.min(W/1080,(H-top-44-capH)/1490);pad=Math.max(0,(W-1080*sc)/2);ox=pad;const free=H-capH-1490*sc;oy=Math.max(top+30,free*.4);stops=STOPS.map(x=>ROOM.view.phone.stops[x[0]]*sc)}
  else if(lg){capH=Math.min(H*.5,(H<520?85:115)*z);sc=Math.min(W/cw,(H-capH)/ch);ox=(W-cw*sc)/2;oy=0}
  else if(fr==='tablet'){sc=Math.min(W/cw,(H-top)/ch);ox=(W-cw*sc)/2;oy=Math.max(top*.5,(H-ch*sc)/3);cap.style.left=Math.max(20,ox+60*sc)+'px';cap.style.width=Math.min(W-40,1700*sc)+'px';cap.style.bottom=Math.max(20,H-oy-2700*sc)+'px'}
  else if(fr==='landscape'){sc=Math.min(W/cw,H/ch);ox=(W-cw*sc)/2;oy=(H-ch*sc)/2;cap.style.left=ox+150*sc+'px';cap.style.width=600*sc+'px';$('#acts').style.left=ox+1800*sc-(ox+150*sc)+'px'}
@@ -121,7 +121,7 @@ function layout(){
  Z=ALL.filter(box).sort((a,b)=>box(a).depth-box(b).depth);
  for(const p of P){const b=p.btn;b.hidden=!box(p);if(b.hidden)continue;const t=target(p);b.style.cssText=`left:${t[0]}px;top:${t[1]}px;width:${t[2]}px;height:${t[3]}px;z-index:${box(p).depth}`}
  if(slid){if(was!=='phone')at=1;slide.style.scrollSnapType='none';slide.scrollLeft=stops[at];requestAnimationFrame(()=>{slide.scrollLeft=stops[at];slide.style.scrollSnapType=''})}else slide.scrollLeft=0;
- navText();redo();requestAnimationFrame(()=>setTimeout(fill))}
+ navText();redo();requestAnimationFrame(()=>setTimeout(fill));dispatchEvent(new Event('room:layout'))}
 const target=p=>{const t=(p.tt||{})[fr];let r=t?[ox+t[0]*sc,oy+t[1]*sc,(t[2]-t[0])*sc,(t[3]-t[1])*sc]:inkRect(p);const w=Math.max(44,r[2]),h=Math.max(44,r[3]);r=[r[0]-(w-r[2])/2,r[1]-(h-r[3])/2,w,h];if(r[1]<0){r[3]+=r[1];r[1]=0}return r};
 function hit(x,y){let best=null,bd=1e9;for(const p of Z){if(p.mute||!p.with)continue;const r=target(p);if(x<r[0]||y<r[1]||x>r[0]+r[2]||y>r[1]+r[3])continue;const d=Math.hypot((x-r[0]-r[2]/2)/r[2],(y-r[1]-r[3]/2)/r[3]);if(d<bd){bd=d;best=p}}if(best)return best;
  for(let i=Z.length-1;i>=0;i--){const p=Z[i];if(p.mute||p.with)continue;const[X,Y,k]=org(p),u=(x-X)/k,v=(y-Y)/k,h=p.hit;let c=false;for(let a=0,z=h.length-1;a<h.length;z=a++){const[x1,y1]=h[a],[x2,y2]=h[z];if((y1>v)!==(y2>v)&&u<(x2-x1)*(v-y1)/(y2-y1)+x1)c=!c}if(c)return p}return null}
@@ -157,15 +157,27 @@ const every=()=>P.every(p=>on(p)||p.id==='menu'||!box(p));let done=false;
 function settled(){const e=every()&&P.every(p=>!p.dir);if(e&&!done){done=true;said='end';words()}else if(!every())done=false}
 /* words: one place, one sentence, what you can do next */
 const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;return b}, link=t=>{const a=document.createElement('a');a.className='b';a.href=LIST;a.textContent=t;return a};
-function words(){const s=$('#say'),a=$('#acts');a.textContent='';
+function words(){const s=$('#say'),a=$('#acts');a.textContent='';delete s.dataset.n;
  if(said==='end'){s.textContent='The whole room has turned.';a.append(btn('See the table',openEnd));return}
  if(!said){s.textContent=first?(coarse?'Touch anything in the room.':'Click anything in the room.'):'';return}
- const l=line(said);s.textContent=l[0]||NAME[said.id]+'.';if(l[1])a.append(link(l[1]));const p=said;const c=btn('Look closer',()=>openNear(p));c.addEventListener('pointerdown',()=>large(p.pic||p.id));a.append(c)}
+ const l=line(said);s.textContent=l[0]||NAME[said.id]+'.';if(!l[0])s.dataset.n=1;if(l[1])a.append(link(l[1]));const p=said;const c=btn('Look closer',()=>openNear(p));c.addEventListener('pointerdown',()=>large(p.pic||p.id));a.append(c)}
 
-/* ---------------------------------------------------------------- the pointer: what is near it turns angular, whole, and relaxes again */
-let px=-1,py=-1;function lean(){for(const p of P){if(!box(p))continue;let n=false;if(px>=0&&!on(p)){if(p.id==='rug'||p.id==='table')n=hot===p;else{const r=inkRect(p),d=Math.hypot(Math.max(r[0]-px,0,px-r[0]-r[2]),Math.max(r[1]-py,0,py-r[1]-r[3]));n=hot===p||d<Math.min(60,W*.035)}}if(p.ht!==+n&&!(p.t>0)){p.ht=+n;wake()}}}
-let hot=null;world.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||still)return;px=e.clientX+slide.scrollLeft;py=e.clientY;hot=hit(px,py);root.classList.toggle('hot',!!hot);lean()});
-world.addEventListener('pointerleave',()=>{px=-1;hot=null;lean()});
+/* ---------------------------------------------------------------- the pointer: with a mouse, what is under it is only marked as live. A click turns it, as a tap does. Nothing turns because the pointer is near */
+/* the mark. a: the thing prints a little heavier, the same press the ink makes while a strip is on its way. b: one thin ink line round the thing, its own outline standing a little off it, drawn on a sheet of its own above the print */
+const MARK=(/[?&]mark=([ab])\b/.exec(location.search)||[])[1]||'a',HEAVY=1,FADE=.12;
+const piece0=piece;piece=function(q,p,x,y,u,big){const v=MARK==='a'&&q===pr&&!big?io(p.lv||0):0;return piece0(q,v>0?Object.create(p,{w:{value:(p.w||0)+HEAVY*v}}):p,x,y,u,big)};
+const oc=MARK==='b'?document.createElement('canvas'):null,og=oc&&oc.getContext('2d');if(oc){oc.setAttribute('aria-hidden','true');oc.style.cssText='position:absolute;left:0;top:0;pointer-events:none';cv.after(oc)}
+function lines(){const w=world.offsetWidth,d=Math.min(devicePixelRatio||1,2);if(oc.width!==Math.round(w*d)||oc.height!==Math.round(H*d)){oc.width=Math.round(w*d);oc.height=Math.round(H*d);oc.style.width=w+'px';oc.style.height=H+'px'}
+ og.setTransform(d,0,0,d,0,0);og.clearRect(0,0,w,H);og.strokeStyle='rgb(43,38,40)';og.lineWidth=1.25;og.lineJoin='round';for(const p of P){if(!(p.lv>0)||!box(p)||!p.hit||p.hit.length<3)continue;const[X,Y,k]=org(p);og.globalAlpha=io(p.lv);og.beginPath();p.hit.forEach(([x,y],i)=>og[i?'lineTo':'moveTo'](X+x*k,Y+y*k));og.closePath();og.stroke()}}
+let hot=null,used=null,kb=null,lraf=0,ll=0;
+function glow(now){lraf=0;const dt=clamp((now-ll)/1000,.001,.05);ll=now;let b=false;for(const p of P){const to=+((p===hot&&p!==used)||p===kb),v=p.lv||0;if(v===to)continue;p.lv=still?to:clamp(v+Math.sign(to-v)*dt/FADE);if(!oc)mark(p);if(p.lv!==to)b=true}if(oc)lines();else wake();if(b)lraf=requestAnimationFrame(glow)}
+function light(){if(!ready)return;if(still)glow(ll=performance.now());else if(!lraf){ll=performance.now();lraf=requestAnimationFrame(glow)}}
+world.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const h=hit(e.clientX+slide.scrollLeft,e.clientY);if(h===hot)return;hot=h;used=null;root.classList.toggle('hot',!!hot);light()});
+world.addEventListener('pointerleave',()=>{hot=used=null;root.classList.remove('hot');light()});
+/* once it is clicked the mark steps back, so the turn is seen clean; it returns when the pointer comes to it again. The keyboard's place carries the same mark */
+world.addEventListener('click',e=>{if(e.detail&&hot){used=hot;light()}});
+world.addEventListener('focusin',e=>{const p=e.target.p;kb=p&&e.target.matches(':focus-visible')?p:null;light()});world.addEventListener('focusout',()=>{kb=null;light()});
+addEventListener('resize',()=>{hot=used=null;root.classList.remove('hot');for(const p of P)p.lv=0;if(oc)og.clearRect(0,0,oc.width,oc.height);setTimeout(light,200)});
 world.addEventListener('click',e=>{const b=e.target.closest('#keys button');let p=null;if(b){const r=b.getBoundingClientRect(),mid=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<1.5;if(!e.detail||mid)p=b.p}if(!p)p=hit(e.clientX+slide.scrollLeft,e.clientY);if(p)touch(p);else if(said&&said!=='end'){said=null;words()}});
 
 /* ---------------------------------------------------------------- phone: slide the room, three resting places */
@@ -187,7 +199,7 @@ function fitStage(f,most){const r=stage.getBoundingClientRect(),b=f.box,w=b[2]-b
 /* the bell needs room for its whole swing */
 const fitNear=p=>fitStage(p.id==='bell'?{box:[-28,-76,214,298]}:p.f,3.2);
 function openNear(p){show.p=p;show.own=false;show.big=null;show.e=0;show.to=1;nearText();open('one');const o=org(p);from=[o[0]-slide.scrollLeft,o[1],o[2]];goal=fitNear(p);np.warm(parts(p).map(o=>o.im));large(p.pic||p.id).then(g=>{if(g&&show.p===p){show.big=g;show.dirty=true;wake()}});show.dirty=true;$('#nx').focus();wake()}
-function nearText(){const p=show.p,l=line(p);nt.style.cssText='';nt.innerHTML='<p id="nh"></p><div></div>';nt.firstChild.textContent=l[0]||NAME[p.id]+'.';const d=nt.lastChild;if(l[1])d.append(link(l[1]));const b=btn('',()=>{turn(p,!on(p));save();label()}),label=()=>b.textContent=on(p)?'Turn it back':'Turn it';label();d.append(b)}
+function nearText(){const p=show.p,l=line(p);nt.style.cssText='';nt.innerHTML='<p id="nh"></p><div></div>';nt.firstChild.textContent=l[0]||NAME[p.id]+'.';nt.firstChild.classList.toggle('nm',!l[0]);const d=nt.lastChild;if(l[1])d.append(link(l[1]));const b=btn('',()=>{turn(p,!on(p));save();label()}),label=()=>b.textContent=on(p)?'Turn it back':'Turn it';label();d.append(b)}
 /* the menu opens as a sheet, and the sheet turns too */
 function openMenu(){const p=by.menu;turn(p,true);said=p;words();$('#acts').textContent='';$('#acts').append(btn('Open the menu',openMenu));
  const s={id:'sheet',sweep:0,seed:5,t:0,dir:1,h:0,ht:0};show.p=s;show.own=true;show.big=null;show.e=0;show.to=1;show.dirty=true;
@@ -196,7 +208,7 @@ function placeSheet(){const S=ROOM.sheet,r=stage.getBoundingClientRect(),u=Math.
  const f=clamp(t.w*u/14.5,0,26)*Math.max(1,rem);nt.style.cssText=`left:${x+t.x*u}px;top:${y+t.y*u}px;width:${t.w*u}px;height:${t.h*u}px;font-size:${f}px`;if(f<15.5||nt.scrollHeight>nt.clientHeight+2||nt.scrollWidth>nt.clientWidth+2){near.classList.add('flat');nt.style.cssText=''}}
 function openEnd(){const s={id:'scene',sweep:0,seed:3,t:0,dir:0,h:0,ht:0};show.p=s;show.own=true;show.big=null;show.e=0;show.to=1;nt.style.cssText='';nt.innerHTML='<p id="nh"></p><div></div>';nt.firstChild.textContent=END;nt.lastChild.append(link(PUT),btn('Turn the room back',()=>{shut();P.forEach((p,i)=>{if(on(p))setTimeout(()=>{turn(p,false);save()},still?0:i*60)});said=null;done=false;first=true;words()}));open('one');
  large('scene').then(g=>{if(g&&show.p===s){show.big=g;goal=from=fitStage(g.f);show.dirty=true;s.dir=1;wake()}});$('#nx').focus();wake()}
-function closer(dt){if(!show.p)return false;const s=show;let b=false;if(s.own&&step(s.p,dt)){b=true;s.dirty=true}if(!s.own&&(s.p.dir||s.p.m!==s.lm)){s.lm=s.p.m;s.dirty=true}
+function closer(dt){if(!show.p)return false;const s=show;let b=false;if(s.own&&step(s.p,dt)){b=true;s.dirty=true}if(!s.own&&(s.p.dir||s.p.m!==s.lm||s.p.t!==s.lt)){s.lm=s.p.m;s.lt=s.p.t;s.dirty=true}
  if(s.e!==s.to){s.e=still?s.to:clamp(s.e+Math.sign(s.to-s.e)*dt/(s.to?.75:.5));b=true;s.dirty=true;if(!s.e&&!s.to){finishShut();return false}}
  if(s.dirty&&goal&&!near.classList.contains('flat')){const e=io5(s.e),[x0,y0,u0]=from,[x1,y1,u1]=goal,u=Math.exp(Math.log(u0)+(Math.log(u1)-Math.log(u0))*e),q=u0===u1?e:(u-u0)/(u1-u0);np.begin(null,clamp(Math.min(innerWidth,innerHeight*1.6)/1500,.62,1.15)*(1+(s.p.still?0:.4)*e),[0,0]);if(s.own?s.big:true)piece(np,s.p,x0+(x1-x0)*q,y0+(y1-y0)*q,u,s.big||{f:s.p.f,im:s.p.im});np.end();s.dirty=false}
  return b}
@@ -224,7 +236,7 @@ if(every())done=true;
  ready=true;words();layout();root.dataset.ready=1;
  /* said once, quietly: the bell lifts by itself, if it is in view and nobody has touched anything yet */
  setTimeout(()=>{if(first&&!still&&!near.open&&by.bell&&fr!=='phone'){by.bell.m=.001;wake()}},1400)})();
-window.room={P,by,touch,turn,hit,openNear,openMenu,openEnd,shut,target,slide,state:()=>({fr,sc,at,busy:!!raf,frames:pr.frames,flat:pr.flat,turned:turned().map(p=>p.id),waiting:Z.filter(few).map(p=>p.id),open:near.open}),cost:()=>{const c=cost.slice().sort((a,b)=>a-b);cost=[];return{n:c.length,mid:c[c.length>>1],worst:c[c.length-1]}},freeze:q=>{P.forEach(p=>{p.t=q;p.dir=0;p.h=p.ht=0;if(p.id==='clock')p.m=p.mt=q});redo()}};
+window.room={P,by,touch,turn,hit,openNear,openMenu,openEnd,shut,target,slide,geo:()=>({W,H,sc,ox,oy,pad,stops,at,fr,capH}),state:()=>({fr,sc,at,busy:!!raf,frames:pr.frames,flat:pr.flat,turned:turned().map(p=>p.id),waiting:Z.filter(few).map(p=>p.id),open:near.open}),cost:()=>{const c=cost.slice().sort((a,b)=>a-b);cost=[];return{n:c.length,mid:c[c.length>>1],worst:c[c.length-1]}},freeze:q=>{P.forEach(p=>{p.t=q;p.dir=0;p.h=p.ht=0;if(p.id==='clock')p.m=p.mt=q});redo()}};
 })();
 
 /* a ring round what has focus is for the keyboard only */
