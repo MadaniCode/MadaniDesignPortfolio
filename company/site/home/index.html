@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="favicon.png"><link rel="preload" as="image" href="cmorph.png"><link rel="preload" as="font" type="font/woff2" href="sans.woff2" crossorigin><meta property="og:title" content="Company"><meta property="og:description" content="A dinner for fifteen people. London, March 2027, invite only."><meta property="og:image" content="https://madanidesign.com/company/site/share.jpg"><meta name="twitter:card" content="summary_large_image"><title>Company</title><meta name="description" content="A dinner for fifteen people. London, March 2027, invite only."><style>
-@font-face{font-family:"Grot";src:url("sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="favicon.png?v=a716e39d"><link rel="preload" as="image" href="cmorph.png?v=7263481c"><link rel="preload" as="font" type="font/woff2" href="sans.woff2?v=629b9ced" crossorigin><meta property="og:title" content="Company"><meta property="og:description" content="A dinner for fifteen people. London, March 2027, invite only."><meta property="og:image" content="https://madanidesign.com/company/site/share.jpg"><meta name="twitter:card" content="summary_large_image"><title>Company</title><meta name="description" content="A dinner for fifteen people. London, March 2027, invite only."><style>
+@font-face{font-family:"Grot";src:url("sans.woff2?v=629b9ced") format("woff2");font-weight:400 700;font-display:swap}
 :root{
   /* Five columns, tight margins. Times for anything said out loud, a grotesque for labels, numbers and controls. */
   --paper:#ffffff; --ink:#0a0a0a; --soft:#676764; --card:#f1f1ef; --rule:#d9d9d5; --tag:#a9dfe8;
@@ -51,7 +51,7 @@ section#intro{border-top:0;margin-top:clamp(50px,7vw,100px)}
 @media (hover:none){.nav .row .ic,.nav .row #idxbtn .ic,.nav .row a[href='#ask'] .ic{width:1.05em;opacity:1;margin-left:6px;rotate:0deg;translate:0 0}}
 .nav.docked{left:var(--m);transform:none}
 .nav .mark{display:block;padding:0;line-height:0}
-.cm{display:block;width:28px;height:28px;background:url(cmorph.png) 0 0/392px 28px no-repeat}
+.cm{display:block;width:28px;height:28px;background:url(cmorph.png?v=7263481c) 0 0/392px 28px no-repeat}
 .nav .plus{display:inline-flex}
 .nav .panel{border-top:1px solid var(--ink);padding:6px 10px 10px;min-width:230px;animation:panelin .3s cubic-bezier(.2,.7,.2,1)}
 @keyframes panelin{from{opacity:0;translate:0 -6px}}
@@ -418,16 +418,16 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 /* the foot of every page: one rail across the sheet, five pegs, a link hung on each. The peg of the page you are on is turned.
    pegs.webp: 5 pegs x 30 drawings, 84 by 72 each, plain to ornate, the cord's loop drawn in. --i counts from Home */
 .foot{position:relative;margin-top:clamp(72px,9vw,140px);padding-bottom:calc(clamp(40px,5vw,80px) + env(safe-area-inset-bottom));font:400 clamp(21px,1.75vw,27px)/30px var(--serif);--drop:48px}
-.foot::before{content:'';display:block;height:22px;background:url(img/rail.webp) 50% 0/1440px 22px repeat-x}
+.foot::before{content:'';display:block;height:22px;background:url(img/rail.webp?v=b75e62ce) 50% 0/1440px 22px repeat-x}
 .foot ul{margin:0 var(--m);padding-top:64px}
 .foot li{height:48px;margin-left:calc((100% - 62px)/4*(4 - var(--i)))}
 .foot li:nth-child(1){--i:0;--y:-31px}.foot li:nth-child(2){--i:1;--y:-140px}.foot li:nth-child(3){--i:2;--y:-77px}.foot li:nth-child(4){--i:3;--y:-203px}.foot li:nth-child(5){--i:4;--y:-112px}
 .foot a{position:relative;display:block;height:48px;width:fit-content;min-width:52px;padding-top:15px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .foot span{display:inline-block}
-.foot i{position:absolute;left:-32px;top:calc(var(--i)*-1*var(--drop) - 73.5px);width:84px;height:72px;background:url(img/pegs.webp) 0 calc(var(--i)*-360px)/504px 1800px no-repeat;pointer-events:none}
+.foot i{position:absolute;left:-32px;top:calc(var(--i)*-1*var(--drop) - 73.5px);width:84px;height:72px;background:url(img/pegs.webp?v=1524139e) 0 calc(var(--i)*-360px)/504px 1800px no-repeat;pointer-events:none}
 .foot [aria-current] i{background-position:-420px calc(var(--i)*-360px - 288px)}
 /* the cord, from the loop down to its word, each one longer than the last */
-.foot a::before{content:'';position:absolute;left:6px;width:8px;bottom:29px;height:calc(var(--i)*var(--drop) + 28px);background:url(img/cord.webp) 0 var(--y)/8px 240px repeat-y;pointer-events:none}
+.foot a::before{content:'';position:absolute;left:6px;width:8px;bottom:29px;height:calc(var(--i)*var(--drop) + 28px);background:url(img/cord.webp?v=7d92df22) 0 var(--y)/8px 240px repeat-y;pointer-events:none}
 /* the peg and the cord are part of the link */
 .foot a::after{content:'';position:absolute;left:-13px;width:46px;bottom:31px;height:calc(var(--i)*var(--drop) + 86px)}
 .foot a:is([aria-current],:focus-visible,:active)>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
@@ -469,11 +469,11 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 <li><a href="#top" aria-current="page">Home</a></li><li><a href="../about/">About</a></li><li><a href="../room/">The room</a></li></ol></div>
 </nav>
 <header class="film" id="top"><h1 class="vh">Company</h1>
-  <div class="frame"><video id="film" poster="poster.png" muted loop playsinline preload="auto" aria-label="The Company wordmark, animated"><source src="sting.mp4" type="video/mp4"></video></div>
+  <div class="frame"><video id="film" poster="poster.png?v=e96ca025" muted loop playsinline preload="none" aria-label="The Company wordmark, animated"><source src="sting.mp4?v=07f61c8a" type="video/mp4"></video></div>
   <button class="btn still" id="pause" type="button" aria-pressed="false">Pause the films</button>
 </header>
 <section id="intro">
-  <p class="big">Company is a dinner for fifteen people at <span class="keep">one <span class="word" role="button" tabindex="0" aria-label="long" aria-pressed="false"><i><img src="img/long-plain.webp" width="1206" height="315" alt=""><canvas></canvas></i></span> table.</span> They come from design, art, music and film, and most of them have never met.</p>
+  <p class="big">Company is a dinner for fifteen people at <span class="keep">one <span class="word" role="button" tabindex="0" aria-label="long" aria-pressed="false"><i><img src="img/long-plain.webp?v=105ba0f2" width="1206" height="315" alt=""><canvas></canvas></i></span> table.</span> They come from design, art, music and film, and most of them have never met.</p>
 </section>
 <section id="guests">
   <h2 class="title">Guests</h2>
@@ -482,11 +482,11 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
     <aside class="prof" id="prof" aria-live="polite"><span class="num" id="pn">The table</span><svg class="ptable" viewBox="0 0 200 420" role="img" aria-label="A plan of the table: one long oval with fifteen seats around it." fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><ellipse cx="100" cy="210" rx="46" ry="150"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(100.0 36.0) rotate(-90.0)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(140.3 67.6) rotate(-29.8)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(159.3 117.5) rotate(-14.2)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(168.1 170.2) rotate(-5.4)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(169.8 223.4) rotate(1.8)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(164.7 276.6) rotate(9.5)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(151.3 328.3) rotate(20.5)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(123.9 373.5) rotate(47.9)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(76.0 373.4) rotate(132.2)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(48.6 328.1) rotate(159.6)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(35.3 276.3) rotate(170.6)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(30.2 223.1) rotate(178.3)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(31.9 169.9) rotate(-174.6)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(40.8 117.2) rotate(-165.8)"/><rect x="-11.0" y="-11.0" width="22" height="22" rx="5" transform="translate(59.8 67.5) rotate(-150.1)"/></svg><span class="pwho" id="pw">No names yet</span><span class="prole" id="pr">Point at a name or a seat.</span></aside>
   </div>
   <div class="spacer"></div>
-  <figure class="wide"><video id="tablefilm" src="table.mp4" poster="img/table.jpg" width="1440" height="966" muted loop playsinline preload="metadata" aria-label="An illustration of people at a dinner table, printed in dense layered ink. The figures ink in one by one, hold, and fade to empty seats before it starts again."></video><figcaption>Names go up as people say yes.</figcaption></figure>
+  <figure class="wide"><video id="tablefilm" src="table.mp4?v=b78eff44" data-poster="img/table.jpg?v=bec88731" width="1440" height="966" muted loop playsinline preload="none" aria-label="An illustration of people at a dinner table, printed in dense layered ink. The figures ink in one by one, hold, and fade to empty seats before it starts again."></video><figcaption>Names go up as people say yes.</figcaption></figure>
 </section>
 <section id="lay">
   <h2 class="big">It takes more than two people to lay a table.</h2>
-  <span class="draw" role="button" tabindex="0" aria-label="A round table laid with a candle, a jug, a glass, bread and a plate, turn it"><img src="img/plain-w.webp" decoding="sync" width="1100" height="1300" alt=""><img src="img/angular-w.webp" decoding="sync" width="1100" height="1300" alt=""><img src="img/ornate-w.webp" decoding="sync" width="1100" height="1300" alt=""><canvas id="layc" width="972" height="1152" aria-hidden="true" style="left:-0.925%;top:-0.266%;width:104.612%;height:103.728%"></canvas></span>
+  <span class="draw" role="button" tabindex="0" aria-label="A round table laid with a candle, a jug, a glass, bread and a plate, turn it"><img src="img/plain-w.webp?v=080d14f9" loading="lazy" decoding="sync" width="1100" height="1300" alt=""><img src="img/angular-w.webp?v=14d72bbc" loading="lazy" decoding="sync" width="1100" height="1300" alt=""><img src="img/ornate-w.webp?v=2406a5bf" loading="lazy" decoding="sync" width="1100" height="1300" alt=""><canvas id="layc" width="972" height="1152" aria-hidden="true" style="left:-0.925%;top:-0.266%;width:104.612%;height:103.728%"></canvas></span>
   <p class="when">Company dinner<br>London, March 2027</p>
 </section>
 <section id="list">
@@ -517,7 +517,7 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* logo film */
 const v=$('#film');
-if(matchMedia('(max-width:600px) and (orientation:portrait)').matches){v.poster='poster-tall.png';v.src='sting-tall.mp4';v.load();}
+if(matchMedia('(max-width:600px) and (orientation:portrait)').matches){v.poster='poster-tall.png?v=53fc8b44';v.src='sting-tall.mp4?v=ba0b3426';v.preload='auto';v.load();}else v.preload='auto';
 const I=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 if(!still)v.play().catch(()=>{});else v.removeAttribute('loop');
 /* the bar starts in the middle and moves aside for the titles */
@@ -538,7 +538,7 @@ document.addEventListener('click',e=>{if(!ip.hidden&&!e.target.closest('.nav'))i
 /* things rise in as they arrive */
 if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px'});$$('.card,.fact,.step,.offer').forEach((el,i)=>{el.classList.add('rise');el.style.transitionDelay=(i%5)*60+'ms';io.observe(el);});}
 
-const tf=$('#tablefilm');if(!still&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?tf.play().catch(()=>{}):tf.pause();}),{threshold:.5}).observe(tf);new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)tf.currentTime=0;})).observe(tf);}else{tf.controls=true;tf.removeAttribute('loop');}
+const tf=$('#tablefilm');{const nr=()=>{tf.poster=tf.dataset.poster;tf.preload='metadata';};if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();nr();}},{rootMargin:'600px 0px'}).observe(tf);else nr();}if(!still&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?tf.play().catch(()=>{}):tf.pause();}),{threshold:.5}).observe(tf);new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)tf.currentTime=0;})).observe(tf);}else{tf.controls=true;tf.removeAttribute('loop');}
 if(!still&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>e.intersectionRatio>=.5?v.play().catch(()=>{}):v.pause()),{threshold:[0,.5]}).observe(v);
 let held=false;const pb=$('#pause');if(still)pb.hidden=true;[v,tf].forEach(x=>{const p0=x.play.bind(x);x.play=()=>held?Promise.resolve():p0();});pb.addEventListener('click',e=>{e.stopPropagation();held=!held;pb.setAttribute('aria-pressed',held);pb.textContent=held?'Play the films':'Pause the films';if(held){v.pause();tf.pause();}else{v.play().catch(()=>{});const r=tf.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)tf.play().catch(()=>{});}});
 if(!still){const kick=()=>{if(held)return;[v,tf].forEach(x=>{const r=x.getBoundingClientRect();if(x.paused&&r.bottom>r.height*.5&&r.top<innerHeight-r.height*.5)x.play().catch(()=>{});});};addEventListener('touchend',kick,{passive:true});addEventListener('click',kick);}
@@ -553,7 +553,7 @@ const wd=$('.word');
   const show=()=>{if(!sheet)return;const n=Math.round(at),w=sheet.naturalWidth/3,h=sheet.naturalHeight/14;cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingQuality='high';cx.drawImage(sheet,n%3*w,Math.floor(n/3)*h,w,h,0,0,cv.width,cv.height);wd.classList.add('drawn');};
   /* the canvas is as many pixels as the screen shows. Phones and plain screens take the small sheet */
   const fit=()=>{const w=Math.round(wd.offsetWidth*Math.min(3,devicePixelRatio||1)),b=w>491;if(!w)return;if(cv.width!==w){cv.width=w;cv.height=Math.round(w*CH/CW);show();}
-    if(big===b||big)return;big=b;const s=new Image();s.onload=()=>{if(big!==b)return;sheet=s;at=still?to:at;show();run();};s.src=b?'img/long-l.webp':'img/long-s.webp';};
+    if(big===b||big)return;big=b;const s=new Image();s.onload=()=>{if(big!==b)return;sheet=s;at=still?to:at;show();run();};s.src=b?'img/long-l.webp?v=0bf2d54e':'img/long-s.webp?v=f0392ac7';};
   const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*.039):Math.max(to,at-d*.039);show();raf=at===to?0:requestAnimationFrame(tick);};
   const run=()=>{if(!sheet||raf||at===to)return;if(still){at=to;show();return;}last=0;raf=requestAnimationFrame(tick);};
   const go=n=>{if(n===to)return;to=n;wd.setAttribute('aria-pressed',n===END);run();};
@@ -568,7 +568,7 @@ const lc=$('#layc'),N=54,HOLD=23,atlas=new Image();let orn=false,pos=0,raf=0,at=
 const say2=()=>dr.setAttribute('aria-pressed',orn),cx=lc&&lc.getContext('2d');
 const cell=(n,a)=>{cx.globalAlpha=a;cx.drawImage(atlas,(n%9)*486,Math.floor(n/9)*576,486,576,0,0,972,1152);};
 const eas=x=>x*x*(3-2*x),show3=()=>cell(Math.round(eas(pos/(N-1))*(N-1)),1);
-if(lc){atlas.onload=()=>{ready=true;show3();dr.classList.add('film');};const get=()=>{if(!atlas.src)atlas.src='img/lay-frames.webp';};if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){get();o.disconnect();}}),{rootMargin:'1400px 0px'}).observe(dr);else get();}
+if(lc){atlas.onload=()=>{ready=true;show3();dr.classList.add('film');};const get=()=>{if(!atlas.src)atlas.src='img/lay-frames.webp?v=5fec23e4';};if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){get();o.disconnect();}}),{rootMargin:'1400px 0px'}).observe(dr);else get();}
 const turnTable=to=>{if(to===orn)return;orn=to;say2();if(still){cut3(dr,to?2:0);return;}if(!ready){cut3(dr,to?2:0);pos=to?N-1:0;return;}
   dr.classList.add('film');cancelAnimationFrame(raf);at=0;const tick=t=>{const d=at?Math.min(60,t-at):0;at=t;pos=Math.max(0,Math.min(N-1,pos+(orn?1:-1)*d*.03));show3();if(pos!==(orn?N-1:0))raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);};
 let fresh=false;dr.addEventListener('click',()=>{if(fresh&&pos<N-1&&orn){fresh=false;return;}fresh=false;turnTable(!orn);});dr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turnTable(!orn);}});say2();
