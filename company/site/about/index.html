@@ -641,6 +641,13 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
 /* the ornate chair's curls reach past its box: keep them on the page at every width */
 #how{overflow-x:clip}
 @media(min-width:601px) and (max-width:900px){#how>.grid:last-of-type .seat{margin-right:20px}}
+/* 28 Dec 12:32: icons sit level with their words. The sans stands low in its line, so an icon centred on the line looks high.
+   Handles: the icon hangs from the words' own baseline, its middle on the middle of the small letters, on every pointer and line height. Buttons and the bar: a small fixed drop */
+.faces a,.faces figcaption a{flex-wrap:nowrap;align-items:baseline!important}
+.faces a .ic{position:relative;top:calc(.525em - .5ex)}
+@media(pointer:coarse){.faces a,.faces figcaption a{box-sizing:border-box;padding-top:28px;min-height:44px}}
+.btn .ic,.go .ic,.go svg{position:relative;top:.1em}
+.nav .row .ic{position:relative;top:.07em}
 </style>
 <style id="navhover">@media(hover:hover){.panel ol a{transition:opacity .15s}.panel ol:hover a,.panel ol:focus-within a{opacity:.35}.panel ol a:hover,.panel ol a:focus-visible{opacity:1}}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
