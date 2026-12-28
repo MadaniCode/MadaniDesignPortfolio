@@ -30,18 +30,12 @@ button,a.b{font:inherit;color:inherit;background:none;border:0;border-radius:0;p
 #keys button:focus-visible{outline:2px solid var(--ink);outline-offset:0;box-shadow:0 0 0 4px var(--paper)}
 dialog:focus{outline:0}
 .hot #keys button{cursor:pointer}
-header{position:absolute;z-index:2;top:var(--st);left:calc(var(--m) + var(--sl));right:calc(var(--m) + var(--sr));display:flex;justify-content:space-between;gap:20px;pointer-events:none;padding-top:6px}
-header>*{pointer-events:auto;background:var(--paper)}
 /* one place for words, always the same one */
 #cap{position:absolute;z-index:2;left:calc(var(--m) + var(--sl));bottom:calc(14px + var(--sb));display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
 #cap>*{pointer-events:auto}
 #say{margin:0;font-size:1.625rem;line-height:1.16;letter-spacing:-.005em;text-wrap:balance}
 #acts{display:flex;flex-wrap:wrap;gap:0 22px;min-height:44px}
-#nav{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:calc(4px + var(--sb));display:none;justify-content:space-between}
-.sliding #nav{display:flex}.sliding #cap{bottom:calc(50px + var(--sb));right:calc(var(--m) + var(--sr))}
-#nav button{text-decoration:none;white-space:nowrap;font-size:min(1.125rem,5.6vw)}#nav button[hidden]{visibility:hidden;display:inline-flex}
-/* the arrows: their middle sits on the middle of the small letters, their points on the page margins */
-#nav svg{flex:none;width:1.35em;height:.833em;overflow:visible;position:relative;top:.114em;fill:currentColor}#nav button{gap:.42em}
+.sliding #cap{bottom:calc(50px + var(--sb));right:calc(var(--m) + var(--sr))}
 .flat #cap{bottom:calc(8px + var(--sb))}.flat #say{font-size:1.05rem;line-height:1.15}.flat #acts{position:absolute;bottom:-6px;white-space:nowrap;flex-wrap:nowrap}
 .large #cap{right:calc(var(--m) + var(--sr))}.large #acts{position:static!important}
 /* one thing, close */
@@ -74,20 +68,24 @@ dialog::backdrop{background:transparent}
 #words h2{font:inherit;margin:0}
 #words dl{margin:0;padding:4px 18px 18px;overflow:auto;-webkit-overflow-scrolling:touch}
 #words dt{color:var(--soft);padding-top:12px}#words dd{margin:0;padding-bottom:10px;border-bottom:1px solid var(--rule);font-size:1.35rem;line-height:1.2}
-@media (max-width:700px),(max-height:480px){:root{--m:16px}#say{font-size:1.4rem}}
+@media (max-width:700px),(max-height:480px){:root{--m:14px}#say{font-size:1.4rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 @media (forced-colors:active){#keys button{outline:1px solid transparent}}
 </style>
 <link rel="stylesheet" href="nav/nav.css">
+<link rel="stylesheet" href="nav/bar.css">
 <link rel="preload" as="image" href="nav/stamps.webp">
 </head>
 <body>
 <main id="room">
   <h1 class="vh">The room</h1>
-  <header><a class="b" id="out" href="../home/">Back</a><button type="button" id="more" aria-haspopup="dialog">Read it as text</button></header>
+  <button type="button" id="more" class="quiet" aria-haspopup="dialog">Read it as text</button>
+  <nav class="nav" id="bar" aria-label="Pages">
+    <div class="row"><button type="button" id="idxbtn" aria-expanded="false" aria-controls="idx">Index</button><a class="mark" href="../home/" aria-label="Company, home"><span class="cm" aria-hidden="true"></span></a><a href="../home/#list">The list</a></div>
+    <div class="panel" id="idx" hidden><ol><li><a href="../home/">Home</a></li><li><a href="../about/">About</a></li><li><a href="#room" aria-current="page">The room</a></li><li><button type="button" id="astext" aria-haspopup="dialog">Read it as text</button></li></ol></div>
+  </nav>
   <div id="slide"><div id="world"><canvas id="cv" aria-hidden="true"></canvas><i></i><i></i><i></i><div id="keys" role="group" aria-label="Things in the room"></div></div></div>
   <div id="cap"><p id="say" aria-live="polite"></p><div id="acts"></div></div>
-  <nav id="nav" aria-label="Slide the room"><button type="button" data-d="-1"><svg viewBox="9 0 243 150" aria-hidden="true" focusable="false"><path fill-rule="evenodd"/></svg><span></span></button><button type="button" data-d="1"><span></span><svg viewBox="5 0 243 150" aria-hidden="true" focusable="false"><path fill-rule="evenodd"/></svg></button></nav>
 </main>
 <dialog id="near" aria-labelledby="nh"><canvas id="nc" aria-hidden="true"></canvas><button type="button" id="nx">Close</button><div id="stage"></div><div id="nt"></div></dialog>
 <dialog id="words" aria-labelledby="wh"><div class="h"><h2 id="wh">The room as text</h2><button type="button">Close</button></div><dl tabindex="0"></dl></dialog>
@@ -96,6 +94,6 @@ dialog::backdrop{background:transparent}
 <script src="kept.js"></script>
 <script src="nav/nav.js"></script>
 <script src="room.js"></script>
-<script src="nav/few.js"></script>
+<script src="nav/bar.js"></script>
 </body>
 </html>

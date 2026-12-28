@@ -2,7 +2,7 @@
    The one you are at is ornate, the one you are heading to turns on the way, every in-between a drawing (stamps.webp, made by w/stamps.py).
    Touch one to go there. Run a thumb along the rule and the room follows. It takes the place of the two corner words.
    room.js adds window.NAVUP to the room it leaves at the foot, and says 'room:layout' when it has laid itself out.
-   ?nav=off   the room as it was */
+   ?nav=off   no rule, the room is only swiped */
 (()=>{"use strict";
 if(/[?&]nav=off\b/.test(location.search))return;
 const root=document.documentElement,$=s=>document.querySelector(s),slide=$('#slide'),world=$('#world'),NAMES=['The door','The table','The shelves'];
@@ -42,7 +42,7 @@ function tick(t){raf=0;if(!phone())return;const dt=last?Math.min(50,t-last)/1000
  const p=pos(),n=Math.round(p),aim=i=>{let g=still()?+(i===n):clamp(1-Math.abs(p-i));return press===i&&!still()?Math.max(g,.5):g};
  if(!v)v=[0,1,2].map(aim);else for(let i=0;i<3;i++){const g=aim(i);if(v[i]!==g){v[i]=still()?g:g>v[i]?Math.min(g,v[i]+dt/1.05):Math.max(g,v[i]-dt/1.05);if(v[i]!==g)busy=true}}
  B.forEach((b,i)=>{if((b.getAttribute('aria-current')==='true')!==(i===n))i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
- const x=X(),m=x[0]+(x[2]-x[0])*p/2;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,CH);cx.fillStyle='#2b2628';cx.fillRect(16,RULE,W-32,1);cx.fillRect(m-32,RULE-1,64,3);   // the rule, and the heavier length of it under where you are
+ const x=X(),m=x[0]+(x[2]-x[0])*p/2;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,CH);cx.fillStyle='#2b2628';cx.fillRect(14,RULE,W-28,1);cx.fillRect(m-32,RULE-1,64,3);   // the rule, and the heavier length of it under where you are
  if(sheet.naturalWidth)for(let i=0;i<3;i++){const f=Math.round(v[i]*(N-1));cx.drawImage(sheet,f%COLS*CW*PX,(i*N/COLS+(f/COLS|0))*CH*PX,CW*PX,CH*PX,x[i]-CW/2,RULE-CH+FOOT-.6,CW,CH)}
  if(busy)raf=requestAnimationFrame(tick)}
 let id=null,x0=0,eat=0;

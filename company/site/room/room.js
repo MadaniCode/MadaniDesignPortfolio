@@ -105,23 +105,25 @@ function piece(pr,p,x,y,u,big){const k=K(p,big?big.f:p.f);
  else pr.part(p,big?big.f:p.f,big?big.im:p.im,x,y,u,k,p.id==='cord'?0:1,ID,p.id==='lamp'&&!by.cord&&!big?Math.max(0,y+p.f.box[1]*u+4):0)}
 
 /* ---------------------------------------------------------------- where things are: three framings of one room */
-let W,H,fr,cw,ch,sc,ox,oy,pad=0,Z=[],stops=[0,0,0],at=1,ready=false,pr,grain=1,capH=0;
+let W,H,fr,cw,ch,sc,ox,oy,pad=0,Z=[],stops=[0,0,0],at=1,ready=false,pr,grain=1,capH=0,bt=0;
 const box=p=>p[fr], org=p=>[ox+box(p).x*sc,oy+box(p).y*sc,sc*box(p).scale];
 const inkRect=p=>{const[x,y,u]=org(p),b=p.f.box;return[x+b[0]*u,y+b[1]*u,(b[2]-b[0])*u,(b[3]-b[1])*u]};
 function layout(){
- W=innerWidth;H=innerHeight;const a=W/H,was=fr;fr=a>1.5&&H<520?'landscape':a>=1.12?'desktop':W>=600||a>.8?'tablet':'phone';[cw,ch]=ROOM.canvas[fr];const s=getComputedStyle($('header')),top=$('header').offsetTop,cap=$('#cap');
+ W=innerWidth;H=innerHeight;const a=W/H,was=fr;fr=a>1.5&&H<520?'landscape':a>=1.12?'desktop':W>=600||a>.8?'tablet':'phone';[cw,ch]=ROOM.canvas[fr];const top=0,bar=$('#bar .row'),cap=$('#cap');bt=bar?Math.ceil(bar.getBoundingClientRect().bottom)+1:0;   /* bt: the foot of the bar */
  const z=parseFloat(getComputedStyle(root).fontSize)/16,lg=z>1.25;root.classList.toggle('large',lg);const slid=fr==='phone';root.classList.toggle('sliding',slid);root.classList.toggle('flat',fr==='landscape');pad=0;cap.style.cssText='';$('#acts').style.cssText='';
- if(slid){capH=Math.max((134+(window.NAVUP||0))*(lg?z*1.25:1),H*.17);sc=Math.min(W/1080,(H-top-44-capH)/1490);pad=Math.max(0,(W-1080*sc)/2);ox=pad;const free=H-capH-1490*sc;oy=Math.max(top+30,free*.4);stops=STOPS.map(x=>ROOM.view.phone.stops[x[0]]*sc)}
+ if(slid){capH=Math.max((134+(window.NAVUP||0))*(lg?z*1.25:1),H*.17);sc=Math.min(W/1080,(H-Math.max(44,bt+6)-capH)/1490);pad=Math.max(0,(W-1080*sc)/2);ox=pad;const free=H-capH-1490*sc;oy=Math.max(bt?bt+6:30,free*.4);stops=STOPS.map(x=>ROOM.view.phone.stops[x[0]]*sc)}
  else if(lg){capH=Math.min(H*.5,(H<520?85:115)*z);sc=Math.min(W/cw,(H-capH)/ch);ox=(W-cw*sc)/2;oy=0}
  else if(fr==='tablet'){sc=Math.min(W/cw,(H-top)/ch);ox=(W-cw*sc)/2;oy=Math.max(top*.5,(H-ch*sc)/3);cap.style.left=Math.max(20,ox+60*sc)+'px';cap.style.width=Math.min(W-40,1700*sc)+'px';cap.style.bottom=Math.max(20,H-oy-2700*sc)+'px'}
  else if(fr==='landscape'){sc=Math.min(W/cw,H/ch);ox=(W-cw*sc)/2;oy=(H-ch*sc)/2;cap.style.left=ox+150*sc+'px';cap.style.width=600*sc+'px';$('#acts').style.left=ox+1800*sc-(ox+150*sc)+'px'}
  else{sc=Math.min(W/cw,H/ch);const wide=W-cw*sc;ox=wide/2;oy=(H-ch*sc)/3;const l=20;cap.style.width=Math.max(180,ox+980*sc-l)+'px'}
+ /* where the whole room is in view: nothing but the lamp's cord stands behind the bar. If something would, the room steps down, and gets smaller only if it has to */
+ if(!slid&&bt){const b=$('#bar').getBoundingClientRect();let k=1e9;for(const p of ALL){if(!box(p)||p.id==='lamp'||p.id==='cord')continue;let r=inkRect(p);if(p.hit&&p.hit.length>2){const[X,Y,u]=org(p),xs=p.hit.map(q=>q[0]),ys=p.hit.map(q=>q[1]),x=Math.min(...xs),y=Math.min(...ys);r=[X+x*u,Y+y*u,(Math.max(...xs)-x)*u,0]}if(r[0]<b.right+10&&r[0]+r[2]>b.left-10)k=Math.min(k,r[1])}const d=Math.ceil(bt+12-k);if(d>0){oy+=d;if(oy+ch*sc>H){const c=(k-(oy-d))/sc;sc=Math.min(sc,(H-bt-12)/(ch-c));oy=bt+12-c*sc;ox=(W-cw*sc)/2;if(fr==='landscape'&&!lg){cap.style.left=ox+150*sc+'px';cap.style.width=600*sc+'px';$('#acts').style.left=1650*sc+'px'}}}}
  const ww=slid?cw*sc+2*pad:W;world.style.width=ww+'px';[...world.querySelectorAll('i')].forEach((e,i)=>{e.style.display=slid?'':'none';e.style.left=stops[i]+'px';e.style.width=W+'px'});
  pr.size(ww,H,fr==='desktop'?6e6:4e6);grain=clamp(Math.min(W,H*1.6)/1500,.62,1.15);
  Z=ALL.filter(box).sort((a,b)=>box(a).depth-box(b).depth);
  for(const p of P){const b=p.btn;b.hidden=!box(p);if(b.hidden)continue;const t=target(p);b.style.cssText=`left:${t[0]}px;top:${t[1]}px;width:${t[2]}px;height:${t[3]}px;z-index:${box(p).depth}`}
  if(slid){if(was!=='phone')at=1;slide.style.scrollSnapType='none';slide.scrollLeft=stops[at];requestAnimationFrame(()=>{slide.scrollLeft=stops[at];slide.style.scrollSnapType=''})}else slide.scrollLeft=0;
- navText();redo();requestAnimationFrame(()=>setTimeout(fill));dispatchEvent(new Event('room:layout'))}
+ redo();requestAnimationFrame(()=>setTimeout(fill));dispatchEvent(new Event('room:layout'))}
 const target=p=>{const t=(p.tt||{})[fr];let r=t?[ox+t[0]*sc,oy+t[1]*sc,(t[2]-t[0])*sc,(t[3]-t[1])*sc]:inkRect(p);const w=Math.max(44,r[2]),h=Math.max(44,r[3]);r=[r[0]-(w-r[2])/2,r[1]-(h-r[3])/2,w,h];if(r[1]<0){r[3]+=r[1];r[1]=0}return r};
 function hit(x,y){let best=null,bd=1e9;for(const p of Z){if(p.mute||!p.with)continue;const r=target(p);if(x<r[0]||y<r[1]||x>r[0]+r[2]||y>r[1]+r[3])continue;const d=Math.hypot((x-r[0]-r[2]/2)/r[2],(y-r[1]-r[3]/2)/r[3]);if(d<bd){bd=d;best=p}}if(best)return best;
  for(let i=Z.length-1;i>=0;i--){const p=Z[i];if(p.mute||p.with)continue;const[X,Y,k]=org(p),u=(x-X)/k,v=(y-Y)/k,h=p.hit;let c=false;for(let a=0,z=h.length-1;a<h.length;z=a++){const[x1,y1]=h[a],[x2,y2]=h[z];if((y1>v)!==(y2>v)&&u<(x2-x1)*(v-y1)/(y2-y1)+x1)c=!c}if(c)return p}return null}
@@ -157,10 +159,11 @@ const every=()=>P.every(p=>on(p)||p.id==='menu'||!box(p));let done=false;
 function settled(){const e=every()&&P.every(p=>!p.dir);if(e&&!done){done=true;said='end';words()}else if(!every())done=false}
 /* words: one place, one sentence, what you can do next */
 const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;return b}, link=t=>{const a=document.createElement('a');a.className='b';a.href=LIST;a.textContent=t;return a};
-function words(){const s=$('#say'),a=$('#acts');a.textContent='';delete s.dataset.n;
+const LINE=/[?&]closer=line\b/.test(location.search);
+function words(){const s=$('#say'),a=$('#acts');a.textContent='';delete s.dataset.n;s.classList.remove('lk');s.onclick=null;
  if(said==='end'){s.textContent='The whole room has turned.';a.append(btn('See the table',openEnd));return}
  if(!said){s.textContent=first?(coarse?'Touch anything in the room.':'Click anything in the room.'):'';return}
- const l=line(said);s.textContent=l[0]||NAME[said.id]+'.';if(!l[0])s.dataset.n=1;if(l[1])a.append(link(l[1]));const p=said;const c=btn('Look closer',()=>openNear(p));c.addEventListener('pointerdown',()=>large(p.pic||p.id));a.append(c)}
+ const l=line(said);s.textContent=l[0]||NAME[said.id]+'.';if(!l[0])s.dataset.n=1;if(l[1])a.append(link(l[1]));const p=said;const c=btn('Closer',()=>openNear(p));c.setAttribute('aria-label','Look closer, '+NAME[p.id]);c.addEventListener('pointerdown',()=>large(p.pic||p.id));a.append(c);if(LINE&&l[0]){s.classList.add('lk');s.onclick=()=>openNear(p);c.classList.add('quiet')}}
 
 /* ---------------------------------------------------------------- the pointer: with a mouse, what is under it is only marked as live. A click turns it, as a tap does. Nothing turns because the pointer is near */
 /* the mark. a: the thing prints a little heavier, the same press the ink makes while a strip is on its way. b: one thin ink line round the thing, its own outline standing a little off it, drawn on a sheet of its own above the print */
@@ -181,13 +184,7 @@ addEventListener('resize',()=>{hot=used=null;root.classList.remove('hot');for(co
 world.addEventListener('click',e=>{const b=e.target.closest('#keys button');let p=null;if(b){const r=b.getBoundingClientRect(),mid=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<1.5;if(!e.detail||mid)p=b.p}if(!p)p=hit(e.clientX+slide.scrollLeft,e.clientY);if(p)touch(p);else if(said&&said!=='end'){said=null;words()}});
 
 /* ---------------------------------------------------------------- phone: slide the room, three resting places */
-function navText(){const[l,r]=$('#nav').children;l.hidden=at===0;r.hidden=at===2;l.lastElementChild.textContent=at>0?STOPS[at-1][1]:'';r.firstElementChild.textContent=at<2?STOPS[at+1][1]:''}
-/* our own arrows, two drawings. Under a finger or a pointer the tail loops over, as the lamp cord does, and it straightens again after the slide */
-document.querySelectorAll('#nav button').forEach((b,i)=>{const D=window.ARROWS[i?'right':'left'],q=b.querySelector('path'),n=D.length-1;let v=0,to=0,r=0,l=0,t=0;const draw=()=>q.setAttribute('d',D[Math.round(io(v)*n)]);
- const run=now=>{r=0;v=clamp(v+Math.sign(to-v)*clamp((now-l)/1000,0,.05)/(to?.3:.45));l=now;draw();if(v!==to)r=requestAnimationFrame(run)},go=x=>{clearTimeout(t);if(still||!n)return;to=x;if(!r&&v!==to){l=performance.now();r=requestAnimationFrame(run)}},rest=ms=>{clearTimeout(t);t=setTimeout(()=>go(b.matches(':hover')&&!coarse?1:0),ms)};
- draw();b.addEventListener('pointerdown',()=>go(1));b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(1)});b.addEventListener('pointerleave',()=>rest(120));b.addEventListener('pointercancel',()=>rest(0));b.addEventListener('click',()=>{go(1);rest(900)})});
-slide.addEventListener('scroll',()=>{if(fr!=='phone')return;const n=stops.reduce((b,s,i)=>Math.abs(s-slide.scrollLeft)<Math.abs(stops[b]-slide.scrollLeft)?i:b,0);if(n!==at){at=n;navText()}},{passive:true});
-$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=clamp(at+ +b.dataset.d,0,2);slide.scrollTo({left:stops[n],behavior:still?'auto':'smooth'});setTimeout(()=>{if(b.hidden)$(`#nav [data-d="${-b.dataset.d}"]`).focus()},700)};
+slide.addEventListener('scroll',()=>{if(fr!=='phone')return;const n=stops.reduce((b,s,i)=>Math.abs(s-slide.scrollLeft)<Math.abs(stops[b]-slide.scrollLeft)?i:b,0);if(n!==at)at=n},{passive:true});
 
 /* ---------------------------------------------------------------- close to one thing: a dialog with its own small canvas */
 const show={p:null,e:0,to:0,own:false};let np=null,from=null,goal=null,pushed=false;const got={};
@@ -199,7 +196,7 @@ function fitStage(f,most){const r=stage.getBoundingClientRect(),b=f.box,w=b[2]-b
 /* the bell needs room for its whole swing */
 const fitNear=p=>fitStage(p.id==='bell'?{box:[-28,-76,214,298]}:p.f,3.2);
 function openNear(p){show.p=p;show.own=false;show.big=null;show.e=0;show.to=1;nearText();open('one');const o=org(p);from=[o[0]-slide.scrollLeft,o[1],o[2]];goal=fitNear(p);np.warm(parts(p).map(o=>o.im));large(p.pic||p.id).then(g=>{if(g&&show.p===p){show.big=g;show.dirty=true;wake()}});show.dirty=true;$('#nx').focus();wake()}
-function nearText(){const p=show.p,l=line(p);nt.style.cssText='';nt.innerHTML='<p id="nh"></p><div></div>';nt.firstChild.textContent=l[0]||NAME[p.id]+'.';nt.firstChild.classList.toggle('nm',!l[0]);const d=nt.lastChild;if(l[1])d.append(link(l[1]));const b=btn('',()=>{turn(p,!on(p));save();label()}),label=()=>b.textContent=on(p)?'Turn it back':'Turn it';label();d.append(b)}
+function nearText(){const p=show.p,l=line(p);nt.style.cssText='';nt.innerHTML='<p id="nh"></p><div></div>';nt.firstChild.textContent=l[0]||NAME[p.id]+'.';nt.firstChild.classList.toggle('nm',!l[0]);const d=nt.lastChild;if(l[1])d.append(link(l[1]));const b=btn('',()=>{turn(p,!on(p));save();label()}),label=()=>b.textContent=on(p)?'Turn it back':'Turn it';label();b.classList.add('quiet');d.append(b)}   /* touching the drawing turns it, so the words for that are for a keyboard and a screen reader */
 /* the menu opens as a sheet, and the sheet turns too */
 function openMenu(){const p=by.menu;turn(p,true);said=p;words();$('#acts').textContent='';$('#acts').append(btn('Open the menu',openMenu));
  const s={id:'sheet',sweep:0,seed:5,t:0,dir:1,h:0,ht:0};show.p=s;show.own=true;show.big=null;show.e=0;show.to=1;show.dirty=true;
@@ -236,7 +233,7 @@ if(every())done=true;
  ready=true;words();layout();root.dataset.ready=1;
  /* said once, quietly: the bell lifts by itself, if it is in view and nobody has touched anything yet */
  setTimeout(()=>{if(first&&!still&&!near.open&&by.bell&&fr!=='phone'){by.bell.m=.001;wake()}},1400)})();
-window.room={P,by,touch,turn,hit,openNear,openMenu,openEnd,shut,target,slide,geo:()=>({W,H,sc,ox,oy,pad,stops,at,fr,capH}),state:()=>({fr,sc,at,busy:!!raf,frames:pr.frames,flat:pr.flat,turned:turned().map(p=>p.id),waiting:Z.filter(few).map(p=>p.id),open:near.open}),cost:()=>{const c=cost.slice().sort((a,b)=>a-b);cost=[];return{n:c.length,mid:c[c.length>>1],worst:c[c.length-1]}},freeze:q=>{P.forEach(p=>{p.t=q;p.dir=0;p.h=p.ht=0;if(p.id==='clock')p.m=p.mt=q});redo()}};
+window.room={P,by,touch,turn,hit,openNear,openMenu,openEnd,shut,target,slide,geo:()=>({W,H,sc,ox,oy,pad,stops,at,fr,capH,bt}),state:()=>({fr,sc,at,busy:!!raf,frames:pr.frames,flat:pr.flat,turned:turned().map(p=>p.id),waiting:Z.filter(few).map(p=>p.id),open:near.open}),cost:()=>{const c=cost.slice().sort((a,b)=>a-b);cost=[];return{n:c.length,mid:c[c.length>>1],worst:c[c.length-1]}},freeze:q=>{P.forEach(p=>{p.t=q;p.dir=0;p.h=p.ht=0;if(p.id==='clock')p.m=p.mt=q});redo()}};
 })();
 
 /* a ring round what has focus is for the keyboard only */
