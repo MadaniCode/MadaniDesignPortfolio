@@ -516,28 +516,31 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
 .g3 .s,.g3 .ln{display:block;position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 2100%;background-position:0 0;pointer-events:none}
 .g3 .ln{inset:auto;left:0;top:calc(var(--y)*1%);width:100%;aspect-ratio:var(--a);background-size:100% 100%}
 .g3 .hv .s{filter:url(#mk-a)}
-.g3 figcaption{font:400 15px/1.3 var(--sans);margin-top:8px;text-wrap:balance}
+.g3 figcaption{font:400 15px/1.3 var(--sans);margin-top:12px;text-wrap:balance}
 @media(min-width:901px){.g3 .pic{width:calc((100% - 4*var(--g))/5*2 + var(--g))}}
 /* the grid check (28 Dec): on a tablet the candles and their table line take two whole columns of the four, as they take two of five on a wide screen (they were 480 wide, ending between columns) */
 @media(min-width:601px) and (max-width:900px){.g3 .pic{width:calc((100% - var(--g))/2)}}
 </style><style id="type2">
 /* TYPE2 A, "Journal" (28 Dec). Sizes, leading, measure and placement only.
-   Three sizes and the wordmark. Statement: Times 24/30 on a phone and tablet, 32/40 above 900 wide. Body: Times 16/22, 18/24. Label: sans 12/16. */
-:root{--ts:24px;--tsl:30px;--tb:16px;--tbl:22px;--tl:12px;--tll:16px}
-@media(min-width:901px){:root{--ts:32px;--tsl:40px;--tb:18px;--tbl:24px}}
-/* the bar: labels. The box, the C and the 44 for a thumb stay */
-.nav button,.nav a{font-size:var(--tl);letter-spacing:.01em}
-.nav .panel a{font:400 24px/30px var(--serif);letter-spacing:-.012em;padding:7px 0}
+   Round two (28 Dec 10:25), built round two sizes that stay as live: the bar's sans 15 and the Index list's Times 26.
+   Times: 16 (26 / 1.6), 26, 40 (26 x 1.6, rounded down). Sans: 12 (15 / 1.25), 15.
+   Opening sentence, centred: 26/32.5 on a phone and tablet, 40/50 above 900 wide. Guest list: 26/32.5 everywhere, the Index list's size. Body: 16/22 (18/24 above 900, by eye). Label: sans 12/16.
+   The line on black is not touched: it is live's (32/36.5, 63.4/72.2), one of the three big moments with the film and the wordmark in the foot. */
+:root{--to:26px;--tol:32.5px;--ts:26px;--tsl:32.5px;--tb:16px;--tbl:22px;--tl:12px;--tll:16px}
+@media(min-width:901px){:root{--to:40px;--tol:50px;--tb:18px;--tbl:24px}}
+/* the bar and its Index list are live's, untouched (his word, 28 Dec 10:24). They are the two anchors of this scale: sans 15 and Times 26 */
 /* statements */
-.big,#lay .big{font-size:var(--ts);line-height:var(--tsl);letter-spacing:-.012em}
-#intro .big{line-height:var(--tsl)}
-.names,#guests .names{font-size:var(--ts);line-height:var(--tsl);letter-spacing:-.012em}
+#intro .big,.first .big{font-size:var(--to);line-height:var(--tol);letter-spacing:-.016em;text-align:center;text-wrap:balance;padding:0;margin-inline:auto;max-width:calc(100% - 2*var(--m))}
+/* the guests: one to a line, the list he liked, at a size that is not a footnote */
+.names,#guests .names{display:block;font-size:var(--ts);line-height:var(--tsl);letter-spacing:-.012em}
+.names li:not(:last-child) .gname::after{content:none}
 .gname{position:relative}.gname::before{content:'';position:absolute;inset:-7px 0}
 /* labels and captions */
 .title{font:400 var(--tl)/var(--tll) var(--sans)!important;letter-spacing:.01em!important}
 .note,.wide figcaption,.g3 figcaption,.faces figcaption,.prof,.prof .num,.prof .prole,.btn,.go,.acts,.done .again,.foot.f4 .sm{font-size:var(--tl);line-height:var(--tll);letter-spacing:.01em}
 #pause{font-size:var(--tl);letter-spacing:.01em}
 .when{font:400 var(--tl)/var(--tll) var(--sans);letter-spacing:.01em}
+.g3 figcaption{margin-top:12px}
 /* body */
 .say,.sum{font-size:var(--tb)!important;line-height:var(--tbl)!important}
 .say p+p{margin-top:12px!important}
@@ -557,17 +560,18 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
 @media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  #how .say,#who .pair,.right,#list .say{grid-column:1/4}}
 /* tablet: statements three of four, body two of four */
-@media(min-width:601px) and (max-width:900px){.big{padding:0;margin-inline:var(--m);max-width:calc((100% - 2*var(--m) - 3*var(--g))/4*3 + 2*var(--g))}.names{grid-column:1/4}
+@media(min-width:601px) and (max-width:900px){.names{grid-column:1/3;columns:2;column-gap:var(--g)}.names li{break-inside:avoid}
  #how .say,#who .pair,.right,#list .say{grid-column:1/3}}
 /* wide: five columns. Statements three of five, body two (the hosts line one), the rest paper */
-@media(min-width:901px){.big{padding:0;margin-inline:var(--m);max-width:calc((100% - 2*var(--m) - 4*var(--g))/5*3 + 2*var(--g))}
+@media(min-width:901px){#intro .big,.first .big{max-width:calc((100% - 2*var(--m) - 4*var(--g))/5*3 + 2*var(--g))}
  #guests,#who{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);padding-inline:var(--m);padding-top:clamp(28px,3.2vw,52px);align-items:baseline}
  #who{align-items:start}
  #guests>.title,#who>.title{grid-column:1;grid-row:1;padding:0;margin:0}
  #guests>.grid,#who>.grid{grid-column:2/6;grid-row:1;padding:0;grid-template-columns:repeat(4,minmax(0,1fr))}
  #guests>.spacer{grid-column:1/-1}
- #guests>.g3{grid-column:2/4;padding:0}.g3 .pic{width:100%}
- #guests .names{grid-column:1/4}#guests .prof{grid-column:4}
+ /* the candles: there is a gutter and a column of paper to their left here, so the first plain dish stands exactly on the column line and the ornate curls hang 3.6% outside */
+ #guests>.g3{grid-column:2/4;padding:0}.g3 .pic{width:107.29%;margin-left:-3.595%}
+ #guests .names{grid-column:1/3;columns:2;column-gap:var(--g)}#guests .names li{break-inside:avoid}#guests .prof{grid-column:4}
  #who .faces{grid-column:1/3}#who .pair{grid-column:3/4;margin-bottom:24px}
  #list .say,#how>.grid:nth-of-type(1) .say{max-width:calc((100% - 3*var(--g))/4*2 + 1*var(--g))}
  #how .seat{grid-column:2/4}.right{grid-column:4/5}}
@@ -636,7 +640,7 @@ requestAnimationFrame(f);})();}
   </div>
   <div class="spacer"></div>
   <figure class="g3 g3c" id="g3" data-said="" data-img="img/">
-   <div class="pic" style="--ar:1086/560"><button type="button" data-t="0" aria-pressed="false" aria-label="A candle on a wide dish, not lit yet. Turn it" style="--x:-0.41;--y:11.96;--w:21.82;--a:237/462"><i class="s"></i></button><button type="button" data-t="1" aria-pressed="false" aria-label="A candle in a chamber stick, not lit yet. Turn it" style="--x:23.19;--y:31.61;--w:20.53;--a:223/350"><i class="s"></i></button><button type="button" data-t="2" aria-pressed="false" aria-label="A candle on a tall slim stick, not lit yet. Turn it" style="--x:45.21;--y:1.07;--w:18.23;--a:198/516"><i class="s"></i></button><button type="button" data-t="3" aria-pressed="false" aria-label="A candle on a short stick with a drip pan, not lit yet. Turn it" style="--x:60.94;--y:32.68;--w:18.88;--a:205/335"><i class="s"></i></button><button type="button" data-t="4" aria-pressed="false" aria-label="A candle on a stepped stick, not lit yet. Turn it" style="--x:80.47;--y:18.39;--w:19.98;--a:217/422"><i class="s"></i></button><i class="ln" style="--y:90.51;--a:1086/42" aria-hidden="true"></i></div>
+   <div class="pic" style="--ar:1074.4/520"><button type="button" data-t="0" aria-pressed="false" aria-label="A candle on a wide dish, not lit yet. Turn it" style="--x:-0.93;--y:12.88;--w:22.06;--a:237/462"><i class="s"></i></button><button type="button" data-t="1" aria-pressed="false" aria-label="A candle in a chamber stick, not lit yet. Turn it" style="--x:22.93;--y:34.04;--w:20.76;--a:223/350"><i class="s"></i></button><button type="button" data-t="2" aria-pressed="false" aria-label="A candle on a tall slim stick, not lit yet. Turn it" style="--x:45.19;--y:1.15;--w:18.43;--a:198/516"><i class="s"></i></button><button type="button" data-t="3" aria-pressed="false" aria-label="A candle on a short stick with a drip pan, not lit yet. Turn it" style="--x:61.09;--y:35.19;--w:19.08;--a:205/335"><i class="s"></i></button><button type="button" data-t="4" aria-pressed="false" aria-label="A candle on a stepped stick, not lit yet. Turn it" style="--x:80.83;--y:19.8;--w:20.2;--a:217/422"><i class="s"></i></button></div>
    <figcaption>The table is lit as people say yes.</figcaption>
   </figure>
 </section>
