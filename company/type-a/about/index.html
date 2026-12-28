@@ -590,6 +590,33 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
  #list .say,#how>.grid:nth-of-type(1) .say{max-width:calc((100% - 3*var(--g))/4*2 + 1*var(--g))}
  #how .seat{grid-column:2/4}.right{grid-column:4/5}}
 .names{align-content:flex-start;align-self:start}
+
+/* ROUND THREE (28 Dec 10:52). One button, the Write to us one, at a size a hand can find: 44 high, the bar's sans 15, 16 of air each side, a 1px box that fills black under the pointer or the thumb. */
+.btn,.go{font:400 15px/1 var(--sans)!important;letter-spacing:0!important;min-height:44px!important;padding:0 16px!important;gap:10px;box-sizing:border-box}
+/* the foot: its links are that button too, in place of the bare words. The page you are on is the filled one. No arrow slides out of them, the address included */
+.foot.f4 nav a,.foot.f4 .em{font:400 15px/1 var(--sans);letter-spacing:0;border:1px solid var(--ink);min-height:44px;padding:0 16px;box-sizing:border-box;width:100%;background:var(--paper);color:var(--ink);transition:background .15s,color .15s}
+.foot.f4 .em{width:fit-content;align-items:center}
+@media(hover:hover){.foot.f4 nav a:hover,.foot.f4 .em:hover{background:var(--ink);color:var(--paper)}}
+.foot.f4 nav a:active,.foot.f4 .em:active,.foot.f4 nav a[aria-current]{background:var(--ink);color:var(--paper)}
+.foot.f4 nav a:focus-visible,.foot.f4 .em:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.foot.f4 .em:focus-visible>span{outline:0}
+.foot.f4 li a[aria-current]>span{text-decoration:none}
+.foot.f4 a .ic{display:none!important}
+.foot.f4 nav ul{display:grid;gap:8px}
+.foot.f4 nav{margin-top:0!important}
+.foot.f4 .sm{font:400 15px/1.45 var(--sans);letter-spacing:0;margin-top:20px;align-items:end}
+@media(max-width:900px){.foot.f4 .sm p{grid-column:1/-1}.foot.f4 .sm .em{grid-column:1/-1;margin-top:12px}}
+@media(min-width:901px){.foot.f4 .sm{margin-top:0;align-items:start}.foot.f4 .sm .em{align-self:start;width:100%}}
+/* Partners: the three lines and the button read as one block, the chair stands under the label, and the section is as tall as what is in it */
+#how>.spacer{display:none}
+#how .say p+p{margin-top:12px!important}
+.right>.sum{margin:0}
+.go2{margin-top:20px!important}
+@media(max-width:900px){#how>.grid:last-of-type{margin-top:12px;row-gap:28px}#how>.grid:last-of-type .right{order:-1}}
+@media(min-width:901px){#how{row-gap:12px;align-items:start}
+ #how>.grid:last-of-type{display:contents}
+ #how .seat{grid-column:1;grid-row:2;margin-top:28px}
+ #how .right{grid-column:2/4;grid-row:2;align-self:start}}
 </style>
 <style id="navhover">@media(hover:hover){.panel ol a{transition:opacity .15s}.panel ol:hover a,.panel ol:focus-within a{opacity:.35}.panel ol a:hover,.panel ol a:focus-visible{opacity:1}}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
