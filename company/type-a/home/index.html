@@ -579,20 +579,18 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
 
 /* ROUND THREE (28 Dec 10:52). One button, the Write to us one, at a size a hand can find: 44 high, the bar's sans 15, 16 of air each side, a 1px box that fills black under the pointer or the thumb. */
 .btn,.go{font:400 15px/1 var(--sans)!important;letter-spacing:0!important;min-height:44px!important;padding:0 16px!important;gap:10px;box-sizing:border-box}
-/* the foot: its links are that button too, in place of the bare words. The page you are on is the filled one. No arrow slides out of them, the address included */
-.foot.f4 nav a,.foot.f4 .em{font:400 15px/1 var(--sans);letter-spacing:0;border:1px solid var(--ink);min-height:44px;padding:0 16px;box-sizing:border-box;width:fit-content;background:var(--paper);color:var(--ink);transition:background .15s,color .15s}
-.foot.f4 .em{width:fit-content;align-items:center}
-@media(hover:hover){.foot.f4 nav a:hover,.foot.f4 .em:hover{background:var(--ink);color:var(--paper)}}
-.foot.f4 nav a:active,.foot.f4 .em:active,.foot.f4 nav a[aria-current]{background:var(--ink);color:var(--paper)}
-.foot.f4 nav a:focus-visible,.foot.f4 .em:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.foot.f4 .em:focus-visible>span{outline:0}
-.foot.f4 li a[aria-current]>span{text-decoration:none}
+/* the foot, round four (28 Dec 11:14): words again, not boxes, on rethought columns. The links are the Index list's Times, one to a column across the page on a wide screen and one to a line on a phone; the page you are on is underlined as it is in the Index list. No arrow slides out, the address included */
 .foot.f4 a .ic{display:none!important}
-.foot.f4 nav ul{display:grid;gap:8px}
-.foot.f4 nav{margin-top:0!important}
-.foot.f4 .sm{font:400 15px/1.45 var(--sans);letter-spacing:0;margin-top:20px;align-items:end}
-@media(max-width:900px){.foot.f4 .sm p{grid-column:1/-1}.foot.f4 .sm .em{grid-column:1/-1;margin-top:12px}}
-@media(min-width:901px){.foot.f4 .sm{margin-top:0;align-items:start}.foot.f4 .sm .em{align-self:start}}
+.foot.f4 nav a{font:400 26px/32.5px var(--serif);letter-spacing:-.012em;min-height:44px}
+.foot.f4 nav{margin-top:-6px!important}
+.foot.f4 .sm{font:400 15px/1.45 var(--sans);letter-spacing:0}
+@media(max-width:900px){.foot.f4 nav{display:block}.foot.f4 nav ul{display:block}
+ .foot.f4 .sm{margin-top:20px;align-items:end}.foot.f4 .sm p{grid-column:1/3}.foot.f4 .sm .em{grid-column:3/5;min-height:0}}
+@media(max-width:420px){.foot.f4 .sm p,.foot.f4 .sm .em{grid-column:1/-1}.foot.f4 .sm .em{margin-top:4px}}
+@media(min-width:901px){.foot.f4 nav{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g)}
+ .foot.f4 nav ul{display:contents}
+ .foot.f4 nav a{font-size:clamp(16px,1.8vw,26px);line-height:1.25;white-space:nowrap}
+ .foot.f4 .sm{grid-column:4/6;grid-row:2;align-self:end;margin:0 0 calc(var(--ww)*.0548 - 1px)}}
 /* Partners: the three lines and the button read as one block, the chair stands under the label, and the section is as tall as what is in it */
 #how>.spacer{display:none}
 #how .say p+p{margin-top:12px!important}
