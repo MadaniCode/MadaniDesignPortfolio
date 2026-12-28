@@ -479,6 +479,11 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
 .big{max-width:17em}
 .first{border-top:0!important;margin-top:0!important;padding-top:calc(var(--m) + 52px + clamp(44px,8vw,120px))!important}
 .word{aspect-ratio:900/1435;height:1.5em;margin:-.7em .1em -.3em .06em}
+.keep{white-space:nowrap}
+.loaf{position:relative;display:inline-block;width:2.95em;height:0;margin:0 -.2em;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
+.loaf i{position:absolute;left:0;bottom:-.28em;width:100%;aspect-ratio:390/168;background:url(img/loaf-word.webp?v=5db3a66a) var(--at,0 0)/300% 700% no-repeat}
+.loaf i::before{content:'';position:absolute;inset:-4px 0}
+.loaf:focus-visible i{outline:1px solid currentColor;outline-offset:3px}
 .after{margin-top:clamp(28px,4vw,60px)}
 .say a:not(.btn){text-decoration-thickness:1px}
 /* hosts: point at a name, the rest of the line softens and the face comes up */
@@ -666,7 +671,7 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
 </nav>
 <main>
 <section class="first" id="top">
-  <h1 class="big">Designers tend to eat with designers, and musicians with musicians. We want to sit them next to each other and give them dinner.</h1>
+  <h1 class="big">Good work comes from good company. So we are laying <span class="keep">one table <span class="loaf" id="loaf" role="button" tabindex="0" aria-label="A loaf of bread, turn it" aria-pressed="false"><i></i></span></span> for the right people. Designers next to musicians next to artists next to filmmakers.</h1>
 </section>
 <section id="who">
   <h2 class="title">Who</h2>
@@ -858,6 +863,13 @@ to.at=()=>[x,cur.every((v,i)=>v===tar[i])?1:0];return to;
     if(!ch.dataset.chair)chairTo(0);}
   rs.forEach(r=>r.addEventListener('click',()=>{r.setAttribute('aria-pressed',r.getAttribute('aria-pressed')!=='true');up();}));up();})();
 
+/* the loaf in the first sentence: 21 drawings, plain to plaited, in about a second. One tap turns it, the next turns it back, from wherever it is */
+(()=>{const el=document.querySelector('#loaf');if(!el)return;const im=el.firstElementChild,E=20,still=matchMedia('(prefers-reduced-motion:reduce)').matches;let at=0,to=0,raf=0,last=0;
+  const show=()=>{const n=Math.round(at);im.style.setProperty('--at',n%3*50+'% '+Math.floor(n/3)*100/6+'%');};
+  const tick=t=>{const d=last?Math.min(50,t-last):16;last=t;at=to>at?Math.min(to,at+d*.019):Math.max(to,at-d*.019);show();raf=at===to?0:requestAnimationFrame(tick);};
+  const tap=()=>{to=to?0:E;el.setAttribute('aria-pressed',!!to);if(still){at=to;show();return;}if(!raf){last=0;raf=requestAnimationFrame(tick);}};
+  el.addEventListener('click',tap);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)tap();}});})();
+
 /* the foot: one picture and the pages as words. Tap or click the picture and it turns ornate, every drawing in between, and back from wherever it is. Pointing at it turns nothing. Where the picture is marked to arrive it turns as you reach it. Where it stands inside a link, the link turns it and the next page waits, about half a second, until it has turned */
 (()=>{const foot=document.querySelector('.foot'),el=foot&&foot.querySelector('[data-turn]');if(!el)return;
   const N=+el.dataset.turn,C=+el.dataset.cols,R=Math.ceil((N+1)/C),im=el.firstElementChild,A=el.closest('a'),h=A||el,still=matchMedia('(prefers-reduced-motion: reduce)').matches,V=N<20?N/450:.039;
@@ -875,7 +887,7 @@ to.at=()=>[x,cur.every((v,i)=>v===tar[i])?1:0];return to;
     if(el.hasAttribute('data-arrive')&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.6){pin=true;go(N);}else if(!e.isIntersecting){pin=false;then=null;at=to=0;el.setAttribute('aria-pressed',false);show();}}),{threshold:[0,.6]}).observe(el);}
 })();
 /* with a mouse, pointing at a drawing only marks it as live, and a click turns it, as a tap does. a: its ink a little heavier. b: a thin line round its own shape. No blur, no colour, nothing moves. Once clicked the mark steps back so the turn is seen clean. The keyboard's place carries the same mark */
-(()=>{const MARK=({a:'a',b:'b'})[new URLSearchParams(location.search).get('mark')]||'a',T=['.word','.draw','.foot [data-turn]','#chair'],els=[...document.querySelectorAll(T.join(','))];if(!els.length)return;
+(()=>{const MARK=({a:'a',b:'b'})[new URLSearchParams(location.search).get('mark')]||'a',T=['.word','.loaf','.draw','.foot [data-turn]','#chair'],els=[...document.querySelectorAll(T.join(','))];if(!els.length)return;
   const ring=(id,src,ink)=>'<filter id="'+id+'" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">'+src+'<feMorphology in="s" operator="dilate" radius="3.6" result="o"/><feMorphology in="s" operator="dilate" radius="2.6" result="i"/><feComposite in="o" in2="i" operator="out" result="r"/><feFlood flood-color="'+ink+'"/><feComposite in2="r" operator="in" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
   const lum='<feColorMatrix type="luminanceToAlpha"/><feComponentTransfer result="s"><feFuncA type="linear" slope="3" intercept="-.6"/></feComponentTransfer>',own='<feComponentTransfer in="SourceAlpha" result="s"><feFuncA type="linear" slope="3" intercept="-.6"/></feComponentTransfer>';
   document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="mk-a" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feMorphology operator="dilate" radius=".55"/></filter>'+ring('mk-b',own,'#0a0a0a')+ring('mk-bw',own,'#f7f7f6')+ring('mk-bl',lum,'#f7f7f6')+'</defs></svg>');
