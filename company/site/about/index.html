@@ -687,7 +687,7 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
 </section>
 <section id="how">
   <h2 class="title">Partners</h2>
-  <div class="grid"><p class="lab">For companies and brands</p><div class="say"><p>We are looking for one or two companies to fund the first dinner.</p><p style="margin-top:.6em">A partner is in it from the start, in the planning, at the table, and in the print and film that come from the night.</p></div></div>
+  <div class="grid"><p class="lab">For companies and brands</p><div class="say"><p>We are looking for one or two companies to fund the first dinner.</p><p style="margin-top:.6em">A partner is in it from the start. In the planning, at the table, and in what comes out of the night.</p></div></div>
   <div class="spacer"></div>
   <div class="grid"><div class="seat"><div class="stand" id="chair" role="button" tabindex="0" aria-label="A plain chair"><img src="img/chair-still.webp?v=14bf2c93" width="528" height="827" alt=""><canvas></canvas></div></div><div class="right"><p class="sum" id="sum" aria-live="polite"></p><a class="btn go2" id="mail" href="mailto:hello@madanidesign.com?subject=Partnering%20on%20the%20first%20dinner"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Write to us</a></div></div>
 </section>
@@ -865,8 +865,8 @@ to.at=()=>[x,cur.every((v,i)=>v===tar[i])?1:0];return to;
 /* what you bring: rows, one sentence, one letter. every row picked turns the chair into another chair */
 (()=>{const rs=$$('.bring'),sum=$('#sum'),mail=$('#mail'),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
   function up(){const w=rs.filter(r=>r.getAttribute('aria-pressed')==='true').map(r=>r.dataset.w),l=list(w);
-    sum.textContent='Start with an email, we will send the full plan.';
-    mail.href='mailto:hello@madanidesign.com?subject='+encodeURIComponent('Partnering on the first dinner')+'&body='+encodeURIComponent('Hello Madani and Thrtnmo,\n\nWe would like to talk about funding the first dinner. Please send the plan.\n\n');
+    sum.textContent='Nothing is set in stone yet. We’d love to talk.';
+    mail.href='mailto:hello@madanidesign.com?subject='+encodeURIComponent('Partnering on the first dinner')+'&body='+encodeURIComponent('Hello Madani and Thrtnmo,\n\nWe would love to talk about the first dinner.\n\n');
     if(!ch.dataset.chair)chairTo(0);}
   rs.forEach(r=>r.addEventListener('click',()=>{r.setAttribute('aria-pressed',r.getAttribute('aria-pressed')!=='true');up();}));up();})();
 
