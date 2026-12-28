@@ -32,7 +32,10 @@
 @media (forced-colors:active){.ms{border:1px solid CanvasText}}
 
 /* ---- hints. A tag by the thing under the pointer, in the button's box but smaller and not for pressing */
-.tg{position:absolute;z-index:3;left:0;top:0;height:32px;padding:0 10px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:400 15px/1 var(--sans);letter-spacing:0;display:flex;align-items:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .16s}
+.tg{position:absolute;z-index:3;left:0;top:0;height:26px;padding:0 9px;background:var(--ink);color:var(--paper);font:400 12px/1 var(--sans);letter-spacing:.01em;display:flex;align-items:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .16s}
+.tg::after{content:'';position:absolute;left:var(--px,50%);top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.tg.sr::after{left:0;top:50%;margin:-6px 0 0 -6px;border:6px solid transparent;border-right-color:var(--ink);border-left:0}
+.tg.sl::after{left:100%;top:50%;margin:-6px 0 0 0;border:6px solid transparent;border-left-color:var(--ink);border-right:0}
 .tg.on{opacity:1}
 #sug{position:absolute;z-index:2;right:calc(var(--m) + var(--sr));bottom:calc(14px + var(--sb));opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 #sug.on{opacity:1;visibility:visible;transition:opacity .3s}

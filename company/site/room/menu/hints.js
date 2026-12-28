@@ -9,6 +9,8 @@ const Q=location.search, M=(/[?&]hints=(a|b|c|off)\b/.exec(Q)||[])[1]||'c';if(M=
 const ACT={door:'Turn the door',rail:'Turn the coats',clock:'Set the clock',plant:'Turn the plant',bookshelf:'Turn the shelves',sideboard:'Turn the sideboard',bell:'Ring the bell',vase:'Turn the vase',rug:'Turn the rug',
  chair_board:'Turn the chair',chair_ladder:'Turn the chair',chair_spindle:'Turn the chair',table:'Turn the table',stool:'Turn the stool',jug:'Turn the jug',candle:'Turn the candle',menu:'Open the menu',plate_a:'Turn the plate',loaf:'Turn the bread',glass_a:'Turn the glass',lamp:'Turn the lamp'};
 const BACK='Turn it back', TRY='Try ';
+/* not everything needs a tag (his word, 28 Dec): five things carry one, the ones that do more than turn or that a visitor should not miss */
+const TAGGED=new Set(['menu','bell','clock','door','chair_ladder']);
 const THE={bell:'the bell',menu:'the menu',clock:'the clock',lamp:'the lamp',candle:'the candle',door:'the door',jug:'the jug',bookshelf:'the shelves',chair_board:'a chair',plant:'the plant',vase:'the vase',rail:'the coats',loaf:'the bread',rug:'the rug',
  sideboard:'the sideboard',table:'the table',stool:'the stool',glass_a:'the glass',plate_a:'the plate',chair_ladder:'a chair',chair_spindle:'a chair'};   /* in the order they are suggested */
 const $=s=>document.querySelector(s), root=document.documentElement, RM=matchMedia('(prefers-reduced-motion:reduce)'), still=()=>RM.matches, main=$('#room'), world=$('#world');
@@ -22,17 +24,16 @@ const over=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Mat
 /* ---------------------------------------------------------------- a: the tag */
 let tag=null,cur=null,wait=0,gone=0,hot=null,used=null;
 const label=p=>p.id==='menu'||p.id==='bell'?ACT[p.id]:on(p)?BACK:ACT[p.id]||'Turn it';
-function put(p){tag.textContent=label(p);const w=tag.offsetWidth,h=tag.offsetHeight,r=rect(p),m=R.W<=900?14:20,g=8,nav=$('#bar').getBoundingClientRect(),cap=$('#cap').getBoundingClientRect(),sug=$('#sug.on'),
-  top=Math.max(m,nav.bottom+g),foot=R.H-(R.fr==='phone'?88:m),others=room.P.filter(q=>q!==p&&box(q)).map(rect);
- /* beside it first, at its head; then above or below. Never on the thing, the bar, or off the page's margins; as little as it can on anything else */
- const C=[[r.r+g,r.t],[r.l-g-w,r.t],[r.r+g,r.b-h],[r.l-g-w,r.b-h],[r.l,r.t-g-h],[r.r-w,r.t-g-h],[r.l,r.b+g],[r.r-w,r.b+g]];let best=null,bs=1e12;
- C.forEach(([x,y],i)=>{if(i<4)y=Math.min(Math.max(y,top),foot-h);else x=Math.min(Math.max(x,m),R.W-m-w);const b={l:x,t:y,r:x+w,b:y+h};if(b.l<m-.5||b.r>R.W-m+.5||b.t<top-.5||b.b>foot+.5||over(b,r)>0)return;
-  const navr={l:nav.left-g,t:nav.top,r:nav.right+g,b:nav.bottom+g};if(over(b,navr)>0)return;
-  let s=i*60+others.reduce((n,o)=>n+over(b,o),0)+over(b,{l:cap.left,t:cap.top,r:cap.right,b:cap.bottom})*4;if(sug){const q=sug.getBoundingClientRect();s+=over(b,{l:q.left,t:q.top,r:q.right,b:q.bottom})*8}
-  if(s<bs){bs=s;best=b}});
- if(!best){const x=Math.min(Math.max(r.l,m),R.W-m-w),y=Math.min(Math.max(r.t-g-h,top),foot-h);best={l:x,t:y}}
- tag.style.transform=`translate(${Math.round(best.l)}px,${Math.round(best.t)}px)`}
-function show(p,ms){clearTimeout(wait);clearTimeout(gone);if(!p||!box(p)){cur=null;tag.classList.remove('on');return}cur=p;put(p);tag.classList.add('on');if(ms)gone=setTimeout(()=>show(null),ms)}
+function put(p){tag.textContent=label(p);const w=tag.offsetWidth,h=tag.offsetHeight,r=rect(p),m=R.W<=900?14:20,g=6,tip=6,nav=$('#bar').getBoundingClientRect(),
+  top=Math.max(m,nav.bottom+8),cx=(r.l+r.r)/2,x=Math.min(Math.max(cx-w/2,m),R.W-m-w);
+ /* 28 Dec 11:52: a callout, not a button. It sits centred over the thing with a small point at its foot aimed at the thing's middle; under the thing, point up, only when the bar is in the way */
+ let y=r.t-g-tip-h,X=x,side='';
+ if(y<top){                                   /* a tall thing whose head is under the bar (clock, door, lamp): the tag stands beside it, a third of the way down, pointing sideways */
+  y=Math.min(Math.max(r.t+Math.min((r.b-r.t)*.3,70),top),R.H-m-h);
+  if(r.r+g+tip+w<=R.W-m){X=r.r+g+tip;side='sr'}else{X=r.l-g-tip-w;side='sl'}}
+ tag.classList.toggle('sr',side==='sr');tag.classList.toggle('sl',side==='sl');tag.style.setProperty('--px',Math.round(Math.min(Math.max(cx-X,10),w-10))+'px');
+ tag.style.transform=`translate(${Math.round(X)}px,${Math.round(y)}px)`}
+function show(p,ms){clearTimeout(wait);clearTimeout(gone);if(!p||!box(p)||!TAGGED.has(p.id)){cur=null;tag.classList.remove('on');return}cur=p;put(p);tag.classList.add('on');if(ms)gone=setTimeout(()=>show(null),ms)}
 function tags(){tag=document.createElement('div');tag.className='tg';tag.setAttribute('aria-hidden','true');main.append(tag);
  world.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const h=room.hit(e.clientX+room.slide.scrollLeft,e.clientY);if(h===hot)return;hot=h;used=null;clearTimeout(wait);if(!h){show(null);return}if(cur)show(h);else wait=setTimeout(()=>show(h),140)});
  world.addEventListener('pointerleave',()=>{hot=used=null;clearTimeout(wait);show(null)});
