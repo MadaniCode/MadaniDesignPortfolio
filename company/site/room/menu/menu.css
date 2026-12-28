@@ -1,0 +1,41 @@
+/* The menu, picked up off the table (menu.js), and the room's hints (hints.js).
+   One button on the whole site: a 1px ink box, 44 high, the sans at 15, 16 at the sides, as wide as its words. It fills with ink under a pointer or a press. */
+.bx{font:400 15px/1 var(--sans);letter-spacing:0;height:44px;min-height:44px;min-width:0;padding:0 16px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;cursor:pointer}
+@media (hover:hover){.bx:hover{background:var(--ink);color:var(--paper)}}
+.bx:active{background:var(--ink);color:var(--paper)}
+
+/* ---- the menu. The room steps back, the sheet comes up from the table and stands facing you */
+.mopen #room{opacity:var(--back,.12)}
+@media (max-width:600px){.mopen #room{opacity:0}}   /* on a phone the sheet takes the whole screen, so the room goes right out */
+#mn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#mn .mi{position:absolute;top:calc(var(--bm) + var(--st));right:calc(var(--bm) + var(--sr));bottom:calc(var(--bm) + var(--sb));left:calc(var(--bm) + var(--sl))}
+#mn.long .mi{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#mn.long .mi::-webkit-scrollbar{display:none}
+.ms{position:absolute;left:0;top:0;transform-origin:50% 50%;cursor:pointer;touch-action:none;background-color:#131212;color:#f6f6f4;box-shadow:0 10px 22px -13px rgba(43,38,40,.6);outline:0}
+#mn.long .ms{touch-action:pan-y}
+.ms.mv{will-change:transform}
+.mf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:var(--serif);padding:calc(var(--u)*8) calc(var(--u)*8) calc(var(--u)*6.5)}
+.mf[hidden]{display:none}
+.mf img{display:block;flex:1 1 0;min-height:0;width:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.mf ol{list-style:none;margin:calc(var(--u)*7) 0 0;padding:0;flex:none;width:100%}
+.mf li+li{margin-top:calc(var(--u)*5.4)}
+.mf h3{margin:0;font:400 calc(var(--u)*6.2)/1.1 var(--serif);letter-spacing:-.005em}
+.mf li p{margin:calc(var(--u)*1.3) 0 0;font-size:max(15px,calc(var(--u)*4.4));line-height:1.28;text-wrap:balance}
+.mf .ft{flex:none;margin:calc(var(--u)*7.5) 0 0;font:400 max(11px,calc(var(--u)*3.25))/1.2 var(--sans);white-space:nowrap}
+.tight .mf{padding-top:calc(var(--u)*6);padding-bottom:calc(var(--u)*5)}
+.tight .mf ol{margin-top:calc(var(--u)*4)}.tight .mf li+li{margin-top:calc(var(--u)*3.4)}.tight .mf li p{line-height:1.2;margin-top:calc(var(--u)*.8)}.tight .mf .ft{margin-top:calc(var(--u)*4.5)}
+.mfb{justify-content:center}
+.mfb img{flex:none;width:calc(var(--u)*66);height:auto}
+.mfb p{margin:calc(var(--u)*7) 0 0;font-size:calc(var(--u)*5.4);line-height:1.22}
+.mb{position:absolute;display:flex;gap:8px}
+@media (prefers-reduced-motion:reduce){.mopen #room{transition:none}}
+@media (forced-colors:active){.ms{border:1px solid CanvasText}}
+
+/* ---- hints. A tag by the thing under the pointer, in the button's box but smaller and not for pressing */
+.tg{position:absolute;z-index:3;left:0;top:0;height:32px;padding:0 10px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:400 15px/1 var(--sans);letter-spacing:0;display:flex;align-items:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .16s}
+.tg.on{opacity:1}
+#sug{position:absolute;z-index:2;right:calc(var(--m) + var(--sr));bottom:calc(14px + var(--sb));opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+#sug.on{opacity:1;visibility:visible;transition:opacity .3s}
+.nx.sliding #sug{bottom:calc(84px + var(--sb))}
+.over #sug,.mopen #sug,.over .tg,.mopen .tg{display:none}
+@media (prefers-reduced-motion:reduce){.tg,#sug,#sug.on{transition:none}}

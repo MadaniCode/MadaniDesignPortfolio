@@ -153,7 +153,7 @@ function tick(now){raf=0;const dt=clamp((now-last)/1000,.001,.05);last=now;let b
 const on=p=>p.dir?p.dir>0:p.t>=1, turned=()=>P.filter(on), save=()=>store.set(turned().filter(p=>p.id!=='menu').map(p=>p.id));
 function turn(p,to){p.t=paceOf(p).of(far(p));p.h=p.ht=0;p.dir=to?1:-1;if(p.id==='clock'){if(to)clockAt=null;p.mt=to?1:0}if(p.id==='bell'&&!still)p.m=p.m>0?p.m:.001;if(p.id!=='menu')p.btn.setAttribute('aria-pressed',to);wake()}
 let first=true,said=null;
-function touch(p){first=false;if(p.id==='menu')return openMenu();const to=!on(p);turn(p,to);save();said=p;words();clearTimeout(follow.t);if(to)follow.t=setTimeout(follow,2400)}
+function touch(p){first=false;dispatchEvent(new CustomEvent('room:touch',{detail:p.id}));if(p.id==='menu')return openMenu();const to=!on(p);turn(p,to);save();said=p;words();clearTimeout(follow.t);if(to)follow.t=setTimeout(follow,2400)}
 function follow(){const left=P.filter(p=>!on(p)&&p.id!=='menu'&&box(p));if(near.open||!left.length||turned().length<P.filter(box).length*ENOUGH)return;turn(left[0],true);save();follow.t=setTimeout(follow,420)}
 const every=()=>P.every(p=>on(p)||p.id==='menu'||!box(p));let done=false;
 function settled(){const e=every()&&P.every(p=>!p.dir);if(e&&!done){done=true;said='end';words()}else if(!every())done=false}
@@ -172,8 +172,8 @@ const piece0=piece;piece=function(q,p,x,y,u,big){const v=MARK==='a'&&q===pr&&!bi
 const oc=MARK==='b'?document.createElement('canvas'):null,og=oc&&oc.getContext('2d');if(oc){oc.setAttribute('aria-hidden','true');oc.style.cssText='position:absolute;left:0;top:0;pointer-events:none';cv.after(oc)}
 function lines(){const w=world.offsetWidth,d=Math.min(devicePixelRatio||1,2);if(oc.width!==Math.round(w*d)||oc.height!==Math.round(H*d)){oc.width=Math.round(w*d);oc.height=Math.round(H*d);oc.style.width=w+'px';oc.style.height=H+'px'}
  og.setTransform(d,0,0,d,0,0);og.clearRect(0,0,w,H);og.strokeStyle='rgb(43,38,40)';og.lineWidth=1.25;og.lineJoin='round';for(const p of P){if(!(p.lv>0)||!box(p)||!p.hit||p.hit.length<3)continue;const[X,Y,k]=org(p);og.globalAlpha=io(p.lv);og.beginPath();p.hit.forEach(([x,y],i)=>og[i?'lineTo':'moveTo'](X+x*k,Y+y*k));og.closePath();og.stroke()}}
-let hot=null,used=null,kb=null,lraf=0,ll=0;
-function glow(now){lraf=0;const dt=clamp((now-ll)/1000,.001,.05);ll=now;let b=false;for(const p of P){const to=+((p===hot&&p!==used)||p===kb),v=p.lv||0;if(v===to)continue;p.lv=still?to:clamp(v+Math.sign(to-v)*dt/FADE);if(!oc)mark(p);if(p.lv!==to)b=true}if(oc)lines();else wake();if(b)lraf=requestAnimationFrame(glow)}
+let hot=null,used=null,kb=null,lraf=0,ll=0;const HL=new Set;   /* HL: things a hint is pointing at (menu/hints.js), printed heavier the same way */
+function glow(now){lraf=0;const dt=clamp((now-ll)/1000,.001,.05);ll=now;let b=false;for(const p of P){const to=+((p===hot&&p!==used)||p===kb||HL.has(p)),v=p.lv||0;if(v===to)continue;p.lv=still?to:clamp(v+Math.sign(to-v)*dt/FADE);if(!oc)mark(p);if(p.lv!==to)b=true}if(oc)lines();else wake();if(b)lraf=requestAnimationFrame(glow)}
 function light(){if(!ready)return;if(still)glow(ll=performance.now());else if(!lraf){ll=performance.now();lraf=requestAnimationFrame(glow)}}
 world.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const h=hit(e.clientX+slide.scrollLeft,e.clientY);if(h===hot)return;hot=h;used=null;root.classList.toggle('hot',!!hot);light()});
 world.addEventListener('pointerleave',()=>{hot=used=null;root.classList.remove('hot');light()});
@@ -199,11 +199,8 @@ function openNear(p){show.p=p;show.own=false;show.big=null;show.e=0;show.to=1;ne
 function nearText(){const p=show.p,l=line(p);nt.style.cssText='';nt.innerHTML='<p id="nh"></p><div></div>';nt.firstChild.textContent=l[0]||NAME[p.id]+'.';nt.firstChild.classList.toggle('nm',!l[0]);const d=nt.lastChild;if(l[1])d.append(link(l[1]));const b=btn('',()=>{turn(p,!on(p));save();label()}),label=()=>b.textContent=on(p)?'Turn it back':'Turn it';label();b.classList.add('quiet');d.append(b)}   /* touching the drawing turns it, so the words for that are for a keyboard and a screen reader */
 /* the menu opens as a sheet, and the sheet turns too */
 function openMenu(){const p=by.menu;turn(p,true);said=p;words();$('#acts').textContent='';$('#acts').append(btn('Open the menu',openMenu));
- /* 28 Dec: for now the menu on the table opens his favourite card, the laid table on one sheet, to handle in 3D. The drawn sheet below is kept for later */
- if(!/[?&]sheet=1\b/.test(location.search)){let d=$('#paper');if(d)return;d=document.createElement('div');d.id='paper';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','The menu');
-  d.style.cssText='position:fixed;inset:0;z-index:2000;background:#f7f7f6';d.innerHTML='<iframe title="The menu, to pick up and turn over" src="../menus/r3.html?card=trad&lay=4&room=1" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe><p style="position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:0;display:flex;justify-content:center;gap:28px"><button type="button" style="font:400 20px/1.3 \'Times New Roman\',Times,serif;color:#2b2628;background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer">Turn over</button><button type="button" style="font:400 20px/1.3 \'Times New Roman\',Times,serif;color:#2b2628;background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer">Close</button></p>';
-  const fr=d.querySelector('iframe'),[bt,bc]=d.querySelectorAll('button'),shut=()=>{removeEventListener('keydown',key,true);d.remove();const k=$('#acts button');if(k)k.focus()},key=e=>{if(e.key==='Escape'){e.stopPropagation();shut()}};
-  bt.onclick=()=>{try{fr.contentDocument.querySelector('#a-turn').click()}catch(_){}};bc.onclick=shut;addEventListener('keydown',key,true);document.body.append(d);bc.focus();return}
+ /* 28 Dec: the menu on the table comes up as the laid table sheet, made for this page (menu/menu.js): no frame, no other page. ?sheet=1 keeps the older drawn sheet below */
+ if(!/[?&]sheet=1\b/.test(location.search)){if(window.roomMenu)roomMenu.open();return}
  const s={id:'sheet',sweep:0,seed:5,t:0,dir:1,h:0,ht:0};show.p=s;show.own=true;show.big=null;show.e=0;show.to=1;show.dirty=true;
  nt.innerHTML=`<div style="display:block"><h2 id="nh">Company</h2><p class="d">London, March 2027</p></div><ul>${MENU.courses.map(c=>`<li>${c}</li>`).join('')}</ul><p>${MENU.line}</p>`;open('sheet');placeSheet();large('sheet').then(g=>{if(g&&show.p===s){show.big=g;show.dirty=true;wake()}});$('#nx').focus();wake()}
 function placeSheet(){const S=ROOM.sheet,r=stage.getBoundingClientRect(),u=Math.min(r.width/S.size[0],r.height/S.size[1]),x=r.left+(r.width-S.size[0]*u)/2,y=r.top+(r.height-S.size[1]*u)/2,t=S.text,rem=parseFloat(getComputedStyle(root).fontSize)/16;goal=from=[x,y,u];near.classList.remove('flat');
@@ -238,7 +235,7 @@ if(every())done=true;
  ready=true;words();layout();root.dataset.ready=1;
  /* said once, quietly: the bell lifts by itself, if it is in view and nobody has touched anything yet */
  setTimeout(()=>{if(first&&!still&&!near.open&&by.bell&&fr!=='phone'){by.bell.m=.001;wake()}},1400)})();
-window.room={P,by,touch,turn,hit,openNear,openMenu,openEnd,shut,target,slide,geo:()=>({W,H,sc,ox,oy,pad,stops,at,fr,capH,bt}),state:()=>({fr,sc,at,busy:!!raf,frames:pr.frames,flat:pr.flat,turned:turned().map(p=>p.id),waiting:Z.filter(few).map(p=>p.id),open:near.open}),cost:()=>{const c=cost.slice().sort((a,b)=>a-b);cost=[];return{n:c.length,mid:c[c.length>>1],worst:c[c.length-1]}},freeze:q=>{P.forEach(p=>{p.t=q;p.dir=0;p.h=p.ht=0;if(p.id==='clock')p.m=p.mt=q});redo()}};
+window.room={hint:(id,on)=>{const p=by[id];if(!p)return;on?HL.add(p):HL.delete(p);light()},P,by,touch,turn,hit,openNear,openMenu,openEnd,shut,target,slide,geo:()=>({W,H,sc,ox,oy,pad,stops,at,fr,capH,bt}),state:()=>({fr,sc,at,busy:!!raf,frames:pr.frames,flat:pr.flat,turned:turned().map(p=>p.id),waiting:Z.filter(few).map(p=>p.id),open:near.open}),cost:()=>{const c=cost.slice().sort((a,b)=>a-b);cost=[];return{n:c.length,mid:c[c.length>>1],worst:c[c.length-1]}},freeze:q=>{P.forEach(p=>{p.t=q;p.dir=0;p.h=p.ht=0;if(p.id==='clock')p.m=p.mt=q});redo()}};
 })();
 
 /* a ring round what has focus is for the keyboard only */
