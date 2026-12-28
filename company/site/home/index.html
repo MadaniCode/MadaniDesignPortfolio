@@ -419,6 +419,8 @@ section:has(>.title){padding-top:clamp(28px,3.2vw,52px)}
 #pause{position:relative;display:block;right:auto;bottom:auto;width:max-content;margin:0 0 0 auto;padding:9px 0 0;min-height:0;height:30px;line-height:21px;text-align:right}
 #pause::after{content:'';position:absolute;inset:-2px -14px -12px -14px}
 .film .frame canvas.gr{position:absolute;left:0;top:0;pointer-events:none}
+/* 28 Dec: on a phone the film starts under the bar, not behind it, and the first screen still ends where it did */
+@media(max-width:600px) and (orientation:portrait){.film{padding-top:calc(var(--m) + 54px)}.film .frame{height:calc(66svh - 118px)!important;min-height:300px}}
 /* thumbs */
 .nav .mark{position:relative}.nav .mark::after{content:'';position:absolute;inset:-12px -14px}
 @media (pointer:coarse){.btn,.end .fl .btn,.nav .row{min-height:44px}.nav .row>*{min-height:44px;display:inline-flex;align-items:center}.host figcaption a,.faces a{min-height:44px}}
