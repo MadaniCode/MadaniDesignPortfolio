@@ -11,7 +11,7 @@
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);overflow:hidden;overscroll-behavior:none}
 body{display:flex;flex-direction:column;height:100dvh;font-family:var(--sans);-webkit-text-size-adjust:100%}
 header{flex:none;padding:calc(env(safe-area-inset-top) + 12px) var(--m) 10px}
-body.bare header{display:none}
+body.bare header{display:none}body.inroom,body.inroom main{background:#f7f7f6}body.inroom footer,body.inroom #msg{display:none}
 nav{display:flex;gap:6px 20px;flex-wrap:wrap}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
 nav button{font:400 22px/1.15 var(--serif);color:var(--soft);padding:6px 0 3px;border-bottom:1px solid transparent}
@@ -62,6 +62,7 @@ const HOW = {
 const CDN = ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js',
              'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js'];
 const $ = s => document.querySelector(s), msg = $('#msg'), cv = $('#c'), Q = new URLSearchParams(location.search);
+const ROOM = !!Q.get('room'), RM = ROOM ? 1.3 : 1; if (ROOM) document.body.classList.add('bare', 'inroom');   /* shown inside the room: just the card, on the room's paper, standing back */
 if (Q.get('bare')) document.body.classList.add('bare');
 let THREE;
 (async () => {
@@ -72,12 +73,12 @@ let THREE;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const scene = new THREE.Scene(), BG = new THREE.Color(0xf0f0ed), DARK = new THREE.Color(0x121212); scene.background = BG.clone();
+  const scene = new THREE.Scene(), BG = new THREE.Color(ROOM ? 0xf7f7f6 : 0xf0f0ed), DARK = new THREE.Color(0x121212); scene.background = BG.clone();
   const camera = new THREE.PerspectiveCamera(32, 1, 5, 20000), hemi = new THREE.HemisphereLight(0xffffff, 0xcfcfcb, 2.0); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.3;
   { const span = 420, c = sun.shadow.camera; sun.position.set(-span * .5, span * 1.6, span * .9); c.left = -span; c.right = span; c.top = span; c.bottom = -span; c.near = 1; c.far = span * 5; c.updateProjectionMatrix(); }
   scene.add(sun, sun.target); const fill = new THREE.DirectionalLight(0xffffff, 0); scene.add(fill, fill.target);
-  const gmat = new THREE.MeshStandardMaterial({ color: 0xeeeeeb, roughness: .95 }), ground = new THREE.Mesh(new THREE.PlaneGeometry(30000, 30000), gmat); ground.rotation.x = -Math.PI / 2; ground.position.y = -.2; ground.receiveShadow = true; scene.add(ground);
+  const gmat = ROOM ? new THREE.ShadowMaterial({ color: 0x000000, opacity: .16 }) : new THREE.MeshStandardMaterial({ color: 0xeeeeeb, roughness: .95 }), ground = new THREE.Mesh(new THREE.PlaneGeometry(30000, 30000), gmat); ground.rotation.x = -Math.PI / 2; ground.position.y = -.2; ground.receiveShadow = true; scene.add(ground);
   const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   const T = i => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; t.needsUpdate = true; return t; };
   const tex = async src => T(await img(src));
@@ -153,7 +154,7 @@ let THREE;
   const BUILD = { trad: buildTrad, fold: buildFold, tear: buildTear, lamp: buildLamp, next: buildNext };
 
   const VIEW = {
-    trad() { const [w, h] = LAY[S.li].size, l = S.layT, far = S.far, d = far ? fit(w * 1.14, h * 1.12) : fit(LAY[S.li].read, 150);
+    trad() { const [w, h] = LAY[S.li].size, l = S.layT, far = S.far || ROOM, d = ROOM ? fit(w * 1.9, h * 1.6) : far ? fit(w * 1.14, h * 1.12) : fit(LAY[S.li].read, 150);
       return l ? { theta: 0, phi: .3, dist: d, tx: 0, ty: 0, tz: far ? 0 : -(top(h, d) - h / 2) } : { theta: .1, phi: 1.44, dist: d, tx: 0, ty: far ? h * .5 : top(h, d), tz: 0 }; },
     fold() { const o = S.openT, d = S.far ? (o ? fit(320, 240) : fit(170, 240)) : (o ? fit(112, 150) : fit(152, 150)); return { theta: o ? 0 : .12, phi: 1.44, dist: d, tx: S.far && o ? -74 * Math.cos(S.ffT * Math.PI) : 0, ty: S.far ? 105 : top(210, d), tz: 0 }; },
     tear() { const k = Math.min(5, S.tornT), { PH, L } = tear; return S.far ? { theta: 0, phi: .3, dist: fit(240, 400), tx: 34, ty: 0, tz: 0 } : { theta: 0, phi: .26, dist: fit(88, 120), tx: 0, ty: 0, tz: -L / 2 + k * PH - 8 + TAN * fit(88, 120) }; },
@@ -169,7 +170,7 @@ let THREE;
     if (on('tear')) tear.p.forEach((h, k) => { const a = ease(Math.max(0, Math.min(1, S.torn - k))), u = h.userData; h.position.set(a * 96, .3 + a * (.4 + k * .2) + Math.sin(Math.PI * a) * 46, u.z + a * (-tear.L / 2 + 60 + k * 9 - u.z + k * tear.PH * .0)); h.rotation.y = a * u.r; h.rotation.z = Math.sin(Math.PI * a) * .5; if (k > 4) h.position.set(0, .3, u.z); });
     const lit = S.card == 'lamp' ? S.lit : 0;
     if (on('lamp')) { lamp.rot.rotation.y = -S.turn * Math.PI * 2 / 5; lamp.lit.forEach(m => m.material.opacity = lit); lamp.flame.visible = lit > .02; lamp.pool.material.opacity = lit; }
-    scene.background.copy(BG).lerp(DARK, lit); gmat.color.setHex(0xeeeeeb).multiplyScalar(1 - lit * .86); hemi.intensity = 2 - lit * 1.75; sun.intensity = 1.5 * (1 - lit * .95);
+    scene.background.copy(BG).lerp(DARK, lit); if (!ROOM) gmat.color.setHex(0xeeeeeb).multiplyScalar(1 - lit * .86); hemi.intensity = 2 - lit * 1.75; sun.intensity = 1.5 * (1 - lit * .95);
     if (on('next')) next.c.forEach((h, j) => { h.position.x = (j - S.pi) * (next.CW + 36 * (1 - ease(S.join)) + .4); h.visible = Math.abs(j - S.pi) < 3.6; });
     renderer.shadowMap.needsUpdate = true;
     fill.intensity = S.card == 'trad' ? .9 * (1 - Math.min(1, S.lay)) : S.card == 'fold' ? .9 : S.card == 'lamp' ? .8 * (1 - lit) : 0;
@@ -221,6 +222,7 @@ let THREE;
   { const w = cv.clientWidth, h = cv.clientHeight; if (w && h) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); } }
   new ResizeObserver(size).observe(cv); window.addEventListener('resize', size);
   window.__m = { S, cam, tw, built, show, manual(b) { manual = b; }, advance(ms) { return frame(ms); }, settle() { let n = 0; while (frame(40) && n++ < 400); frame(0); } };
+  if (ROOM) S.far = 1;
   if (Q.get('lay')) { S.li = Math.max(0, Math.min(4, +Q.get('lay'))); $('#a-lays').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.v == S.li)); }
   await show(Q.get('card') || 'trad'); window.__ready = true;
 })();
