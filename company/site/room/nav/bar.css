@@ -1,6 +1,6 @@
 /* The site's own bar, in the room. The same box as on Home and About (site2/home/build.py): a ruled box, Index on the left, the C in the middle, The list on the right.
    14px from the edges up to 900 wide, 20px above; up to 900 it runs the width of the page, above that it stands in the middle as it does at the top of the other pages.
-   No plus and no drawn arrow beside the words here. bar.js opens the list and turns the C. */
+   The plus and the arrow are at the foot of this sheet. bar.js opens the list and turns the C. */
 @font-face{font-family:"Grot";src:url("sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :root{--bm:20px;--sans:"Grot","Arial Narrow",Arial,sans-serif}
 @media (max-width:900px){:root{--bm:14px}}
@@ -24,6 +24,16 @@
 @media (max-width:600px){.nav .row{gap:16px}}
 @media (pointer:coarse){.nav .row{min-height:44px}.nav .row>*{min-height:44px;display:inline-flex;align-items:center}}
 @media (prefers-reduced-motion:reduce){.nav .panel,.nav .panel li{animation:none}}
+
+/* consistency 28 Dec: the plus beside Index and the arrow beside The list, the same signs as on Home and About (site2/home/build.py).
+   Under a pointer they slide out on hover, focus or when the Index is open; on a touch screen they are always there. The plus turns 45 degrees while the Index is open. */
+.nav .ic{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.nav .plus{display:inline-flex}
+.nav .row .ic{width:0;opacity:0;margin-left:0;transition:width .35s cubic-bezier(.2,.7,.2,1),margin .35s cubic-bezier(.2,.7,.2,1),opacity .25s,translate .35s cubic-bezier(.2,.7,.2,1),rotate .3s}
+.nav #idxbtn .ic{rotate:-90deg}
+.nav .row :is(button,a):is(:hover,:focus-visible,[aria-expanded='true']) .ic{width:1.05em;opacity:1;margin-left:6px;rotate:0deg;translate:0 0}
+.nav #idxbtn[aria-expanded='true'] .ic{rotate:45deg}
+@media (hover:none){.nav .row .ic,.nav .row #idxbtn .ic{width:1.05em;opacity:1;margin-left:6px;rotate:0deg;translate:0 0}}
 
 /* fewer words. A bare name is not printed, a sentence is. What is not printed is still read out, and comes back under a keyboard */
 #say[data-n],#nh.nm,.quiet:not(:focus-visible){position:absolute;width:1px;height:1px;min-width:0;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

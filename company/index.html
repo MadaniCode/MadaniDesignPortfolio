@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" as="image" href="site/home/cmorph.png">
 <link rel="apple-touch-icon" href="touch.png">
 <meta property="og:title" content="Company">
 <meta property="og:description" content="A dinner in London. Fifteen people at one table. Invite only.">
@@ -29,10 +30,34 @@ a{color:inherit}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* the boxed bar, as on the pitch */
-.nav{position:fixed;z-index:20;top:var(--m);left:50%;width:max-content;max-width:calc(100vw - 2*var(--m));background:var(--paper);border:1px solid var(--ink);display:flex;align-items:center;gap:20px;height:38px;padding:0 10px;font-size:15px;animation:in .7s cubic-bezier(.2,.7,.2,1) both}
-.nav .c{font:400 27px/1 var(--serif);translate:0 -1px}
-@keyframes in{from{opacity:0;translate:-50% -8px}to{opacity:1;translate:-50% 0}}
-.nav{translate:-50% 0}
+/* the site's bar (site2/home/build.py): Index, the C, one thing to do. Same box, sizes, signs and movement as on Home, About and the room */
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+a{text-decoration-thickness:1px;text-underline-offset:4px}
+.ic{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-.15em}
+.nav{position:fixed;z-index:20;top:var(--m);left:var(--m);width:max-content;max-width:calc(100vw - 2*var(--m));background:var(--paper);border:1px solid var(--ink);transform:translate3d(calc(50vw - 50% - var(--m)),0,0);transition:transform .8s cubic-bezier(.3,0,.1,1);will-change:transform;backface-visibility:hidden}
+.nav.docked{transform:translate3d(0,0,0)}
+.nav .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;height:36px;padding:0 10px}
+.nav .row>:first-child{justify-self:start}.nav .row>:last-child{justify-self:end}
+.nav button,.nav a{font:inherit;font-size:15px;color:inherit;background:none;border:0;border-radius:0;margin:0;padding:8px 0;cursor:pointer;text-decoration:none;display:inline-flex;gap:0;align-items:center;-webkit-tap-highlight-color:transparent}
+.nav #idxbtn{min-width:7.4em;white-space:nowrap}
+.nav .plus{display:inline-flex}
+.nav .row .ic{width:0;opacity:0;margin-left:0;transition:width .35s cubic-bezier(.2,.7,.2,1),margin .35s cubic-bezier(.2,.7,.2,1),opacity .25s,translate .35s cubic-bezier(.2,.7,.2,1),rotate .3s}
+.nav #idxbtn .ic{rotate:-90deg}
+.nav .row :is(button,a):is(:hover,:focus-visible,[aria-expanded='true']) .ic{width:1.05em;opacity:1;margin-left:6px;rotate:0deg;translate:0 0}
+.nav #idxbtn[aria-expanded='true'] .ic{rotate:45deg}
+@media (hover:none){.nav .row .ic,.nav .row #idxbtn .ic{width:1.05em;opacity:1;margin-left:6px;rotate:0deg;translate:0 0}}
+.nav .mark{display:block;padding:0;line-height:0;position:relative}.nav .mark::after{content:'';position:absolute;inset:-12px -14px}
+.cm{display:block;width:28px;height:28px;background:url(site/home/cmorph.png) 0 0/392px 28px no-repeat}
+.nav .panel{border-top:1px solid var(--ink);padding:6px 10px 10px;min-width:230px;animation:panelin .3s cubic-bezier(.2,.7,.2,1)}
+.nav .panel[hidden]{display:none}
+.nav .panel ol{list-style:none;margin:0;padding:0}
+.nav .panel li{animation:panelin .4s cubic-bezier(.2,.7,.2,1) both}
+.nav .panel li:nth-child(1){animation-delay:35ms}.nav .panel li:nth-child(2){animation-delay:70ms}.nav .panel li:nth-child(3){animation-delay:105ms}
+.nav .panel a{display:flex;gap:14px;padding:5px 0;font:400 26px/1.05 var(--serif);letter-spacing:-.02em}
+@keyframes panelin{from{opacity:0;translate:0 -6px}}
+@media (max-width:900px){.nav,.nav.docked{right:var(--m);width:auto;max-width:none;transform:none;transition:none;will-change:auto}.nav #idxbtn{min-width:0}}
+@media (max-width:600px){.nav .row{gap:16px}}
+@media (pointer:coarse){.nav .row{min-height:44px}.nav .row>*{min-height:44px;display:inline-flex;align-items:center}}
 
 .film{padding:calc(var(--m) + 52px) var(--m) 0}
 .film .frame{aspect-ratio:16/9;background:#f6f6f4;overflow:hidden}
@@ -42,7 +67,7 @@ main{flex:1;padding:clamp(28px,5vw,72px) 0 clamp(40px,7vw,90px)}
 .title{margin:0 0 clamp(22px,3.4vw,48px);text-align:center;font:400 clamp(64px,13.5vw,210px)/.86 var(--serif);letter-spacing:-.04em;-webkit-user-select:none;user-select:none}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);padding:0 var(--m)}
 .lab{grid-column:1/2;font-size:15px;padding-top:.55em;margin:0}
-.say{grid-column:2/5;font:400 clamp(24px,3.1vw,44px)/1.12 var(--serif);letter-spacing:-.015em}
+.say{scroll-margin-top:calc(var(--m) + 62px);grid-column:2/5;font:400 clamp(24px,3.1vw,44px)/1.12 var(--serif);letter-spacing:-.015em}
 .say p{margin:0}
 
 /* the form reads as three sentences */
@@ -96,19 +121,41 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px
     .go{height:48px;flex:1 1 100%;justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.nav{display:grid;grid-template-columns:1fr auto 1fr}.nav>:last-child{justify-self:end}
-@media(max-width:360px){.nav{gap:12px}}
+/* the film leaves room for the first line of the form on a wide screen, as Home's does */
+@media (min-width:901px){.film .frame{aspect-ratio:auto;height:calc(74svh - 72px);min-height:380px}.lab{padding-top:.95em}}
+.film{padding-top:calc(var(--m) + 46px)}
+@media (max-width:900px){.film{padding-top:calc(var(--m) + 54px)}.lab{margin:0 0 20px}}
+.go{padding:0 13px}
 </style>
 </head>
 <body>
-<div class="nav" role="banner"><span>RSVP</span><span class="c" aria-hidden="true">C</span><span>London, March 2027</span></div>
+<nav class="nav" id="nav" aria-label="Pages">
+  <div class="row"><button type="button" id="idxbtn" aria-expanded="false" aria-controls="idx"><span id="idxlab">Index</span> <span class="plus"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.500v13M3.500 10h13"/></svg></span></button><a class="mark" href="site/home/" aria-label="Company, home"><span class="cm" aria-hidden="true"></span></a><a href="#say">RSVP <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13.500M5 12l5 5 5-5"/></svg></a></div>
+  <div class="panel" id="idx" hidden><ol><li><a href="site/home/">Home</a></li><li><a href="site/about/">About</a></li><li><a href="site/room/">The room</a></li></ol></div>
+</nav>
+<script>
+/* the bar: the same as on the site. Index opens the pages, the C turns ornate under a pointer, the bar moves aside once you scroll */
+(()=>{const $=s=>document.querySelector(s),nav=$('#nav'),RM=matchMedia('(prefers-reduced-motion:reduce)');
+const dock=()=>nav.classList.toggle('docked',scrollY>40);addEventListener('scroll',dock,{passive:true});dock();
+(()=>{const m=$('.mark'),c=$('.cm'),N=13;let f=0,to=0,raf=0,last=0;
+ const draw=()=>{c.style.backgroundPosition=(-28*f)+'px 0'};
+ const tick=t=>{if(t-last>=38){last=t;f+=Math.sign(to-f);draw()}raf=f===to?0:requestAnimationFrame(tick)};
+ const go=n=>{to=n;if(RM.matches){f=n;draw();return}if(!raf)raf=requestAnimationFrame(tick)};
+ m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(N)});m.addEventListener('pointerleave',()=>go(0));
+ m.addEventListener('focus',()=>{if(m.matches(':focus-visible'))go(N)});m.addEventListener('blur',()=>go(0))})();
+const ib=$('#idxbtn'),ip=$('#idx');function idx(o){ip.hidden=!o;ib.setAttribute('aria-expanded',o)}
+ib.addEventListener('click',()=>idx(ip.hidden));ip.addEventListener('click',e=>{if(e.target.closest('a'))idx(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ip.hidden){idx(false);ib.focus()}});
+document.addEventListener('click',e=>{if(!ip.hidden&&!e.target.closest('.nav'))idx(false)});
+})();
+</script>
 
 <header class="film" aria-label="Company"><h1 class="vh">Company</h1><div class="frame"><video id="film" poster="poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="The Company wordmark, animated"><source src="sting-hevc.mp4" type='video/mp4; codecs="hvc1"'><source src="sting-av1.mp4" type='video/mp4; codecs="av01.0.09M.08"'><source src="sting.mp4" type="video/mp4"></video></div></header>
 
 <main>
 
   <div class="grid">
-
+    <p class="lab">London, March 2027</p>
     <div class="say" id="say">
       <form id="f" novalidate autocomplete="on">
         <label class="line">My name is <span class="field" data-v=""><input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="your name" required maxlength="80"></span><span class="dot">.</span></label>
