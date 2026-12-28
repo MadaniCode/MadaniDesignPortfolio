@@ -16,7 +16,7 @@
 .nav .panel ol{list-style:none;margin:0;padding:0}
 .nav .panel li{animation:panelin .4s cubic-bezier(.2,.7,.2,1) both}
 .nav .panel li:nth-child(1){animation-delay:35ms}.nav .panel li:nth-child(2){animation-delay:70ms}.nav .panel li:nth-child(3){animation-delay:105ms}.nav .panel li:nth-child(4){animation-delay:140ms}
-.nav .panel a,.nav .panel button{display:flex;gap:14px;padding:5px 0;font:400 clamp(21px,1.75vw,27px)/1.05 var(--serif);letter-spacing:-.02em;text-align:left}
+.nav .panel a,.nav .panel button{display:flex;gap:14px;padding:5px 0;font:400 26px/1.05 var(--serif);letter-spacing:-.02em;text-align:left}
 .nav .panel [aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .nav :focus-visible{outline-offset:3px}
 @keyframes panelin{from{opacity:0;translate:0 -6px}}
@@ -40,3 +40,7 @@
 .sheet #stage{grid-row:1/3;margin:0 0 4px}
 .sheet.flat #nt{grid-row:1/3}
 @media (max-height:480px){#near[open]:not(.sheet){grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr)}#near:not(.sheet) #stage{grid-row:1/5;margin:0}#near:not(.sheet) #nt{grid-row:2}#near:not(.sheet) #nx{grid-row:3;justify-self:start}}
+
+/* 28 Dec: the Index list is the same three lines as on Home and About. Read it as text stays for the keyboard and for screen readers */
+.nav .panel li:has(#astext){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nav .panel li:has(#astext:focus-visible){position:static;width:auto;height:auto;overflow:visible;clip-path:none}

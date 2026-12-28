@@ -7,7 +7,7 @@
 if(/[?&]nav=off\b/.test(location.search))return;
 const root=document.documentElement,$=s=>document.querySelector(s),slide=$('#slide'),world=$('#world'),NAMES=['The door','The table','The shelves'];
 const RM=matchMedia('(prefers-reduced-motion:reduce)'),still=()=>RM.matches,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,io5=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)};
-root.classList.add('nx');window.NAVUP=20;                                              // the rule stands 20px taller than the corner words did
+root.classList.add('nx');window.NAVUP=33;                                              // the rule stands 20px taller than the corner words did
 const el=(t,p)=>{const e=document.createElement(t);if(t==='button')e.type='button';p.append(e);return e};
 let R=null;
 const stops=()=>R.stops,phone=()=>R&&R.fr==='phone',open=()=>!!$('dialog[open]');
@@ -29,7 +29,7 @@ for(const t of['touchstart','touchend','touchcancel'])addEventListener(t,e=>touc
 $('#keys').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')&&loose){cancelAnimationFrame(run);run=0;rest()}});
 
 /* ---- the three things. v runs 0 plain, .5 angular, 1 ornate, and follows the room */
-const N=28,COLS=7,PX=3,CW=72,CH=62,FOOT=5,RULE=57;                                    // how stamps.webp is laid out (w/stamps.py), and where the rule is
+const N=28,COLS=7,PX=3,CW=72,CH=80,FOOT=-3.1,RULE=79;                                    // how stamps.webp is laid out (w/stamps.py), and where the rule is
 const nav=el('nav',$('#room'));nav.id='round';nav.setAttribute('aria-label','Round the room');
 const cv=el('canvas',nav),cx=cv.getContext('2d');cv.setAttribute('aria-hidden','true');
 const B=NAMES.map((t,i)=>{const b=el('button',nav);b.setAttribute('aria-label',t);b.style.left=i*33.333+'%';return b}),sheet=new Image;   // named for a screen reader, no words on the page
@@ -42,7 +42,7 @@ function tick(t){raf=0;if(!phone())return;const dt=last?Math.min(50,t-last)/1000
  const p=pos(),n=Math.round(p),aim=i=>{let g=still()?+(i===n):clamp(1-Math.abs(p-i));return press===i&&!still()?Math.max(g,.5):g};
  if(!v)v=[0,1,2].map(aim);else for(let i=0;i<3;i++){const g=aim(i);if(v[i]!==g){v[i]=still()?g:g>v[i]?Math.min(g,v[i]+dt/1.05):Math.max(g,v[i]-dt/1.05);if(v[i]!==g)busy=true}}
  B.forEach((b,i)=>{if((b.getAttribute('aria-current')==='true')!==(i===n))i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
- const x=X(),m=x[0]+(x[2]-x[0])*p/2;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,CH);cx.fillStyle='#2b2628';cx.fillRect(14,RULE,W-28,1);cx.fillRect(m-32,RULE-1,64,3);   // the rule, and the heavier length of it under where you are
+ const x=X(),m=x[0]+(x[2]-x[0])*p/2;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,CH+4);cx.fillStyle='#2b2628';cx.fillRect(14,RULE,W-28,1);cx.fillRect(m-32,RULE-1,64,3);   // the rule, and the heavier length of it under where you are
  if(sheet.naturalWidth)for(let i=0;i<3;i++){const f=Math.round(v[i]*(N-1));cx.drawImage(sheet,f%COLS*CW*PX,(i*N/COLS+(f/COLS|0))*CH*PX,CW*PX,CH*PX,x[i]-CW/2,RULE-CH+FOOT-.6,CW,CH)}
  if(busy)raf=requestAnimationFrame(tick)}
 let id=null,x0=0,eat=0;
@@ -54,7 +54,7 @@ nav.addEventListener('pointerup',up);nav.addEventListener('pointercancel',up);
 nav.addEventListener('click',e=>{if(e.detail&&performance.now()-eat<120)return;const b=e.target.closest('button');if(b)go(B.indexOf(b))});
 nav.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d||!phone()||e.altKey||e.metaKey||e.ctrlKey)return;e.preventDefault();const n=clamp(Math.round(pos())+d,0,2);go(n);B[n].focus({preventScroll:true})});
 
-addEventListener('room:layout',()=>{R=room.geo();if(!phone())return;W=R.W;D=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*D);cv.height=CH*D;cv.style.width=W+'px';cv.style.height=CH+'px';if(!run)v=null;wake()});
+addEventListener('room:layout',()=>{R=room.geo();if(!phone())return;W=R.W;D=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*D);cv.height=(CH+4)*D;cv.style.width=W+'px';cv.style.height=(CH+4)+'px';if(!run)v=null;wake()});
 slide.addEventListener('scroll',wake,{passive:true});
 window.roomnav={go,pos,pending:()=>!!(raf||run),state:()=>({pos:R&&phone()?pos():null,v:v&&v.slice(),moving:!!run,loose,want})};
 })();
