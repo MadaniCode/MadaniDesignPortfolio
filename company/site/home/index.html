@@ -636,10 +636,10 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
 #f:focus-within .fl2:not(:focus-within) .field input{opacity:0}
 #f:focus-within .fl2:not(:focus-within) .field::after{visibility:visible;overflow:visible;text-shadow:0 0 9px rgba(10,10,10,.46)}
 @media(prefers-reduced-motion:reduce){.fl2,.fl2 .field input{transition:none!important}}
-/* the bar changes from white to black as one slow turn, not a flip */
-.nav{transition:transform .8s cubic-bezier(.3,0,.1,1),visibility 0s,background-color .45s ease,color .45s ease,border-color .45s ease!important}
-.nav .cm{transition:filter .45s ease}.nav .panel{transition:border-color .45s ease}
-@media(max-width:600px){.nav{transition:background-color .45s ease,color .45s ease,border-color .45s ease!important}}
+/* the bar changes from white to black as one slow turn, not a flip. 12:57: on the laid table's curve and in step with the C as it grows */
+.nav{transition:transform .8s cubic-bezier(.3,0,.1,1),visibility 0s,background-color .7s cubic-bezier(.33,0,.67,1),color .7s cubic-bezier(.33,0,.67,1),border-color .7s cubic-bezier(.33,0,.67,1)!important}
+.nav .cm{transition:filter .7s cubic-bezier(.33,0,.67,1)}.nav .panel{transition:border-color .7s cubic-bezier(.33,0,.67,1)}
+@media(max-width:600px){.nav{transition:background-color .7s cubic-bezier(.33,0,.67,1),color .7s cubic-bezier(.33,0,.67,1),border-color .7s cubic-bezier(.33,0,.67,1)!important}}
 @media(prefers-reduced-motion:reduce){.nav,.nav .cm,.nav .panel{transition:none!important}}
 </style>
 <style id="navhover">@media(hover:hover){.panel ol a{transition:opacity .15s}.panel ol:hover a,.panel ol:focus-within a{opacity:.35}.panel ol a:hover,.panel ol a:focus-visible{opacity:1}}</style></head><body>
@@ -692,7 +692,6 @@ size();new ResizeObserver(size).observe(b);
 if(k!==last){last=k;x.clearRect(0,0,g.width,g.height);if(k>-2){const ox=k*97%256,oy=k*61%256;x.save();x.translate(-ox,-oy);x.fillStyle=pat;x.fillRect(ox,oy,g.width,g.height);x.restore();}}
 requestAnimationFrame(f);})();}
 })();</script>
-  <button class="btn still" id="pause" type="button" aria-pressed="false">Pause the films</button>
 </header>
 <section id="intro">
   <p class="big">Company is a dinner for fifteen people at <span class="keep">one <span class="word" role="button" tabindex="0" aria-label="long" aria-pressed="false"><i><img src="img/long-plain.webp?v=692e0d73" width="1206" height="330" alt=""><canvas></canvas></i></span> table.</span> They come from design, art, music and film, and most of them have never met.</p>
@@ -749,7 +748,7 @@ const nav=$('#nav');const idxlab=$('#idxlab'),secs=$$('section[id]'),names={};Ob
 /* logo: plain C to ornate C, one whole frame at a time */
 (()=>{const m=$('.mark'),c=$('.cm'),N=13;let f=0,to=0,raf=0,last=0;
   const draw=()=>{c.style.backgroundPosition=(-28*f)+'px 0';};
-  const tick=t=>{if(t-last>=38){last=t;f+=Math.sign(to-f);draw();}raf=f===to?0:requestAnimationFrame(tick);};
+  const tick=t=>{const d=Math.min(40,t-last);last=t;let q=tick.q||0;q=to>q?Math.min(to,q+d*.0186):Math.max(to,q-d*.0186);tick.q=q;const u=q/13;f=Math.round(13*u*u*(3-2*u));draw();raf=q===to?0:requestAnimationFrame(tick)};
   const go=n=>{to=n;if(still){f=n;draw();return;}if(!raf)raf=requestAnimationFrame(tick);};
   m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(N);});m.addEventListener('pointerleave',()=>go(nav.classList.contains('night')?N:0));
   m.addEventListener('focus',()=>{if(m.matches(':focus-visible'))go(N);});m.addEventListener('blur',()=>go(nav.classList.contains('night')?N:0));})();
@@ -764,8 +763,8 @@ if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(e
 
 const tf=document.createElement('video');if(!still&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?tf.play().catch(()=>{}):tf.pause();}),{threshold:.5}).observe(tf);new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)tf.currentTime=0;})).observe(tf);}else{tf.controls=true;tf.removeAttribute('loop');}
 if(!still&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>e.intersectionRatio>=.5?v.play().catch(()=>{}):v.pause()),{threshold:[0,.5]}).observe(v);
-let held=false;const pb=$('#pause');if(still)pb.hidden=true;[v,tf].forEach(x=>{const p0=x.play.bind(x);x.play=()=>held?Promise.resolve():p0();});pb.addEventListener('click',e=>{e.stopPropagation();held=!held;pb.setAttribute('aria-pressed',held);pb.textContent=held?'Play the films':'Pause the films';if(held){v.pause();tf.pause();}else{v.play().catch(()=>{});const r=tf.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)tf.play().catch(()=>{});}});
-if(!still){const kick=()=>{if(held)return;[v,tf].forEach(x=>{const r=x.getBoundingClientRect();if(x.paused&&r.bottom>r.height*.5&&r.top<innerHeight-r.height*.5)x.play().catch(()=>{});});};addEventListener('touchend',kick,{passive:true});addEventListener('click',kick);}
+
+if(!still){const kick=()=>{[v,tf].forEach(x=>{const r=x.getBoundingClientRect();if(x.paused&&r.bottom>r.height*.5&&r.top<innerHeight-r.height*.5)x.play().catch(()=>{});});};addEventListener('touchend',kick,{passive:true});addEventListener('click',kick);}
 /* a long email gets smaller so all of it can be read */
 $$('.field input').forEach(i=>{const snug=()=>{const f=i.parentElement;f.style.fontSize='';const l=f.closest('label').clientWidth-10,w=i.scrollWidth;if(w>i.clientWidth+1||w>l)f.style.fontSize=Math.max(.77,i.clientWidth/w*.98).toFixed(3)+'em';};i.addEventListener('input',()=>requestAnimationFrame(snug));addEventListener('resize',snug);});
 /* plain, cut, ornate: three whole drawings, one at a time */

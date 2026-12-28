@@ -6,7 +6,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)');
 /* logo: plain C to ornate C, one whole frame at a time */
 (()=>{const m=nav.querySelector('.mark'),c=nav.querySelector('.cm'),N=13;let f=0,to=0,raf=0,last=0;
  const draw=()=>{c.style.backgroundPosition=(-28*f)+'px 0'};
- const tick=t=>{if(t-last>=38){last=t;f+=Math.sign(to-f);draw()}raf=f===to?0:requestAnimationFrame(tick)};
+ const tick=t=>{const d=Math.min(40,t-last);last=t;let q=tick.q||0;q=to>q?Math.min(to,q+d*.0186):Math.max(to,q-d*.0186);tick.q=q;const u=q/13;f=Math.round(13*u*u*(3-2*u));draw();raf=q===to?0:requestAnimationFrame(tick)};
  const go=n=>{to=n;if(RM.matches){f=n;draw();return}if(!raf)raf=requestAnimationFrame(tick)};
  m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(N)});m.addEventListener('pointerleave',()=>go(0));
  m.addEventListener('focus',()=>{if(m.matches(':focus-visible'))go(N)});m.addEventListener('blur',()=>go(0))})();
