@@ -616,7 +616,10 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
 #how .say p+p{margin-top:12px!important}
 .right>.sum{margin:0}
 .go2{margin-top:20px!important}
-@media(max-width:900px){#how>.grid:last-of-type{margin-top:12px;row-gap:28px}#how>.grid:last-of-type .right{order:-1}}
+/* phone, 11:45 (his question, my call): the chair goes bottom right, beside the last line and the button, not alone in the middle under them. Same order as the wide page (words left, object right), the section loses a third of its height, and the eye ends on the button with the chair as the full stop. Phone and tablet only; the wide page already has it at the right */
+@media(max-width:900px){#how>.grid:last-of-type{margin-top:12px!important;padding-top:0!important;row-gap:0;align-items:end}
+ #how>.grid:last-of-type .right{grid-column:1/3!important;grid-row:1;align-self:start}
+ #how>.grid:last-of-type .seat{grid-column:3/5!important;grid-row:1;justify-self:end;align-self:end;width:min(100%,150px);margin:0}}
 @media(min-width:901px){#how{row-gap:12px;align-items:start}
  #how>.grid:last-of-type{display:contents}
  /* 11:25: the chair under the label left a field of paper to its right. Now the words hang on column two and the chair stands at the far right edge, top level with the first line, no taller than the words need: text left, object right, paper between as a held gap */
@@ -624,6 +627,9 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
  #how>.grid:nth-of-type(1){grid-column:2/5!important}
  #how .seat{grid-column:5;grid-row:1/3;justify-self:end;align-self:start;width:clamp(170px,15vw,250px);margin:0}
  #how .right{grid-column:2/4;grid-row:2;align-self:start}}
+/* the ornate chair's curls reach past its box: keep them on the page at every width */
+#how{overflow-x:clip}
+@media(min-width:601px) and (max-width:900px){#how>.grid:last-of-type .seat{margin-right:20px}}
 </style>
 <style id="navhover">@media(hover:hover){.panel ol a{transition:opacity .15s}.panel ol:hover a,.panel ol:focus-within a{opacity:.35}.panel ol a:hover,.panel ol a:focus-visible{opacity:1}}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
