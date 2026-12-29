@@ -738,46 +738,27 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
 @media(max-width:900px){#guests .prof .pwho{grid-row:1!important}#guests .prof .prole{grid-row:2!important}#guests .prof .pbio{grid-row:3!important}#guests .prof .plinks{grid-row:4!important}#guests .prof .pclose{grid-row:1!important}#guests .prof .pph{align-self:start}
  #hosts .bd{row-gap:20px}}
 
-/* a picked share is printed in (29 Dec, 17:00). Only on the pitch. The black rolls across the row, the row opens, and the way to write to us is inside it */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.shares{border-bottom:0!important}.shares li{position:relative;border-top:1px solid var(--ink);transition:border-color .2s}.shares li:last-child{border-bottom:1px solid var(--ink)}.shares .opt{border-top:0;position:relative;z-index:1;transition:padding .5s cubic-bezier(.33,0,.67,1)}
-.shares li::before{content:"";position:absolute;inset:-4px;background:url(/company-dinner/img/pitch/ink-phone.webp) 0 0/100% 100% no-repeat;-webkit-mask:url(/company-dinner/img/pitch/ink-front.webp) 100% 0/250% 100% no-repeat;mask:url(/company-dinner/img/pitch/ink-front.webp) 100% 0/250% 100% no-repeat;transition:-webkit-mask-position .55s cubic-bezier(.33,0,.67,1),mask-position .55s cubic-bezier(.33,0,.67,1);pointer-events:none}
-.shares li.on{z-index:2}.shares li.on::before{-webkit-mask-position:0 0;mask-position:0 0}
-.opt .nm,.opt .amt,.opt .ds{transition:color .3s .1s,font-size .5s cubic-bezier(.33,0,.67,1),line-height .5s cubic-bezier(.33,0,.67,1)}
-.opt .nm,.opt:hover .nm,.opt[aria-pressed=true] .nm{text-decoration:none!important}
-.shares .on .opt{padding:18px 12px 6px}.on .opt .nm,.on .opt .amt{color:#fff;font-size:40px!important;line-height:44px!important;letter-spacing:-.018em!important}.on .opt .ds{color:#c9c9c6}
-.shares.has li:not(.on) .nm,.shares.has li:not(.on) .amt{color:#6f6f6c}
-.more{position:relative;z-index:1;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.33,0,.67,1),visibility 0s .5s}.more>div{min-height:0;overflow:hidden;color:#fff;padding:0 12px;opacity:0;transition:opacity .25s}
-.on .more{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s cubic-bezier(.33,0,.67,1)}.on .more>div{opacity:1;transition:opacity .35s .25s}
-.more p{font:400 var(--tb)/var(--tbl) var(--serif);margin:0;padding-top:14px;text-wrap:balance}.more .btn{margin:16px 0 20px;background:#fff;color:var(--ink);border-color:#fff}
-.go4{transition:opacity .25s}.go4.gone{display:none}
-/* the press itself: the row gives under the finger before the black arrives */
-.shares .opt:active{transform:translateY(2px)}
-@media(hover:hover){.shares li:not(.on) .opt:hover .nm,.shares li:not(.on) .opt:hover .amt{color:var(--ink)}.shares li:not(.on):hover::before{-webkit-mask-position:97.5% 0;mask-position:97.5% 0}.more .btn:hover{background:var(--ink)!important;color:#fff!important}}
-@media(min-width:601px){.shares li::before{background-image:url(/company-dinner/img/pitch/ink-wide.webp)}}
-@media(min-width:901px){.shares li::before{inset:-5px -8px}.shares .on .opt{padding:22px 12px 4px}.on .opt .nm,.on .opt .amt{font-size:var(--tk,63.4px)!important;line-height:68px!important}.more>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);align-items:end}.more p{grid-column:1/3;padding:10px 0 26px}.more .btn{grid-column:4;justify-self:end;margin:10px 0 24px}}
-@media(prefers-reduced-motion:reduce){.shares *,.shares li::before{transition:none!important}}
-.shares .on .opt .ds{color:#d4d4d1!important}.on .opt .amt{transition:color .2s .3s,font-size .5s cubic-bezier(.33,0,.67,1),line-height .5s cubic-bezier(.33,0,.67,1)}.on .opt .ds{transition:color .2s .22s}
-@media(max-width:600px){.shares .opt{grid-template-columns:minmax(0,1fr) auto}.opt .nm{grid-column:1;white-space:nowrap}.opt .amt{grid-column:2}.opt .ds{grid-column:1/-1}.on .opt .nm,.on .opt .amt{font-size:35px!important;line-height:40px!important}}
-
+/* a pick (29 Dec, 17:22), the same for a share and a guest: the picked one stays black and is underlined, everything else goes grey. Nothing fills, grows or moves */
+.opt .nm,.opt .amt,.opt .ds,#guests .names .gname{transition:color .2s}
+.opt .nm,#guests .names .gname{text-decoration:none!important;text-underline-offset:5px;text-decoration-thickness:1px!important}
+.opt[aria-pressed=true] .nm,#guests .names .gname.pin{text-decoration-line:underline!important}
+.shares.has .opt:not([aria-pressed=true]) :is(.nm,.amt,.ds),#guests .names.live .gname:not(.on):not(.pin){color:#9a9a97}.shares.has .opt[aria-pressed=true] .ds{color:var(--ink)}
+@media(hover:hover){.shares.has .opt:not([aria-pressed=true]):hover :is(.nm,.amt,.ds){color:var(--ink)}}
+@media(max-width:600px){.shares .opt{grid-template-columns:minmax(0,1fr) auto}.opt .nm{grid-column:1;white-space:nowrap}.opt .amt{grid-column:2}.opt .ds{grid-column:1/-1}}
 /* the audit (29 Dec, 17:02): what is pressed, and what matters, are both plain to see */
 .shares .opt .ds{opacity:1!important}
-/* guests: pointing at a name clears the others back, pressing it prints it in */
-#guests .names .gname{position:relative;z-index:0;color:var(--ink);opacity:1;text-decoration:none!important;transition:color .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#guests .names .gname::before{content:"";position:absolute;z-index:-1;inset:1px -9px -1px;background:url(/company-dinner/img/pitch/ink-name.webp) 0 0/100% 100% no-repeat;-webkit-mask:url(/company-dinner/img/pitch/ink-front.webp) 100% 0/250% 100% no-repeat;mask:url(/company-dinner/img/pitch/ink-front.webp) 100% 0/250% 100% no-repeat;transition:-webkit-mask-position .38s cubic-bezier(.33,0,.67,1),mask-position .38s cubic-bezier(.33,0,.67,1)}
-#guests .names.live .gname:not(.on){color:#8a8a87}#guests .names .gname.pin{color:#fff!important}#guests .names .gname.pin::before{-webkit-mask-position:0 0;mask-position:0 0}
-#guests .names .gname:active{transform:translateY(1px)}#guests .names .gname:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+#guests .names .gname{color:var(--ink);opacity:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#guests .names .gname:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
 .ask1{font:400 var(--tb)/var(--tbl) var(--serif);text-wrap:pretty;max-width:34em}@media(hover:hover){.ask1 .tch{display:none}}@media(hover:none){.ask1 .pnt{display:none}}
 /* photographs give under the press */
 .shot{cursor:zoom-in}.shot img{transition:opacity .2s}.shot:active img{opacity:.7}
 /* what it covers */
 .cov{color:var(--ink)!important;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0 12px}.cov .lb2{font:400 var(--tl)/var(--tll) var(--sans);letter-spacing:.01em;color:#6f6f6c;margin:0 0 4px}.cov p{font:400 var(--ts)/var(--tsl) var(--serif);letter-spacing:-.012em;text-wrap:balance;margin:0}
-.adr{font:400 var(--tl)/var(--tll) var(--sans);letter-spacing:.01em;user-select:all;-webkit-user-select:all}.more .adr{color:#d4d4d1;margin-left:14px}.go4 .adr{color:#6f6f6c}
+.adr{font:400 var(--tl)/var(--tll) var(--sans);letter-spacing:.01em;user-select:all;-webkit-user-select:all}.go4 .adr{color:#6f6f6c}
 @media(min-width:901px){#guests .bd{row-gap:28px}#guests .ask1{grid-column:1/-1;grid-row:1}#guests .names{grid-row:2}#guests .prof{grid-row:2/4}#guests .g3{grid-row:3}
  .cov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);align-items:baseline;padding:8px 0 10px}.cov .lb2{margin:0}.cov p{grid-column:2/5}
- .more .adr{grid-column:3;margin:0 0 38px;justify-self:end}#partner .rows .v{text-wrap:balance}}
-.rows .v{text-wrap:balance}#guests .names .gname::before{inset:2px -9px 0}
-@media(min-width:901px){.more>div>*{grid-row:1}.more .adr{align-self:end}}
+ #partner .rows .v{text-wrap:balance}}
+.rows .v{text-wrap:balance}
 </style>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -854,7 +835,7 @@ requestAnimationFrame(f);})();}
 <section id="ask"><h2 class="big">£3,200 pays for the first dinner. Take the whole night, or half of it.</h2>
 <div class="seats" id="seats"><button type="button" class="seat4" data-n="0" aria-label="A ladder back chair, half of the night"><i style="background-image:url(/company-dinner/img/pitch/seat-0.webp)"></i></button><button type="button" class="seat4" data-n="1" aria-label="A stool, half of the night"><i style="background-image:url(/company-dinner/img/pitch/seat-1.webp)"></i></button><button type="button" class="seat4" data-n="2" aria-label="A board back chair, the whole night"><i style="background-image:url(/company-dinner/img/pitch/seat-2.webp)"></i></button><button type="button" class="seat4" data-n="3" aria-label="A spindle back chair, the whole night"><i style="background-image:url(/company-dinner/img/pitch/seat-3.webp)"></i></button></div>
 <div class="sec in"><h3 class="title">Your share</h3><div class="bd"><ol class="shares">
-<li><button type="button" class="opt" aria-pressed="false" data-amt="1600" data-name="Half"><span class="nm">Half</span><span class="ds">One partner, with room for a second</span><span class="amt">£1,600</span></button><div class="more"><div><p>You take two seats of the four. We look for one more partner to take the other two.</p><a class="btn" href="mailto:madanidesign@gmail.com?subject=Company%20dinner&amp;body=We%20would%20like%20to%20back%20half%20of%20the%20night.%0A%0A%C2%A31%2C600%20of%20%C2%A33%2C200." tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Write to us</span></a><span class="adr">madanidesign@gmail.com</span></div></div></li><li><button type="button" class="opt" aria-pressed="false" data-amt="3200" data-name="The whole night"><span class="nm">The whole night</span><span class="ds">The only partner at the table</span><span class="amt">£3,200</span></button><div class="more"><div><p>The first dinner is made with you and nobody else.</p><a class="btn" href="mailto:madanidesign@gmail.com?subject=Company%20dinner&amp;body=We%20would%20like%20to%20back%20the%20whole%20night.%0A%0A%C2%A33%2C200%20of%20%C2%A33%2C200." tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Write to us</span></a><span class="adr">madanidesign@gmail.com</span></div></div></li><li><button type="button" class="opt" aria-pressed="false" data-amt="0" data-name="Something else"><span class="nm">Something else</span><span class="ds">In kind, or another amount</span><span class="amt">Ask</span></button><div class="more"><div><p>Tell us what you have in mind.</p><a class="btn" href="mailto:madanidesign@gmail.com?subject=Company%20dinner&amp;body=We%20would%20like%20to%20back%20the%20night%20another%20way.%0A%0AWhat%20we%20have%20in%20mind%3A%0A" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Write to us</span></a><span class="adr">madanidesign@gmail.com</span></div></div></li></ol>
+<li><button type="button" class="opt" aria-pressed="false" data-amt="1600" data-name="Half"><span class="nm">Half</span><span class="ds">One partner, with room for a second</span><span class="amt">£1,600</span></button></li><li><button type="button" class="opt" aria-pressed="false" data-amt="3200" data-name="The whole night"><span class="nm">The whole night</span><span class="ds">The only partner at the table</span><span class="amt">£3,200</span></button></li><li><button type="button" class="opt" aria-pressed="false" data-amt="0" data-name="Something else"><span class="nm">Something else</span><span class="ds">In kind, or another amount</span><span class="amt">Ask</span></button></li></ol>
 <div class="go4"><a class="btn" id="mailbtn" href="mailto:madanidesign@gmail.com?subject=Company%20dinner"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Write to us</span></a><span class="adr">madanidesign@gmail.com</span></div>
 <p class="vh" id="sum" aria-live="polite"></p>
 <div class="cov"><h3 class="lb2">What it covers</h3><p>The room, the table, the chef, drinks, print and a photographer.</p></div></div></div></section>
@@ -980,7 +961,8 @@ if(!still){const kick=()=>[v,cm].forEach(x=>{const r=x.getBoundingClientRect();i
   const sum=$('#sum'),mail=$('#mailbtn'),gbp=n=>'£'+n.toLocaleString('en-GB');let cur=null;
   const pick=o=>{cur=o;os.forEach(x=>x.setAttribute('aria-pressed',x===o));const t=o?+o.dataset.amt:0,q=t/800,n=o?o.dataset.name:'';st.forEach((s,k)=>s.go(k<q?N:0,k<q?k*140:0));
     sum.textContent=!o?'Nothing picked.':n+' picked. '+(t?gbp(t)+' of £3,200.':'');
-    $('.shares').classList.toggle('has',!!o);os.forEach(x=>{const l=x.parentNode;l.classList.toggle('on',x===o);l.querySelector('.btn').tabIndex=x===o?0:-1;});mail.parentNode.classList.toggle('gone',!!o);};
+    $('.shares').classList.toggle('has',!!o);const body=!o?'':!t?'We would like to back the night another way.\n\nWhat we have in mind:\n':'We would like to back '+(q===4?'the whole night':'half of the night')+'.\n\n'+gbp(t)+' of £3,200.';
+    mail.href='mailto:madanidesign@gmail.com?subject='+encodeURIComponent('Company dinner')+(body?'&body='+encodeURIComponent(body):'');};
   os.forEach(o=>o.addEventListener('click',()=>pick(cur===o?null:o)));
   st.forEach((s,k)=>{const o=os[k<2?0:1];s.b.addEventListener('click',()=>{s.b.classList.remove('lit');pick(cur===o?null:o);});s.b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')s.b.classList.add('lit');});s.b.addEventListener('pointerleave',()=>s.b.classList.remove('lit'));});
 })();
