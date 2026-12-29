@@ -534,6 +534,11 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
 @media(min-width:901px){#guests>.duo{grid-column:1/-1;padding:0;margin-top:64px}.into .btn{left:20px;bottom:20px}.duo #g3 .pic{width:78%}}
 @media(max-width:900px){.into{aspect-ratio:auto;padding-bottom:26px}.into img{height:auto;aspect-ratio:1632/1292}}
 @media(min-width:901px){#guests>.duo{margin-top:12px}.duo #g3 .pic{width:84%}}
+/* no box (29 Dec, 16:07): the candles stand on white at the right, on the last two columns, their feet level with the button in the room picture */
+.duo #g3{background:none;overflow:visible;aspect-ratio:auto;display:block}.duo #g3 .pic{width:100%}
+@media(max-width:600px){.duo{row-gap:28px}}
+@media(min-width:601px){.duo #g3{align-self:end;padding-bottom:12px}}
+@media(min-width:901px){.into{aspect-ratio:1632/1180}.into img{object-position:50% 100%}.duo #g3{justify-self:end;width:calc((100vw - 2*var(--m) - 4*var(--g))/5*2 + var(--g));padding-bottom:20px}.duo #g3 .pic{width:100%;margin:0}}
 </style><style id="type2">
 /* TYPE2 A, "Journal" (28 Dec). Sizes, leading, measure and placement only.
    Round two (28 Dec 10:25), built round two sizes that stay as live: the bar's sans 15 and the Index list's Times 26.
