@@ -93,7 +93,13 @@ body{font-size:var(--tb);line-height:var(--tbl)}
 
 .nav .row .ic{position:relative;top:.07em}
 </style>
-<style id="navhover">@media(hover:hover){.panel ol a{transition:opacity .15s}.panel ol:hover a,.panel ol:focus-within a{opacity:.35}.panel ol a:hover,.panel ol a:focus-visible{opacity:1}}</style></head>
+<style id="navhover">@media(hover:hover){.panel ol a{transition:opacity .15s}.panel ol:hover a,.panel ol:focus-within a{opacity:.35}.panel ol a:hover,.panel ol a:focus-visible{opacity:1}}</style><style id="sel">
+/* selected text swaps with its ground */
+::selection{background:#0a0a0a;color:#fff;text-shadow:none}
+#lay::selection,#lay ::selection{background:#fff;color:#0a0a0a;text-shadow:none}
+.nav.night::selection,.nav.night ::selection{background:#fff;color:#0a0a0a;text-shadow:none}
+</style>
+</head>
 <body>
 <main id="room">
   <h1 class="vh">The room</h1>

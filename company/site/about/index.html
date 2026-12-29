@@ -15,12 +15,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sa
 img,video{max-width:100%;height:auto;display:block}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-/* selecting text blurs it instead of painting it blue */
-::selection{background:#dcdcd8;color:inherit}
 @supports not (font:-apple-system-body){
-::selection{color:transparent;background:transparent;text-shadow:0 0 .055em var(--ink),0 0 .055em var(--ink)}
-.line[aria-pressed="true"] ::selection,.btn.solid::selection,.btn[aria-pressed="true"]::selection,.title::selection{text-shadow:0 0 .055em #fff,0 0 .055em #fff}
-.num::selection,.note::selection,.meta .who::selection,.prole::selection{text-shadow:0 0 .055em var(--soft),0 0 .055em var(--soft)}
+
 }
 ul,ol{list-style:none;margin:0;padding:0}
 button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;border-radius:0;margin:0;background:none;border:0;-webkit-tap-highlight-color:transparent}
@@ -661,7 +657,13 @@ li:has([aria-pressed=true])+li .bring[aria-pressed=true]{border-top-color:var(--
 @media(max-width:600px){.nav{transition:background-color .7s cubic-bezier(.33,0,.67,1),color .7s cubic-bezier(.33,0,.67,1),border-color .7s cubic-bezier(.33,0,.67,1)!important}}
 @media(prefers-reduced-motion:reduce){.nav,.nav .cm,.nav .panel{transition:none!important}}
 </style>
-<style id="navhover">@media(hover:hover){.panel ol a{transition:opacity .15s}.panel ol:hover a,.panel ol:focus-within a{opacity:.35}.panel ol a:hover,.panel ol a:focus-visible{opacity:1}}</style></head><body>
+<style id="navhover">@media(hover:hover){.panel ol a{transition:opacity .15s}.panel ol:hover a,.panel ol:focus-within a{opacity:.35}.panel ol a:hover,.panel ol a:focus-visible{opacity:1}}</style><style id="sel">
+/* selected text swaps with its ground */
+::selection{background:#0a0a0a;color:#fff;text-shadow:none}
+#lay::selection,#lay ::selection{background:#fff;color:#0a0a0a;text-shadow:none}
+.nav.night::selection,.nav.night ::selection{background:#fff;color:#0a0a0a;text-shadow:none}
+</style>
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sound" viewBox="0 0 20 20"><path d="M3 7.5h3l4.5-3.5v12L6 12.5H3z"/><path d="M13 7.2c1.6 1.5 1.6 4.100 0 5.600M15.300 4.800c3 2.900 3 7.500 0 10.400"/></symbol>
 <symbol id="i-mute" viewBox="0 0 20 20"><path d="M3 7.5h3l4.500-3.500v12L6 12.500H3z"/><path d="M13.500 7.500l4 5M17.500 7.500l-4 5"/></symbol>
