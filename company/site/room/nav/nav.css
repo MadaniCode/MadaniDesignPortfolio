@@ -1,9 +1,0 @@
-/* The way round the room on a phone. Everything hangs on .nx (nav.js puts it on, ?nav=off leaves it off) and .sliding (room.js: a phone held upright).
-   Anywhere else the rule is not there and the room is as it was. */
-.nx.sliding #nav{display:none}
-#round{display:none}
-.nx.sliding #round{display:block;position:absolute;z-index:2;left:0;right:0;bottom:calc(4px + var(--sb));height:84px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#round canvas{position:absolute;left:0;top:0;pointer-events:none}
-#round button{position:absolute;top:0;height:100%;width:33.334%;min-width:44px;padding:0;text-decoration:none;touch-action:none}
-#round button:focus-visible{outline-offset:-3px}
-.nx.sliding #cap{bottom:calc(84px + var(--sb))}
