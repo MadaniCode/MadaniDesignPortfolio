@@ -147,6 +147,12 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px
 #f:focus-within .line:not(:focus-within) .field::after{visibility:visible;overflow:visible;text-shadow:0 0 9px rgba(10,10,10,.46)}
 @media(prefers-reduced-motion:reduce){.line,.line .field input{transition:none!important}}
 </style>
+<style id="pp">
+.film .frame{position:relative}
+.pp{all:unset;box-sizing:border-box;position:absolute;right:0;bottom:0;z-index:3;width:52px;height:52px;display:grid;place-items:center;color:#fff;mix-blend-mode:difference;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pp svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.pp .b,.pp.off .a{display:none}.pp.off .b{display:block}
+@media(hover:hover){.pp:hover svg{stroke-width:2.1}}.pp:active svg{scale:.9}.pp:focus-visible{outline:1.5px solid currentColor;outline-offset:-8px}
+</style>
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Pages">
@@ -170,7 +176,12 @@ document.addEventListener('click',e=>{if(!ip.hidden&&!e.target.closest('.nav'))i
 })();
 </script>
 
-<header class="film" aria-label="Company"><h1 class="vh">Company</h1><div class="frame"><video id="film" poster="poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="The Company wordmark, animated"><source src="sting-hevc.mp4" type='video/mp4; codecs="hvc1"'><source src="sting-av1.mp4" type='video/mp4; codecs="av01.0.09M.08"'><source src="sting.mp4" type="video/mp4"></video></div></header>
+<header class="film" aria-label="Company"><h1 class="vh">Company</h1><div class="frame"><video id="film" poster="poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="The Company wordmark, animated"><source src="sting-hevc.mp4" type='video/mp4; codecs="hvc1"'><source src="sting-av1.mp4" type='video/mp4; codecs="av01.0.09M.08"'><source src="sting.mp4" type="video/mp4"></video><button type="button" class="pp" id="filmpp" aria-label="Pause the film"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="a" d="M4.500 4h3.500v12H4.500zM12 4h3.500v12H12z"/><path class="b" d="M6 4l10 6-10 6z"/></svg></button></div><script id="ppjs">(()=>{const v=document.getElementById('film'),p=document.getElementById('filmpp');if(!v||!p)return;let held=false;const play=v.play.bind(v);
+/* once it is paused by hand, nothing else on the page may start it again */
+v.play=()=>held?Promise.resolve():play();
+const say=()=>{const off=v.paused;p.classList.toggle('off',off);p.setAttribute('aria-label',off?'Play the film':'Pause the film');};
+['play','playing','pause'].forEach(e=>v.addEventListener(e,say));say();
+p.addEventListener('click',()=>{if(v.paused){held=false;play().catch(()=>{});}else{held=true;v.pause();}});})();</script></header>
 
 <main>
 
@@ -252,7 +263,7 @@ f.addEventListener('submit',e=>{
   fetch(ML_URL,{method:'POST',body:d}).then(r=>r.json()).then(j=>{j&&j.success?finish():fail();}).catch(fail);
 });
 
-const fv=$('#film');if(fv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const kick=()=>{if(fv.paused)fv.play().catch(()=>{});};addEventListener('touchend',kick,{passive:true});addEventListener('click',kick);}else if(fv){fv.removeAttribute('autoplay');fv.pause();fv.controls=true;}
+const fv=$('#film');if(fv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const kick=()=>{if(fv.paused)fv.play().catch(()=>{});};addEventListener('touchend',kick,{passive:true});addEventListener('click',kick);}else if(fv){fv.removeAttribute('autoplay');fv.pause();}
 })();
 </script>
 </body>
