@@ -539,6 +539,10 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
 @media(max-width:600px){.duo{row-gap:28px}}
 @media(min-width:601px){.duo #g3{align-self:end;padding-bottom:12px}}
 @media(min-width:901px){.into{aspect-ratio:1632/1180}.into img{object-position:50% 100%}.duo #g3{justify-self:end;width:calc((100vw - 2*var(--m) - 4*var(--g))/5*2 + var(--g));padding-bottom:20px}.duo #g3 .pic{width:100%;margin:0}}
+
+/* three candles, two lit (29 Dec, 16:12), in the middle of the right half */
+.duo #g3 .pic{width:84%;margin-inline:auto}
+@media(min-width:901px){.duo #g3{justify-self:stretch;width:auto}.duo #g3 .pic{width:66%;max-width:560px;margin-inline:auto}}
 </style><style id="type2">
 /* TYPE2 A, "Journal" (28 Dec). Sizes, leading, measure and placement only.
    Round two (28 Dec 10:25), built round two sizes that stay as live: the bar's sans 15 and the Index list's Times 26.
@@ -725,7 +729,7 @@ requestAnimationFrame(f);})();}
   <div class="duo">
   <a class="into" href="../room/"><img src="../home/img/room-half.webp?v=13b18899" loading="lazy" decoding="async" width="1632" height="1292" alt="The room, drawn in black ink: a round table laid for dinner, chairs, a lamp, a bookshelf and an open door"><span class="btn">Go into the room <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></span></a>
   <figure class="g3 g3c" id="g3" data-said="" data-img="../home/img/">
-   <div class="pic" style="--ar:1074.4/520"><button type="button" data-t="0" aria-pressed="false" aria-label="A candle on a wide dish, not lit yet. Turn it" style="--x:-0.93;--y:12.88;--w:22.06;--a:237/462"><i class="s"></i></button><button type="button" data-t="1" aria-pressed="false" aria-label="A candle in a chamber stick, not lit yet. Turn it" style="--x:22.93;--y:34.04;--w:20.76;--a:223/350"><i class="s"></i></button><button type="button" data-t="2" aria-pressed="false" aria-label="A candle on a tall slim stick, not lit yet. Turn it" style="--x:45.19;--y:1.15;--w:18.43;--a:198/516"><i class="s"></i></button><button type="button" data-t="3" aria-pressed="false" aria-label="A candle on a short stick with a drip pan, not lit yet. Turn it" style="--x:61.09;--y:35.19;--w:19.08;--a:205/335"><i class="s"></i></button><button type="button" data-t="4" aria-pressed="false" aria-label="A candle on a stepped stick, not lit yet. Turn it" style="--x:80.83;--y:19.8;--w:20.2;--a:217/422"><i class="s"></i></button></div>
+   <div class="pic" style="--ar:790/520"><button type="button" data-t="2" data-lit="1" aria-pressed="false" aria-label="A candle on a tall slim stick, lit. Turn it" style="--x:0.00;--y:0.77;--w:25.06;--a:198/516"><i class="s"></i></button><button type="button" data-t="3" data-lit="0" aria-pressed="false" aria-label="A candle on a short stick with a drip pan, not lit. Turn it" style="--x:32.78;--y:35.58;--w:25.95;--a:205/335"><i class="s"></i></button><button type="button" data-t="0" data-lit="1" aria-pressed="false" aria-label="A candle on a wide dish, lit. Turn it" style="--x:70.00;--y:10.58;--w:30.00;--a:237/462"><i class="s"></i></button></div>
   </figure>
   </div>
 </section>
@@ -910,6 +914,7 @@ f.addEventListener('submit',e=>{
   st.textContent=MARK==='a'?on('>*')+'{filter:url(#mk-a)}':on('>i,>img')+'{filter:url(#mk-b)}'+on('>canvas')+'{filter:url(#mk-b)}.draw.lit>img,.draw:focus-visible>img{filter:url(#mk-bw)}.draw.lit>canvas,.draw:focus-visible>canvas{filter:none}';document.head.append(st);
   els.forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')el.classList.add('lit');});el.addEventListener('pointerleave',()=>el.classList.remove('lit'));el.addEventListener('click',()=>el.classList.remove('lit'));});})();
 
+/* 29 Dec: the candles no longer count guests. Which ones are lit is set in the page (data-lit) */
 /* guests, the candles under the text (28 Dec, redrawn in the room's view; one tap turns one all the way) */
 (()=>{if(!document.getElementById('g3'))return;
 const root=document.getElementById('g3'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=21,END=N-1,MS=1050,src=root.dataset.img,
@@ -918,7 +923,7 @@ const root=document.getElementById('g3'),still=matchMedia('(prefers-reduced-moti
   AT=[1,4,8,12,15],ORDER=[2,0,4,1,3];   /* five candles for fifteen guests: one is lit at the 1st, 4th, 8th, 12th and 15th yes, in this order along the table */
 const els=[...root.querySelectorAll('[data-t]')],T=[];
 /* a candle that turns like everything else here: one tap plays plain, angular, ornate, every drawing in between (N of them, plain 0, angular 7, ornate END) at the long table's pace. The next tap plays it back, from wherever it is. Pointing at it turns nothing */
-els.forEach(el=>{const s=el.querySelector('.s'),g=+el.dataset.t,lit=yes>=AT[ORDER.indexOf(g)];let at=0,to=0,raf=0,last=0;
+els.forEach(el=>{const s=el.querySelector('.s'),g=+el.dataset.t,lit=el.dataset.lit==='1';let at=0,to=0,raf=0,last=0;
   if(lit)el.setAttribute('aria-label',el.getAttribute('aria-label').replace('not lit yet','lit'));
   const draw=()=>{s.style.backgroundPosition='0 '+(Math.round(at)/END*100)+'%';};
   const tick=t=>{const d=last?Math.min(50,t-last):16,v=d*END/MS;last=t;at=to>at?Math.min(to,at+v):Math.max(to,at-v);draw();raf=at===to?0:requestAnimationFrame(tick);};
