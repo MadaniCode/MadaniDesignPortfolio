@@ -545,7 +545,7 @@ a,.host a:hover,.faces a:hover,.prof .plinks a:hover{text-decoration-thickness:1
 @media(min-width:901px){.duo #g3{justify-self:stretch;width:auto}.duo #g3 .pic{width:66%;max-width:560px;margin-inline:auto}}
 
 /* five again, three lit, flames filled, one quick turn (29 Dec, 16:16) */
-.g3 .s{background-size:100% 2500%}.duo #g3 .pic{width:100%}
+.g3 .s{background-size:100% 2800%}.duo #g3 .pic{width:100%}
 @media(min-width:901px){.duo #g3 .pic{width:86%;max-width:760px}}
 </style><style id="type2">
 /* TYPE2 A, "Journal" (28 Dec). Sizes, leading, measure and placement only.
@@ -733,7 +733,7 @@ requestAnimationFrame(f);})();}
   <div class="duo">
   <a class="into" href="../room/"><img src="../home/img/room-half.webp?v=13b18899" loading="lazy" decoding="async" width="1632" height="1292" alt="The room, drawn in black ink: a round table laid for dinner, chairs, a lamp, a bookshelf and an open door"><span class="btn">Go into the room <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></span></a>
   <figure class="g3 g3c" id="g3" data-said="" data-img="../home/img/">
-   <div class="pic" style="--ar:1086/518"><button type="button" data-t="0" aria-pressed="false" aria-label="A candle on a wide dish, lit. Turn it" style="--x:-0.77;--y:12.16;--w:21.45;--a:233/461"><i class="s"></i></button><button type="button" data-t="1" aria-pressed="false" aria-label="A candle in a chamber stick, not lit. Turn it" style="--x:23.76;--y:51.35;--w:20.17;--a:219/255"><i class="s"></i></button><button type="button" data-t="2" aria-pressed="false" aria-label="A candle on a tall slim stick, lit. Turn it" style="--x:44.29;--y:0.39;--w:17.86;--a:194/514"><i class="s"></i></button><button type="button" data-t="3" aria-pressed="false" aria-label="A candle on a short stick with a drip pan, lit. Turn it" style="--x:62.37;--y:34.56;--w:18.60;--a:202/334"><i class="s"></i></button><button type="button" data-t="4" aria-pressed="false" aria-label="A candle on a stepped stick, not lit. Turn it" style="--x:81.20;--y:38.42;--w:19.61;--a:213/321"><i class="s"></i></button></div>
+   <div class="pic" style="--ar:1097/517"><button type="button" data-t="0" aria-pressed="false" aria-label="A candle on a wide dish, lit. Turn it" style="--x:-0.82;--y:12.19;--w:21.51;--a:236/460"><i class="s"></i></button><button type="button" data-t="1" aria-pressed="false" aria-label="A candle in a chamber stick, not lit. Turn it" style="--x:23.70;--y:51.26;--w:20.15;--a:221/256"><i class="s"></i></button><button type="button" data-t="2" aria-pressed="false" aria-label="A candle on a tall slim stick, lit. Turn it" style="--x:44.12;--y:0.39;--w:17.87;--a:196/514"><i class="s"></i></button><button type="button" data-t="3" aria-pressed="false" aria-label="A candle on a short stick with a drip pan, lit. Turn it" style="--x:62.35;--y:34.62;--w:18.51;--a:203/333"><i class="s"></i></button><button type="button" data-t="4" aria-pressed="false" aria-label="A candle on a stepped stick, not lit. Turn it" style="--x:81.22;--y:38.30;--w:19.51;--a:214/321"><i class="s"></i></button></div>
   </figure>
   </div>
 </section>
@@ -921,7 +921,7 @@ f.addEventListener('submit',e=>{
 /* 29 Dec: the candles no longer count guests. Which ones are lit is set in the page (data-lit) */
 /* guests, the candles under the text (28 Dec, redrawn in the room's view; one tap turns one all the way) */
 (()=>{if(!document.getElementById('g3'))return;
-const root=document.getElementById('g3'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=25,END=N-1,MS=760,src=root.dataset.img,
+const root=document.getElementById('g3'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=28,END=N-1,MS=950,src=root.dataset.img,
   dbg=new URLSearchParams(location.search).get('debug-guests-said'),   /* review only: ?debug-guests-said=8 shows the table as it stands when eight guests have said yes */
   yes=dbg!==null?Math.min(15,+dbg||0):(root.dataset.said?root.dataset.said.split(',').filter(x=>x.trim()!=='').length:0),
   AT=[1,4,8,12,15],ORDER=[2,0,4,1,3];   /* five candles for fifteen guests: one is lit at the 1st, 4th, 8th, 12th and 15th yes, in this order along the table */
@@ -929,14 +929,14 @@ const els=[...root.querySelectorAll('[data-t]')],T=[];
 /* one tap turns a candle round once: the wax winds, the handle comes round to its side (guests6/gen.py, N drawings, no angular stop). The next tap unwinds it, from wherever it is. Pointing at it turns nothing */
 els.forEach(el=>{const s=el.querySelector('.s'),g=+el.dataset.t,lit=el.getAttribute('aria-label').includes(', lit');let at=0,to=0,raf=0,last=0;
   if(lit)el.setAttribute('aria-label',el.getAttribute('aria-label').replace('not lit yet','lit'));
-  const draw=()=>{s.style.backgroundPosition='0 '+(Math.round((q=>q*q*(3-2*q))(at/END)*END)/END*100)+'%';};
+  const draw=()=>{s.style.backgroundPosition='0 '+(Math.round((q=>q)(at/END)*END)/END*100)+'%';};
   const tick=t=>{const d=last?Math.min(50,t-last):16,v=d*END/MS;last=t;at=to>at?Math.min(to,at+v):Math.max(to,at-v);draw();raf=at===to?0:requestAnimationFrame(tick);};
   const go=n=>{to=n;el.setAttribute('aria-pressed',n===END);if(still){at=n;draw();return;}if(!raf&&at!==to){last=0;raf=requestAnimationFrame(tick);}};
   el.addEventListener('click',()=>{go(to===END?0:END);el.classList.remove('hv');});
   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')el.classList.add('hv');});el.addEventListener('pointerleave',()=>el.classList.remove('hv'));
   T.push({el,s,lit,g,get x(){return at}});});
 /* nothing is fetched until the picture is near the screen */
-const load=()=>{T.forEach(t=>{const u=src+'g3c-v4-'+t.g+'.webp',im=new Image();im.onload=()=>{t.s.style.backgroundImage='url('+u+')';t.ok=1;};im.src=u;});
+const load=()=>{T.forEach(t=>{const u=src+'g3c-v5-'+t.g+'.webp',im=new Image();im.onload=()=>{t.s.style.backgroundImage='url('+u+')';t.ok=1;};im.src=u;});
   const l=root.querySelector('.ln');if(l)l.style.backgroundImage='url('+src+'g3c-v2-line.webp)';};
 if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();load();}},{rootMargin:'900px 0px'});o.observe(root);}else load();
 window.__g3=()=>T.map(t=>+t.x.toFixed(2)).join(',')+' lit '+T.filter(t=>t.lit).length+' loaded '+T.filter(t=>t.ok).length;
