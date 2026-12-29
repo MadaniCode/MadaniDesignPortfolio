@@ -733,7 +733,7 @@ requestAnimationFrame(f);})();}
   <div class="duo">
   <a class="into" href="../room/"><img src="../home/img/room-half.webp?v=13b18899" loading="lazy" decoding="async" width="1632" height="1292" alt="The room, drawn in black ink: a round table laid for dinner, chairs, a lamp, a bookshelf and an open door"><span class="btn">Go into the room <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></span></a>
   <figure class="g3 g3c" id="g3" data-said="" data-img="../home/img/">
-   <div class="pic" style="--ar:1097/517"><button type="button" data-t="0" aria-pressed="false" aria-label="A candle on a wide dish, lit. Turn it" style="--x:-0.82;--y:12.19;--w:21.51;--a:236/460"><i class="s"></i></button><button type="button" data-t="1" aria-pressed="false" aria-label="A candle in a chamber stick, not lit. Turn it" style="--x:23.70;--y:51.26;--w:20.15;--a:221/256"><i class="s"></i></button><button type="button" data-t="2" aria-pressed="false" aria-label="A candle on a tall slim stick, lit. Turn it" style="--x:44.12;--y:0.39;--w:17.87;--a:196/514"><i class="s"></i></button><button type="button" data-t="3" aria-pressed="false" aria-label="A candle on a short stick with a drip pan, lit. Turn it" style="--x:62.35;--y:34.62;--w:18.51;--a:203/333"><i class="s"></i></button><button type="button" data-t="4" aria-pressed="false" aria-label="A candle on a stepped stick, not lit. Turn it" style="--x:81.22;--y:38.30;--w:19.51;--a:214/321"><i class="s"></i></button></div>
+   <div class="pic" style="--ar:1097/519"><button type="button" data-t="0" aria-pressed="false" aria-label="A candle on a wide dish, lit. Turn it" style="--x:-0.82;--y:12.14;--w:21.60;--a:237/462"><i class="s"></i></button><button type="button" data-t="1" aria-pressed="false" aria-label="A candle in a chamber stick, not lit. Turn it" style="--x:23.61;--y:51.25;--w:20.33;--a:223/257"><i class="s"></i></button><button type="button" data-t="2" aria-pressed="false" aria-label="A candle on a tall slim stick, lit. Turn it" style="--x:44.12;--y:0.39;--w:18.05;--a:198/516"><i class="s"></i></button><button type="button" data-t="3" aria-pressed="false" aria-label="A candle on a short stick with a drip pan, lit. Turn it" style="--x:62.35;--y:34.49;--w:18.69;--a:205/335"><i class="s"></i></button><button type="button" data-t="4" aria-pressed="false" aria-label="A candle on a stepped stick, not lit. Turn it" style="--x:81.13;--y:38.34;--w:19.78;--a:217/322"><i class="s"></i></button></div>
   </figure>
   </div>
 </section>
@@ -921,7 +921,7 @@ f.addEventListener('submit',e=>{
 /* 29 Dec: the candles no longer count guests. Which ones are lit is set in the page (data-lit) */
 /* guests, the candles under the text (28 Dec, redrawn in the room's view; one tap turns one all the way) */
 (()=>{if(!document.getElementById('g3'))return;
-const root=document.getElementById('g3'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=28,END=N-1,MS=950,src=root.dataset.img,
+const root=document.getElementById('g3'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=28,END=N-1,MS=870,src=root.dataset.img,
   dbg=new URLSearchParams(location.search).get('debug-guests-said'),   /* review only: ?debug-guests-said=8 shows the table as it stands when eight guests have said yes */
   yes=dbg!==null?Math.min(15,+dbg||0):(root.dataset.said?root.dataset.said.split(',').filter(x=>x.trim()!=='').length:0),
   AT=[1,4,8,12,15],ORDER=[2,0,4,1,3];   /* five candles for fifteen guests: one is lit at the 1st, 4th, 8th, 12th and 15th yes, in this order along the table */
@@ -936,7 +936,7 @@ els.forEach(el=>{const s=el.querySelector('.s'),g=+el.dataset.t,lit=el.getAttrib
   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')el.classList.add('hv');});el.addEventListener('pointerleave',()=>el.classList.remove('hv'));
   T.push({el,s,lit,g,get x(){return at}});});
 /* nothing is fetched until the picture is near the screen */
-const load=()=>{T.forEach(t=>{const u=src+'g3c-v5-'+t.g+'.webp',im=new Image();im.onload=()=>{t.s.style.backgroundImage='url('+u+')';t.ok=1;};im.src=u;});
+const load=()=>{T.forEach(t=>{const u=src+'g3c-v6-'+t.g+'.webp',im=new Image();im.onload=()=>{t.s.style.backgroundImage='url('+u+')';t.ok=1;};im.src=u;});
   const l=root.querySelector('.ln');if(l)l.style.backgroundImage='url('+src+'g3c-v2-line.webp)';};
 if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();load();}},{rootMargin:'900px 0px'});o.observe(root);}else load();
 window.__g3=()=>T.map(t=>+t.x.toFixed(2)).join(',')+' lit '+T.filter(t=>t.lit).length+' loaded '+T.filter(t=>t.ok).length;
